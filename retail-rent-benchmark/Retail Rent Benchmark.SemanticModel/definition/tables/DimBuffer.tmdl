@@ -1,0 +1,12 @@
+/// Distance radius filter (meters) conformed across Open Stores, Projects, and Listings
+table DimBuffer
+
+	column BufferMeters
+		dataType: int64
+		formatString: #,##0
+		summarizeBy: none
+		sourceColumn: [Value]
+
+	partition DimBuffer = calculated
+		mode: import
+		source = GENERATESERIES(0, 5000, 1)

@@ -1,0 +1,36 @@
+/// Key attributes of the selected candidate location displayed in the side panel
+table DimBenchmarkAttributes
+
+	column AttributeName
+		dataType: string
+		summarizeBy: none
+		sourceColumn: [AttributeName]
+		sortByColumn: SortOrder
+
+	column SortOrder
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: [SortOrder]
+
+	partition DimBenchmarkAttributes = calculated
+		mode: import
+		source =
+			DATATABLE(
+			    "AttributeName", STRING,
+			    "SortOrder", INTEGER,
+			    {
+			        {"Location ID", 1},
+			        {"Store Code", 2},
+			        {"City", 3},
+			        {"Street Address", 4},
+			        {"Status", 5},
+			        {"Location Type", 6},
+			        {"Premises Type", 7},
+			        {"Total Area (m²)", 8},
+			        {"Sales Area (m²)", 9},
+			        {"Contract Rent / m²", 10},
+			        {"Contract Total Rent", 11},
+			        {"Expansion Manager", 12}
+			    }
+			)

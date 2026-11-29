@@ -1,0 +1,175 @@
+/// Top-ranked demographically and structurally similar reference stores per candidate location
+table FactSimilarStores
+
+	column LocationID
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: LocationID
+
+	column SimilarStoreID
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: SimilarStoreID
+
+	/// Reference similar store code
+	column SimilarStoreCode
+		dataType: string
+		summarizeBy: none
+		sourceColumn: SimilarStoreCode
+
+	/// Similarity rank (1 = closest lookalike)
+	column SimilarityRank
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: SimilarityRank
+
+	/// Similarity index score (0.00 to 1.00)
+	column SimilarityIndex
+		dataType: decimal
+		formatString: 0.00
+		summarizeBy: average
+		sourceColumn: SimilarityIndex
+
+	/// Similarity rank tier (Top 5, Top 6-10, Top 11-20, Top 21-25)
+	column SimilarityBand
+		dataType: string
+		summarizeBy: none
+		sourceColumn: SimilarityBand
+
+	column City
+		dataType: string
+		dataCategory: City
+		summarizeBy: none
+		sourceColumn: City
+
+	column StreetAddress
+		dataType: string
+		summarizeBy: none
+		sourceColumn: StreetAddress
+
+	column TerytCode
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: TerytCode
+
+	column Latitude
+		dataType: double
+		dataCategory: Latitude
+		summarizeBy: none
+		sourceColumn: Latitude
+
+	column Longitude
+		dataType: double
+		dataCategory: Longitude
+		summarizeBy: none
+		sourceColumn: Longitude
+
+	column OpeningDate
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		summarizeBy: none
+		sourceColumn: OpeningDate
+
+	column StoreAgeMonths
+		dataType: int64
+		formatString: #,##0
+		summarizeBy: none
+		sourceColumn: StoreAgeMonths
+
+	column StoreAgeYears
+		dataType: decimal
+		formatString: 0.0
+		summarizeBy: average
+		sourceColumn: StoreAgeYears
+
+	column LocationType
+		dataType: string
+		summarizeBy: none
+		sourceColumn: LocationType
+
+	column PremisesType
+		dataType: string
+		summarizeBy: none
+		sourceColumn: PremisesType
+
+	column LocationFunctionCode
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: LocationFunctionCode
+
+	column TotalAreaSqm
+		dataType: decimal
+		formatString: #,##0.0
+		summarizeBy: average
+		sourceColumn: TotalAreaSqm
+
+	column SalesAreaSqm
+		dataType: decimal
+		formatString: #,##0.0
+		summarizeBy: average
+		sourceColumn: SalesAreaSqm
+
+	column ContractRentPerSqm
+		dataType: decimal
+		formatString: #,##0.00
+		summarizeBy: average
+		sourceColumn: ContractRentPerSqm
+
+	column ContractRentTotal
+		dataType: decimal
+		formatString: #,##0.00
+		summarizeBy: average
+		sourceColumn: ContractRentTotal
+
+	column CityStoreLabel
+		dataType: string
+		summarizeBy: none
+		sourceColumn: CityStoreLabel
+
+	/// Trailing 6-month average actual monthly rent for similar store
+	column L6MAvgRentTotal
+		dataType: decimal
+		formatString: #,##0.00
+		summarizeBy: average
+		sourceColumn: L6MAvgRentTotal
+
+	/// Trailing 6-month average actual monthly rent per m2 for similar store
+	column L6MAvgRentPerSqm
+		dataType: decimal
+		formatString: #,##0.00
+		summarizeBy: average
+		sourceColumn: L6MAvgRentPerSqm
+
+	/// Rounded integer sales area key linked to DimSalesArea
+	column SalesAreaSqmInt = MIN(180, MAX(30, ROUND(FactSimilarStores[SalesAreaSqm], 0)))
+		dataType: int64
+		isHidden
+		summarizeBy: none
+
+
+
+	partition FactSimilarStores = m
+		mode: import
+		source =
+			let
+				Source = Csv.Document(File.Contents(#"DataFolderPath" & "\fact_similar_stores.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				#"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				#"Changed Types" = Table.TransformColumnTypes(#"Promoted Headers", {{"LocationID", Int64.Type}, {"SimilarStoreID", Int64.Type}, {"SimilarStoreCode", type text}, {"SimilarityRank", Int64.Type}, {"SimilarityIndex", Currency.Type}, {"SimilarityBand", type text}, {"City", type text}, {"StreetAddress", type text}, {"TerytCode", type text}, {"Latitude", type number}, {"Longitude", type number}, {"OpeningDate", type date}, {"StoreAgeMonths", Int64.Type}, {"StoreAgeYears", Currency.Type}, {"LocationType", type text}, {"PremisesType", type text}, {"LocationFunctionCode", type text}, {"TotalAreaSqm", Currency.Type}, {"SalesAreaSqm", Currency.Type}, {"ContractRentPerSqm", Currency.Type}, {"ContractRentTotal", Currency.Type}, {"CityStoreLabel", type text}}, "en-US"),
+				HistSource = Csv.Document(File.Contents(#"DataFolderPath" & "\fact_similar_rent_history.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				HistHeaders = Table.PromoteHeaders(HistSource, [PromoteAllScalars=true]),
+				HistTyped = Table.TransformColumnTypes(HistHeaders, {{"PeerStoreCode", type text}, {"ActualMonthlyRent", Currency.Type}, {"ActualRentPerSqm", Currency.Type}}, "en-US"),
+				HistGrouped = Table.Group(HistTyped, {"PeerStoreCode"}, {{"L6MAvgRentTotal", each List.Average([ActualMonthlyRent]), Currency.Type}, {"L6MAvgRentPerSqm", each List.Average([ActualRentPerSqm]), Currency.Type}}),
+				Merged = Table.NestedJoin(#"Changed Types", {"SimilarStoreCode"}, HistGrouped, {"PeerStoreCode"}, "Hist", JoinKind.LeftOuter),
+				Expanded = Table.ExpandTableColumn(Merged, "Hist", {"L6MAvgRentTotal", "L6MAvgRentPerSqm"}, {"L6MAvgRentTotal", "L6MAvgRentPerSqm"})
+			in
+				Expanded
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

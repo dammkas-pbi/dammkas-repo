@@ -1,0 +1,4 @@
+/// Local folder path containing the 8 synthetic CSV data files
+expression DataFolderPath = "C:\MOJE\Projekty\Portfolio\Benchmark czynszowy\Benchmark czynszowy pbip\portfolio-retail-rent-benchmark\data" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+
+	annotation PBI_ResultType = Text

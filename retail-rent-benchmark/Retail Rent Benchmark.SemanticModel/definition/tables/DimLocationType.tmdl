@@ -1,0 +1,21 @@
+/// Conformed trade-area location type dimension
+table DimLocationType
+
+	column LocationType
+		dataType: string
+		summarizeBy: none
+		sourceColumn: [LocationType]
+
+	partition DimLocationType = calculated
+		mode: import
+		source =
+			DATATABLE(
+			    "LocationType", STRING,
+			    {
+			        {"High Street"},
+			        {"Residential Estate"},
+			        {"Transit Hub"},
+			        {"Office District"},
+			        {"Retail Park"}
+			    }
+			)

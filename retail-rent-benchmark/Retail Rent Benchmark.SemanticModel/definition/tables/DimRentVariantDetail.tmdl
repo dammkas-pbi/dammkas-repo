@@ -1,0 +1,26 @@
+/// Isolated Rent Metric toggle for Histogram-Bin Drillthrough Detail Pages
+table DimRentVariantDetail
+
+	column RentVariant
+		dataType: string
+		summarizeBy: none
+		sourceColumn: [RentVariant]
+		sortByColumn: SortOrder
+
+	column SortOrder
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: [SortOrder]
+
+	partition DimRentVariantDetail = calculated
+		mode: import
+		source =
+			DATATABLE(
+			    "RentVariant", STRING,
+			    "SortOrder", INTEGER,
+			    {
+			        {"Rent per m²", 1},
+			        {"Total Monthly Rent", 2}
+			    }
+			)

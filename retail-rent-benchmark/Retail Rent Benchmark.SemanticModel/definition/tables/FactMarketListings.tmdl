@@ -1,0 +1,83 @@
+/// Nearby active commercial real estate market listings
+table FactMarketListings
+
+	column LocationID
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: LocationID
+
+	column ListingID
+		dataType: string
+		summarizeBy: none
+		sourceColumn: ListingID
+
+	column City
+		dataType: string
+		dataCategory: City
+		summarizeBy: none
+		sourceColumn: City
+
+	column Latitude
+		dataType: double
+		dataCategory: Latitude
+		summarizeBy: none
+		sourceColumn: Latitude
+
+	column Longitude
+		dataType: double
+		dataCategory: Longitude
+		summarizeBy: none
+		sourceColumn: Longitude
+
+	column DistanceMeters
+		dataType: int64
+		formatString: #,##0
+		summarizeBy: none
+		sourceColumn: DistanceMeters
+
+	column TotalAreaSqm
+		dataType: decimal
+		formatString: #,##0.0
+		summarizeBy: average
+		sourceColumn: TotalAreaSqm
+
+	column AskingRentPerSqm
+		dataType: decimal
+		formatString: #,##0.00
+		summarizeBy: average
+		sourceColumn: AskingRentPerSqm
+
+	column AskingRentTotal
+		dataType: decimal
+		formatString: #,##0.00
+		summarizeBy: average
+		sourceColumn: AskingRentTotal
+
+	column ListingUrl
+		dataType: string
+		dataCategory: WebUrl
+		summarizeBy: none
+		sourceColumn: ListingUrl
+
+	column CityListingLabel
+		dataType: string
+		summarizeBy: none
+		sourceColumn: CityListingLabel
+
+
+
+	partition FactMarketListings = m
+		mode: import
+		source =
+			let
+				Source = Csv.Document(File.Contents(#"DataFolderPath" & "\fact_market_listings.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				#"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				#"Changed Types" = Table.TransformColumnTypes(#"Promoted Headers", {{"LocationID", Int64.Type}, {"ListingID", type text}, {"City", type text}, {"Latitude", type number}, {"Longitude", type number}, {"DistanceMeters", Int64.Type}, {"TotalAreaSqm", Currency.Type}, {"AskingRentPerSqm", Currency.Type}, {"AskingRentTotal", Currency.Type}, {"ListingUrl", type text}, {"CityListingLabel", type text}}, "en-US")
+			in
+				#"Changed Types"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

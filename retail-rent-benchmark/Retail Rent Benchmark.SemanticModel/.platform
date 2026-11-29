@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "Retail Rent Benchmark"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "b4e9c7a1-3f82-4d19-9a6e-5c81e2d4f019"
+  }
+}

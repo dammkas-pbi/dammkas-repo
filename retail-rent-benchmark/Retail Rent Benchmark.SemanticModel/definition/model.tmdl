@@ -1,0 +1,40 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_QueryOrder = ["DataFolderPath","DimLocation","FactOpenStores","FactSimilarStores","FactApprovedProjects","FactMarketListings","DimRegion"]
+
+ref table DimLocation
+ref table FactOpenStores
+ref table FactSimilarStores
+ref table FactApprovedProjects
+ref table FactMarketListings
+ref table DimRegion
+ref table DimRentVariant
+ref table DimRentVariantDetail
+ref table DimRentSource
+ref table DimBuffer
+ref table DimStoreAge
+ref table DimSalesArea
+ref table DimSimilarityBand
+ref table DimLocationType
+ref table DimPremisesType
+ref table DimLocationFunction
+ref table DimOpenStoresMap
+ref table DimSimilarStoresMap
+ref table DimProjectsMap
+ref table DimListingsMap
+ref table DimOpenHistBin
+ref table DimSimilarHistBin
+ref table DimProjectsHistBin
+ref table DimListingsHistBin
+ref table DimBenchmarkAttributes
+ref table _Measures
+
+ref cultureInfo en-US

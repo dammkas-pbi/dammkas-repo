@@ -1,0 +1,18 @@
+# Power BI Desktop local user & cache files
+**/.pbi/localSettings.json
+**/.pbi/cache.abf
+**/.pbi/unappliedChanges.json
+
+# Private / raw reference assets (NEVER commit raw work photos or original files)
+SQL/
+*.JPEG
+*.jpeg
+
+# Node / OS / Editor temporary artifacts
+node_modules/
+*.log
+*.tmp
+.DS_Store
+Thumbs.db
+~$*.pptx
+~$*.xlsx

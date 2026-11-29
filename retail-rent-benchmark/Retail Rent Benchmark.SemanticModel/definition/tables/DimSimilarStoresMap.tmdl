@@ -1,0 +1,24 @@
+/// Map point dimension combining peer stores with the selected benchmark location
+table DimSimilarStoresMap
+
+	column PointLabel
+		dataType: string
+		summarizeBy: none
+		sourceColumn: [PointLabel]
+
+	column PointRole
+		dataType: string
+		summarizeBy: none
+		sourceColumn: [PointRole]
+
+	partition DimSimilarStoresMap = calculated
+		mode: import
+		source =
+			UNION(
+			    SELECTCOLUMNS(
+			        DISTINCT(FactSimilarStores[SimilarStoreCode]),
+			        "PointLabel", FactSimilarStores[SimilarStoreCode],
+			        "PointRole", "Peer"
+			    ),
+			    ROW("PointLabel", "Selected Location", "PointRole", "Benchmark")
+			)

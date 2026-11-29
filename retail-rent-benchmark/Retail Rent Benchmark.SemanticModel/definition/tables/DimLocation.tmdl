@@ -1,0 +1,207 @@
+/// Candidate and active retail store locations available for rent benchmarking
+table DimLocation
+
+	/// Numeric candidate location identifier
+	column LocationID
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: LocationID
+
+	/// Search-friendly text location identifier used in slicers
+	column LocationIDText
+		dataType: string
+		summarizeBy: none
+		sourceColumn: LocationIDText
+
+	/// Store code assigned to the candidate location
+	column StoreCode
+		dataType: string
+		summarizeBy: none
+		sourceColumn: StoreCode
+
+	/// Polish city of the candidate store
+	column City
+		dataType: string
+		dataCategory: City
+		summarizeBy: none
+		sourceColumn: City
+
+	/// Synthetic street address
+	column StreetAddress
+		dataType: string
+		summarizeBy: none
+		sourceColumn: StreetAddress
+
+	/// Administrative voivodeship
+	column Voivodeship
+		dataType: string
+		dataCategory: StateOrProvince
+		summarizeBy: none
+		sourceColumn: Voivodeship
+
+	/// Two-digit TERYT regional prefix
+	column TerytCode
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: TerytCode
+
+	/// Latitude coordinate (WGS84)
+	column Latitude
+		dataType: double
+		dataCategory: Latitude
+		formatString: 0.00000
+		summarizeBy: none
+		sourceColumn: Latitude
+
+	/// Longitude coordinate (WGS84)
+	column Longitude
+		dataType: double
+		dataCategory: Longitude
+		formatString: 0.00000
+		summarizeBy: none
+		sourceColumn: Longitude
+
+	/// Date the candidate site was registered
+	column CreatedDate
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		summarizeBy: none
+		sourceColumn: CreatedDate
+
+	/// Investment Committee approval date
+	column ApprovalDate
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		summarizeBy: none
+		sourceColumn: ApprovalDate
+
+	/// Current expansion lifecycle status
+	column StoreStatus
+		dataType: string
+		summarizeBy: none
+		sourceColumn: StoreStatus
+
+	/// Trade-area classification
+	column LocationType
+		dataType: string
+		summarizeBy: none
+		sourceColumn: LocationType
+
+	/// Physical premises configuration
+	column PremisesType
+		dataType: string
+		summarizeBy: none
+		sourceColumn: PremisesType
+
+	/// Primary micro-location function code
+	column LocationFunctionCode
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: LocationFunctionCode
+
+	/// Assigned Expansion Manager
+	column ExpansionManager
+		dataType: string
+		summarizeBy: none
+		sourceColumn: ExpansionManager
+
+	/// Assigned Leasing Manager
+	column LeasingManager
+		dataType: string
+		summarizeBy: none
+		sourceColumn: LeasingManager
+
+	/// Total leased area in square meters
+	column TotalAreaSqm
+		dataType: decimal
+		formatString: #,##0.0
+		summarizeBy: average
+		sourceColumn: TotalAreaSqm
+
+	/// Net sales floor area in square meters
+	column SalesAreaSqm
+		dataType: decimal
+		formatString: #,##0.0
+		summarizeBy: average
+		sourceColumn: SalesAreaSqm
+
+	/// Proposed or contracted monthly rent per square meter (PLN/m2)
+	column ContractRentPerSqm
+		dataType: decimal
+		formatString: #,##0.00
+		summarizeBy: average
+		sourceColumn: ContractRentPerSqm
+
+	/// Proposed or contracted total monthly rent (PLN)
+	column ContractRentTotal
+		dataType: decimal
+		formatString: #,##0.00
+		summarizeBy: average
+		sourceColumn: ContractRentTotal
+
+	/// Application monthly rent per square meter (PLN/m2)
+	column ApplicationRentPerSqm
+		dataType: decimal
+		formatString: #,##0.00
+		summarizeBy: average
+		sourceColumn: ApplicationRentPerSqm
+
+	/// Application total monthly rent (PLN)
+	column ApplicationRentTotal
+		dataType: decimal
+		formatString: #,##0.00
+		summarizeBy: average
+		sourceColumn: ApplicationRentTotal
+
+	/// Initial landlord offer per square meter (PLN/m2)
+	column OfferRentPerSqm
+		dataType: decimal
+		formatString: #,##0.00
+		summarizeBy: average
+		sourceColumn: OfferRentPerSqm
+
+	/// Initial landlord total monthly offer (PLN)
+	column OfferRentTotal
+		dataType: decimal
+		formatString: #,##0.00
+		summarizeBy: average
+		sourceColumn: OfferRentTotal
+
+	/// Blended average rent benchmark (PLN)
+	column AvgRentTotal
+		dataType: decimal
+		formatString: #,##0.00
+		summarizeBy: average
+		sourceColumn: AvgRentTotal
+
+	/// Portfolio placeholder photo link
+	column PhotoUrl
+		dataType: string
+		dataCategory: WebUrl
+		summarizeBy: none
+		sourceColumn: PhotoUrl
+
+	/// OpenStreetMap external link
+	column MapUrl
+		dataType: string
+		dataCategory: WebUrl
+		summarizeBy: none
+		sourceColumn: MapUrl
+
+	partition DimLocation = m
+		mode: import
+		source =
+			let
+				Source = Csv.Document(File.Contents(#"DataFolderPath" & "\dim_location.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				#"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				#"Changed Types" = Table.TransformColumnTypes(#"Promoted Headers", {{"LocationID", Int64.Type}, {"LocationIDText", type text}, {"StoreCode", type text}, {"City", type text}, {"StreetAddress", type text}, {"Voivodeship", type text}, {"TerytCode", type text}, {"Latitude", type number}, {"Longitude", type number}, {"CreatedDate", type date}, {"ApprovalDate", type date}, {"StoreStatus", type text}, {"LocationType", type text}, {"PremisesType", type text}, {"LocationFunctionCode", type text}, {"ExpansionManager", type text}, {"LeasingManager", type text}, {"TotalAreaSqm", Currency.Type}, {"SalesAreaSqm", Currency.Type}, {"ContractRentPerSqm", Currency.Type}, {"ContractRentTotal", Currency.Type}, {"ApplicationRentPerSqm", Currency.Type}, {"ApplicationRentTotal", Currency.Type}, {"OfferRentPerSqm", Currency.Type}, {"OfferRentTotal", Currency.Type}, {"AvgRentTotal", Currency.Type}, {"PhotoUrl", type text}, {"MapUrl", type text}}, "en-US")
+			in
+				#"Changed Types"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

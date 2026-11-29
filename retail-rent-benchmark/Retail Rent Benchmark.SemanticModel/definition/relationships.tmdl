@@ -1,0 +1,111 @@
+relationship Rel_OpenStores_Location
+	fromColumn: FactOpenStores.LocationID
+	toColumn: DimLocation.LocationID
+
+relationship Rel_SimilarStores_Location
+	fromColumn: FactSimilarStores.LocationID
+	toColumn: DimLocation.LocationID
+
+relationship Rel_ApprovedProjects_Location
+	fromColumn: FactApprovedProjects.LocationID
+	toColumn: DimLocation.LocationID
+
+relationship Rel_MarketListings_Location
+	fromColumn: FactMarketListings.LocationID
+	toColumn: DimLocation.LocationID
+
+relationship Rel_OpenStores_Buffer
+	fromColumn: FactOpenStores.DistanceMeters
+	toColumn: DimBuffer.BufferMeters
+
+relationship Rel_ApprovedProjects_Buffer
+	fromColumn: FactApprovedProjects.DistanceMeters
+	toColumn: DimBuffer.BufferMeters
+
+relationship Rel_MarketListings_Buffer
+	fromColumn: FactMarketListings.DistanceMeters
+	toColumn: DimBuffer.BufferMeters
+
+relationship Rel_OpenStores_StoreAge
+	fromColumn: FactOpenStores.StoreAgeMonths
+	toColumn: DimStoreAge.StoreAgeMonths
+
+relationship Rel_SimilarStores_StoreAge
+	fromColumn: FactSimilarStores.StoreAgeMonths
+	toColumn: DimStoreAge.StoreAgeMonths
+
+relationship Rel_ApprovedProjects_StoreAge
+	fromColumn: FactApprovedProjects.StoreAgeMonths
+	toColumn: DimStoreAge.StoreAgeMonths
+
+relationship Rel_OpenStores_LocationType
+	fromColumn: FactOpenStores.LocationType
+	toColumn: DimLocationType.LocationType
+
+relationship Rel_SimilarStores_LocationType
+	fromColumn: FactSimilarStores.LocationType
+	toColumn: DimLocationType.LocationType
+
+relationship Rel_ApprovedProjects_LocationType
+	fromColumn: FactApprovedProjects.LocationType
+	toColumn: DimLocationType.LocationType
+
+relationship Rel_OpenStores_PremisesType
+	fromColumn: FactOpenStores.PremisesType
+	toColumn: DimPremisesType.PremisesType
+
+relationship Rel_SimilarStores_PremisesType
+	fromColumn: FactSimilarStores.PremisesType
+	toColumn: DimPremisesType.PremisesType
+
+relationship Rel_ApprovedProjects_PremisesType
+	fromColumn: FactApprovedProjects.PremisesType
+	toColumn: DimPremisesType.PremisesType
+
+relationship Rel_OpenStores_Function
+	fromColumn: FactOpenStores.LocationFunctionCode
+	toColumn: DimLocationFunction.FunctionCode
+
+relationship Rel_SimilarStores_Function
+	fromColumn: FactSimilarStores.LocationFunctionCode
+	toColumn: DimLocationFunction.FunctionCode
+
+relationship Rel_ApprovedProjects_Function
+	fromColumn: FactApprovedProjects.LocationFunctionCode
+	toColumn: DimLocationFunction.FunctionCode
+
+relationship Rel_SimilarStores_Region
+	fromColumn: FactSimilarStores.TerytCode
+	toColumn: DimRegion.TerytCode
+
+relationship Rel_SimilarStores_Band
+	fromColumn: FactSimilarStores.SimilarityBand
+	toColumn: DimSimilarityBand.SimilarityBand
+
+relationship Rel_OpenStores_Map
+	fromColumn: FactOpenStores.PeerStoreCode
+	toColumn: DimOpenStoresMap.PointLabel
+
+relationship Rel_SimilarStores_Map
+	fromColumn: FactSimilarStores.SimilarStoreCode
+	toColumn: DimSimilarStoresMap.PointLabel
+
+relationship Rel_Projects_Map
+	fromColumn: FactApprovedProjects.ProjectCode
+	toColumn: DimProjectsMap.PointLabel
+
+relationship Rel_Listings_Map
+	fromColumn: FactMarketListings.ListingID
+	toColumn: DimListingsMap.PointLabel
+
+relationship Rel_OpenStores_SalesArea
+	fromColumn: FactOpenStores.SalesAreaSqmInt
+	toColumn: DimSalesArea.SalesAreaSqm
+
+relationship Rel_SimilarStores_SalesArea
+	fromColumn: FactSimilarStores.SalesAreaSqmInt
+	toColumn: DimSalesArea.SalesAreaSqm
+
+relationship Rel_ApprovedProjects_SalesArea
+	fromColumn: FactApprovedProjects.SalesAreaSqmInt
+	toColumn: DimSalesArea.SalesAreaSqm

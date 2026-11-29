@@ -1,0 +1,133 @@
+/// Nearby Investment Committee approved expansion projects within radius
+table FactApprovedProjects
+
+	column LocationID
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: LocationID
+
+	column ProjectID
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: ProjectID
+
+	column ProjectCode
+		dataType: string
+		summarizeBy: none
+		sourceColumn: ProjectCode
+
+	column City
+		dataType: string
+		dataCategory: City
+		summarizeBy: none
+		sourceColumn: City
+
+	column StreetAddress
+		dataType: string
+		summarizeBy: none
+		sourceColumn: StreetAddress
+
+	column Latitude
+		dataType: double
+		dataCategory: Latitude
+		summarizeBy: none
+		sourceColumn: Latitude
+
+	column Longitude
+		dataType: double
+		dataCategory: Longitude
+		summarizeBy: none
+		sourceColumn: Longitude
+
+	column DistanceMeters
+		dataType: int64
+		formatString: #,##0
+		summarizeBy: none
+		sourceColumn: DistanceMeters
+
+	column ApprovalDate
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		summarizeBy: none
+		sourceColumn: ApprovalDate
+
+	column ProjectStatus
+		dataType: string
+		summarizeBy: none
+		sourceColumn: ProjectStatus
+
+	column StoreAgeMonths
+		dataType: int64
+		formatString: #,##0
+		summarizeBy: none
+		sourceColumn: StoreAgeMonths
+
+	column LocationType
+		dataType: string
+		summarizeBy: none
+		sourceColumn: LocationType
+
+	column PremisesType
+		dataType: string
+		summarizeBy: none
+		sourceColumn: PremisesType
+
+	column LocationFunctionCode
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: LocationFunctionCode
+
+	column TotalAreaSqm
+		dataType: decimal
+		formatString: #,##0.0
+		summarizeBy: average
+		sourceColumn: TotalAreaSqm
+
+	column SalesAreaSqm
+		dataType: decimal
+		formatString: #,##0.0
+		summarizeBy: average
+		sourceColumn: SalesAreaSqm
+
+	column ContractRentPerSqm
+		dataType: decimal
+		formatString: #,##0.00
+		summarizeBy: average
+		sourceColumn: ContractRentPerSqm
+
+	column ContractRentTotal
+		dataType: decimal
+		formatString: #,##0.00
+		summarizeBy: average
+		sourceColumn: ContractRentTotal
+
+	column CityProjectLabel
+		dataType: string
+		summarizeBy: none
+		sourceColumn: CityProjectLabel
+
+	/// Rounded integer sales area key linked to DimSalesArea
+	column SalesAreaSqmInt = MIN(180, MAX(30, ROUND(FactApprovedProjects[SalesAreaSqm], 0)))
+		dataType: int64
+		isHidden
+		summarizeBy: none
+
+
+
+	partition FactApprovedProjects = m
+		mode: import
+		source =
+			let
+				Source = Csv.Document(File.Contents(#"DataFolderPath" & "\fact_approved_projects.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				#"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				#"Changed Types" = Table.TransformColumnTypes(#"Promoted Headers", {{"LocationID", Int64.Type}, {"ProjectID", Int64.Type}, {"ProjectCode", type text}, {"City", type text}, {"StreetAddress", type text}, {"Latitude", type number}, {"Longitude", type number}, {"DistanceMeters", Int64.Type}, {"ApprovalDate", type date}, {"ProjectStatus", type text}, {"StoreAgeMonths", Int64.Type}, {"LocationType", type text}, {"PremisesType", type text}, {"LocationFunctionCode", type text}, {"TotalAreaSqm", Currency.Type}, {"SalesAreaSqm", Currency.Type}, {"ContractRentPerSqm", Currency.Type}, {"ContractRentTotal", Currency.Type}, {"CityProjectLabel", type text}}, "en-US")
+			in
+				#"Changed Types"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

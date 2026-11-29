@@ -1,0 +1,29 @@
+/// Micro-location functional zone dictionary
+table DimLocationFunction
+
+	column FunctionCode
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: [FunctionCode]
+
+	column Description
+		dataType: string
+		summarizeBy: none
+		sourceColumn: [Description]
+
+	partition DimLocationFunction = calculated
+		mode: import
+		source =
+			DATATABLE(
+			    "FunctionCode", STRING,
+			    "Description", STRING,
+			    {
+			        {"RES_HI", "High-Density Residential"},
+			        {"COMM_CTR", "Commercial Center"},
+			        {"TRANSIT", "Transit & Commuter Node"},
+			        {"OFFICE", "Business & Office Hub"},
+			        {"SUBURB", "Suburban Neighborhood"},
+			        {"MIXED", "Mixed-Use Urban"}
+			    }
+			)

@@ -1,0 +1,12 @@
+/// Sales floor area numeric slicer table (m2)
+table DimSalesArea
+
+	column SalesAreaSqm
+		dataType: int64
+		formatString: #,##0
+		summarizeBy: none
+		sourceColumn: [Value]
+
+	partition DimSalesArea = calculated
+		mode: import
+		source = GENERATESERIES(30, 180, 1)

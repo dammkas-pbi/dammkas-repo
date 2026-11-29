@@ -1,0 +1,28 @@
+/// Similarity rank bucket for filtering lookalike stores
+table DimSimilarityBand
+
+	column SimilarityBand
+		dataType: string
+		summarizeBy: none
+		sourceColumn: [SimilarityBand]
+		sortByColumn: SortOrder
+
+	column SortOrder
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: [SortOrder]
+
+	partition DimSimilarityBand = calculated
+		mode: import
+		source =
+			DATATABLE(
+			    "SimilarityBand", STRING,
+			    "SortOrder", INTEGER,
+			    {
+			        {"Top 5", 1},
+			        {"Top 6-10", 2},
+			        {"Top 11-20", 3},
+			        {"Top 21-25", 4}
+			    }
+			)

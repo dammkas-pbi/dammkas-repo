@@ -1,0 +1,26 @@
+/// Toggle between Rent per m2 and Total Monthly Rent across Page 2 Analytical Workspace
+table DimRentVariant
+
+	column RentVariant
+		dataType: string
+		summarizeBy: none
+		sourceColumn: [RentVariant]
+		sortByColumn: SortOrder
+
+	column SortOrder
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: [SortOrder]
+
+	partition DimRentVariant = calculated
+		mode: import
+		source =
+			DATATABLE(
+			    "RentVariant", STRING,
+			    "SortOrder", INTEGER,
+			    {
+			        {"Rent per m²", 1},
+			        {"Total Monthly Rent", 2}
+			    }
+			)

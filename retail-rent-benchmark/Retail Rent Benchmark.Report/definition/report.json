@@ -1,0 +1,123 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/report/3.3.0/schema.json",
+  "themeCollection": {
+    "baseTheme": {
+      "name": "Fluent2-CY26SU10",
+      "reportVersionAtImport": {
+        "visual": "2.11.0",
+        "report": "3.4.0",
+        "page": "2.3.1"
+      },
+      "type": "SharedResources"
+    },
+    "customTheme": {
+      "name": "MetroFreshSageEditorial-v5d2e904.json",
+      "reportVersionAtImport": {
+        "visual": "2.11.0",
+        "report": "3.4.0",
+        "page": "2.3.1"
+      },
+      "type": "RegisteredResources"
+    }
+  },
+  "resourcePackages": [
+    {
+      "name": "SharedResources",
+      "type": "SharedResources",
+      "items": [
+        {
+          "name": "Fluent2-CY26SU10",
+          "path": "BaseThemes/Fluent2-CY26SU10.json",
+          "type": "BaseTheme"
+        }
+      ]
+    },
+    {
+      "name": "RegisteredResources",
+      "type": "RegisteredResources",
+      "items": [
+        {
+          "name": "MetroFreshSageEditorial-v5d2e904.json",
+          "path": "MetroFreshSageEditorial-v5d2e904.json",
+          "type": "CustomTheme"
+        },
+        {
+          "name": "icon_open_stores_1712000011.svg",
+          "path": "icon_open_stores_1712000011.svg",
+          "type": "Image"
+        },
+        {
+          "name": "icon_similar_stores_1712000012.svg",
+          "path": "icon_similar_stores_1712000012.svg",
+          "type": "Image"
+        },
+        {
+          "name": "icon_market_listings_1712000013.svg",
+          "path": "icon_market_listings_1712000013.svg",
+          "type": "Image"
+        },
+        {
+          "name": "icon_approved_projects_1712000014.svg",
+          "path": "icon_approved_projects_1712000014.svg",
+          "type": "Image"
+        },
+        {
+          "name": "icon_cursor_click_1712000005.svg",
+          "path": "icon_cursor_click_1712000005.svg",
+          "type": "Image"
+        },
+        {
+          "name": "icon_funnel_white_1712000006.png",
+          "path": "icon_funnel_white_1712000006.png",
+          "type": "Image"
+        },
+        {
+          "name": "icon_funnel_sage_1712000007.png",
+          "path": "icon_funnel_sage_1712000007.png",
+          "type": "Image"
+        },
+        {
+          "name": "legend_open_1712000025.svg",
+          "path": "legend_open_1712000025.svg",
+          "type": "Image"
+        },
+        {
+          "name": "legend_similar_1712000026.svg",
+          "path": "legend_similar_1712000026.svg",
+          "type": "Image"
+        },
+        {
+          "name": "legend_listings_1712000027.svg",
+          "path": "legend_listings_1712000027.svg",
+          "type": "Image"
+        },
+        {
+          "name": "legend_projects_1712000028.svg",
+          "path": "legend_projects_1712000028.svg",
+          "type": "Image"
+        },
+        {
+          "name": "bg_notched_sage_1712000032.png",
+          "path": "bg_notched_sage_1712000032.png",
+          "type": "Image"
+        },
+        {
+          "name": "bg_notched_onepager_1712000033.png",
+          "path": "bg_notched_onepager_1712000033.png",
+          "type": "Image"
+        }
+      ]
+    }
+  ],
+  "publicCustomVisuals": [
+    "deneb7E15AEF80B9E4D4F8E12924291ECE89A"
+  ],
+  "settings": {
+    "useStylableVisualContainerHeader": true,
+    "exportDataMode": "AllowSummarized",
+    "defaultDrillFilterOtherVisuals": true,
+    "allowChangeFilterTypes": true,
+    "useEnhancedTooltips": true,
+    "useDefaultAggregateDisplayName": true
+  }
+}

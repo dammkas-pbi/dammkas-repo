@@ -1,0 +1,279 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmark/2.1.0/schema.json",
+  "displayName": "Hide Peer Cohort Filters",
+  "name": "b00000000000000000dc",
+  "options": {
+    "targetVisualNames": [
+      "c00000000000000000de",
+      "c00000000000000000df",
+      "c00000000000000000e0",
+      "c00000000000000000e1",
+      "c00000000000000000e2",
+      "c00000000000000000e3",
+      "c00000000000000000e4",
+      "c00000000000000000e5",
+      "c00000000000000000e6",
+      "c00000000000000000e7",
+      "c00000000000000000e8",
+      "c00000000000000000e9",
+      "c00000000000000000ea",
+      "c00000000000000000eb",
+      "c00000000000000000ec",
+      "c00000000000000000ed",
+      "c00000000000000000cb",
+      "c00000000000000000cc",
+      "c00000000000000000cd",
+      "c00000000000000000ce",
+      "c00000000000000000cf",
+      "c00000000000000000d0",
+      "c00000000000000000d1",
+      "c00000000000000000d2",
+      "c00000000000000000d3",
+      "c00000000000000000d4",
+      "c00000000000000000d5",
+      "c00000000000000000d6",
+      "c00000000000000000d7",
+      "c00000000000000000d8",
+      "c00000000000000000d9",
+      "c00000000000000000da"
+    ],
+    "suppressData": true,
+    "suppressDisplay": false,
+    "suppressActiveSection": true,
+    "applyOnlyToTargetVisuals": true
+  },
+  "explorationState": {
+    "version": "1.3",
+    "activeSection": "27482a0ef20c439b90f6",
+    "sections": {
+      "27482a0ef20c439b90f6": {
+        "visualContainers": {
+          "c00000000000000000de": {
+            "singleVisual": {
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "c00000000000000000df": {
+            "singleVisual": {
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "c00000000000000000e0": {
+            "singleVisual": {
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "c00000000000000000e1": {
+            "singleVisual": {
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "c00000000000000000e2": {
+            "singleVisual": {
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "c00000000000000000e3": {
+            "singleVisual": {
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "c00000000000000000e4": {
+            "singleVisual": {
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "c00000000000000000e5": {
+            "singleVisual": {
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "c00000000000000000e6": {
+            "singleVisual": {
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "c00000000000000000e7": {
+            "singleVisual": {
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "c00000000000000000e8": {
+            "singleVisual": {
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "c00000000000000000e9": {
+            "singleVisual": {
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "c00000000000000000ea": {
+            "singleVisual": {
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "c00000000000000000eb": {
+            "singleVisual": {
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "c00000000000000000ec": {
+            "singleVisual": {
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "c00000000000000000ed": {
+            "singleVisual": {
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "c00000000000000000cb": {
+            "singleVisual": {
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "c00000000000000000cc": {
+            "singleVisual": {
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "c00000000000000000cd": {
+            "singleVisual": {
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "c00000000000000000ce": {
+            "singleVisual": {
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "c00000000000000000cf": {
+            "singleVisual": {
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "c00000000000000000d0": {
+            "singleVisual": {
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "c00000000000000000d1": {
+            "singleVisual": {
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "c00000000000000000d2": {
+            "singleVisual": {
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "c00000000000000000d3": {
+            "singleVisual": {
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "c00000000000000000d4": {
+            "singleVisual": {
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "c00000000000000000d5": {
+            "singleVisual": {
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "c00000000000000000d6": {
+            "singleVisual": {
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "c00000000000000000d7": {
+            "singleVisual": {
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "c00000000000000000d8": {
+            "singleVisual": {
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "c00000000000000000d9": {
+            "singleVisual": {
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "c00000000000000000da": {
+            "singleVisual": {
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

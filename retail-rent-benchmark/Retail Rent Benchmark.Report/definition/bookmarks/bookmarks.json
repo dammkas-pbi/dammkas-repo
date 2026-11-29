@@ -1,0 +1,86 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmarksMetadata/1.0.0/schema.json",
+  "items": [
+    {
+      "displayName": "Location Selector - Filters",
+      "name": "b00000000000000002e1",
+      "children": [
+        "b00000000000000000c8",
+        "b00000000000000000c9",
+        "b00000000000000000db",
+        "b00000000000000000dc"
+      ]
+    },
+    {
+      "displayName": "Detail Table - Open Stores - Filters",
+      "name": "b00000000000000002e2",
+      "children": [
+        "b00000000000000001f8",
+        "b00000000000000001f9"
+      ]
+    },
+    {
+      "displayName": "Detail Table - Similar Stores - Filters",
+      "name": "b00000000000000002e3",
+      "children": [
+        "b000000000000000023a",
+        "b000000000000000023b"
+      ]
+    },
+    {
+      "displayName": "Detail Table - Market Listings - Filters",
+      "name": "b00000000000000002e4",
+      "children": [
+        "b0000000000000000279",
+        "b000000000000000027a"
+      ]
+    },
+    {
+      "displayName": "Detail Table - Approved Projects - Filters",
+      "name": "b00000000000000002e5",
+      "children": [
+        "b00000000000000002b7",
+        "b00000000000000002b8"
+      ]
+    },
+    {
+      "displayName": "Executive One-Pager - Filters",
+      "name": "b00000000000000002e6",
+      "children": [
+        "b0000000000000000104",
+        "b0000000000000000105",
+        "b0000000000000000153",
+        "b0000000000000000154",
+        "b0000000000000000175",
+        "b0000000000000000176",
+        "b0000000000000000197",
+        "b0000000000000000198",
+        "b00000000000000001b8",
+        "b00000000000000001b9",
+        "b00000000000000001d9",
+        "b00000000000000001da",
+        "b000000000000000021b",
+        "b000000000000000021c",
+        "b000000000000000025d",
+        "b000000000000000025e",
+        "b0000000000000000299",
+        "b000000000000000029a"
+      ]
+    },
+    {
+      "displayName": "Workspace Views",
+      "name": "b00000000000000002e7",
+      "children": [
+        "b00000000000000000fb",
+        "b00000000000000000fc",
+        "b00000000000000000fd",
+        "b00000000000000000fe",
+        "b00000000000000000ff",
+        "b0000000000000000100",
+        "b0000000000000000101",
+        "b0000000000000000102",
+        "b0000000000000000103"
+      ]
+    }
+  ]
+}

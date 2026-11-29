@@ -1,0 +1,20 @@
+/// Conformed premises physical format dimension
+table DimPremisesType
+
+	column PremisesType
+		dataType: string
+		summarizeBy: none
+		sourceColumn: [PremisesType]
+
+	partition DimPremisesType = calculated
+		mode: import
+		source =
+			DATATABLE(
+			    "PremisesType", STRING,
+			    {
+			        {"Ground Floor Corner"},
+			        {"Ground Floor Inline"},
+			        {"Standalone Pavilion"},
+			        {"Mixed-Use Arcade"}
+			    }
+			)

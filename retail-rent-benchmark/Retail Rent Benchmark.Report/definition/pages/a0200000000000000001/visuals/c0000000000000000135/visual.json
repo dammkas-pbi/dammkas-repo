@@ -1,0 +1,302 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.5.0/schema.json",
+  "name": "c0000000000000000135",
+  "position": {
+    "x": 504,
+    "y": 508,
+    "z": 1600,
+    "width": 432,
+    "height": 162,
+    "tabOrder": 1600
+  },
+  "visual": {
+    "visualType": "deneb7E15AEF80B9E4D4F8E12924291ECE89A",
+    "query": {
+      "queryState": {
+        "dataset": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Similar Stores Min Rent"
+                }
+              },
+              "queryRef": "_Measures.Similar Stores Min Rent",
+              "nativeQueryRef": "Similar Stores Min Rent",
+              "displayName": "MinVal"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Similar Stores Max Rent"
+                }
+              },
+              "queryRef": "_Measures.Similar Stores Max Rent",
+              "nativeQueryRef": "Similar Stores Max Rent",
+              "displayName": "MaxVal"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Similar Stores Avg Rent"
+                }
+              },
+              "queryRef": "_Measures.Similar Stores Avg Rent",
+              "nativeQueryRef": "Similar Stores Avg Rent",
+              "displayName": "MeanVal"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Similar Stores Median Rent"
+                }
+              },
+              "queryRef": "_Measures.Similar Stores Median Rent",
+              "nativeQueryRef": "Similar Stores Median Rent",
+              "displayName": "MedianVal"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Benchmark Location Rent"
+                }
+              },
+              "queryRef": "_Measures.Benchmark Location Rent",
+              "nativeQueryRef": "Benchmark Location Rent",
+              "displayName": "BenchVal"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Active Rent Axis Label"
+                }
+              },
+              "queryRef": "_Measures.Active Rent Axis Label",
+              "nativeQueryRef": "Active Rent Axis Label",
+              "displayName": "AxisTitle"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Min End Label"
+                }
+              },
+              "queryRef": "_Measures.Min End Label",
+              "nativeQueryRef": "Min End Label",
+              "displayName": "MinLbl"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Max End Label"
+                }
+              },
+              "queryRef": "_Measures.Max End Label",
+              "nativeQueryRef": "Max End Label",
+              "displayName": "MaxLbl"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "vega": [
+        {
+          "properties": {
+            "provider": {
+              "expr": {
+                "Literal": {
+                  "Value": "'vega'"
+                }
+              }
+            },
+            "renderMode": {
+              "expr": {
+                "Literal": {
+                  "Value": "'svg'"
+                }
+              }
+            },
+            "jsonSpec": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{\"$schema\":\"https://vega.github.io/schema/vega/v5.json\",\"autosize\":{\"type\":\"fit\",\"contains\":\"padding\"},\"background\":\"transparent\",\"padding\":{\"left\":10,\"right\":12,\"top\":4,\"bottom\":14},\"data\":[{\"name\":\"dataset\"},{\"name\":\"stats\",\"source\":\"dataset\",\"transform\":[{\"type\":\"filter\",\"expr\":\"isValid(datum.MinVal) && isValid(datum.MaxVal)\"},{\"type\":\"formula\",\"expr\":\"datum.MaxVal >= 1000\",\"as\":\"isTotal\"},{\"type\":\"formula\",\"expr\":\"max(datum.MaxVal, isValid(datum.BenchVal) ? datum.BenchVal : datum.MaxVal)\",\"as\":\"hiVal\"},{\"type\":\"formula\",\"expr\":\"datum.hiVal * 1.24\",\"as\":\"xDomMax\"},{\"type\":\"formula\",\"expr\":\"datum.isTotal ? replace(format(datum.MinVal, '',.0f''), /,/g, '' '') : replace(format(datum.MinVal, '',.2f''), /\\\\./, '','')\",\"as\":\"minText\"},{\"type\":\"formula\",\"expr\":\"datum.isTotal ? replace(format(datum.MaxVal, '',.0f''), /,/g, '' '') : replace(format(datum.MaxVal, '',.2f''), /\\\\./, '','')\",\"as\":\"maxText\"},{\"type\":\"formula\",\"expr\":\"isValid(datum.MinLbl) ? datum.MinLbl : ''MIN''\",\"as\":\"minCap\"},{\"type\":\"formula\",\"expr\":\"isValid(datum.MaxLbl) ? datum.MaxLbl : ''MAX''\",\"as\":\"maxCap\"}]}],\"scales\":[{\"name\":\"xScale\",\"type\":\"linear\",\"range\":\"width\",\"zero\":true,\"nice\":true,\"domainMin\":0,\"domain\":{\"data\":\"stats\",\"fields\":[\"xDomMax\"]}}],\"axes\":[{\"orient\":\"bottom\",\"scale\":\"xScale\",\"domain\":false,\"ticks\":false,\"tickCount\":5,\"grid\":true,\"gridColor\":\"#D7DEDC\",\"gridDash\":[2,3],\"labelColor\":\"#626E6C\",\"labelFont\":\"Segoe UI\",\"labelFontSize\":9.5,\"labelPadding\":4,\"title\":{\"signal\":\"data(''stats'').length > 0 && isValid(data(''stats'')[0].AxisTitle) ? data(''stats'')[0].AxisTitle : ''Rent (PLN / m²)''\"},\"titleColor\":\"#262E2F\",\"titleFont\":\"Segoe UI Semibold\",\"titleFontSize\":10,\"titlePadding\":4}],\"marks\":[{\"type\":\"rule\",\"interactive\":false,\"from\":{\"data\":\"stats\"},\"encode\":{\"update\":{\"x\":{\"scale\":\"xScale\",\"field\":\"MeanVal\"},\"y\":{\"value\":4},\"y2\":{\"signal\":\"height - 4\"},\"stroke\":{\"value\":\"#334155\"},\"strokeWidth\":{\"value\":1.4},\"strokeDash\":{\"value\":[4,3]}}}},{\"type\":\"rule\",\"interactive\":false,\"from\":{\"data\":\"stats\"},\"encode\":{\"update\":{\"x\":{\"scale\":\"xScale\",\"field\":\"MinVal\"},\"x2\":{\"scale\":\"xScale\",\"field\":\"MaxVal\"},\"y\":{\"signal\":\"height * 0.50\"},\"stroke\":{\"value\":\"#5CC09F\"},\"strokeWidth\":{\"value\":2.5}}}},{\"type\":\"rule\",\"interactive\":false,\"from\":{\"data\":\"stats\"},\"encode\":{\"update\":{\"x\":{\"scale\":\"xScale\",\"field\":\"MinVal\"},\"y\":{\"signal\":\"height * 0.50 - 7\"},\"y2\":{\"signal\":\"height * 0.50 + 7\"},\"stroke\":{\"value\":\"#5CC09F\"},\"strokeWidth\":{\"value\":2.5}}}},{\"type\":\"rule\",\"interactive\":false,\"from\":{\"data\":\"stats\"},\"encode\":{\"update\":{\"x\":{\"scale\":\"xScale\",\"field\":\"MaxVal\"},\"y\":{\"signal\":\"height * 0.50 - 7\"},\"y2\":{\"signal\":\"height * 0.50 + 7\"},\"stroke\":{\"value\":\"#5CC09F\"},\"strokeWidth\":{\"value\":2.5}}}},{\"type\":\"symbol\",\"from\":{\"data\":\"stats\"},\"encode\":{\"update\":{\"x\":{\"scale\":\"xScale\",\"field\":\"MedianVal\"},\"y\":{\"signal\":\"height * 0.50\"},\"shape\":{\"value\":\"diamond\"},\"size\":{\"value\":145},\"fill\":{\"value\":\"#5CC09F\"},\"stroke\":{\"value\":\"#0F172A\"},\"strokeWidth\":{\"value\":1.2},\"tooltip\":{\"signal\":\"{''Median'': datum.isTotal ? format(datum.MedianVal, '',.0f'') : format(datum.MedianVal, '',.2f''), ''Mean'': datum.isTotal ? format(datum.MeanVal, '',.0f'') : format(datum.MeanVal, '',.2f''), ''Min'': datum.minText, ''Max'': datum.maxText}\"}}}},{\"type\":\"symbol\",\"from\":{\"data\":\"stats\"},\"encode\":{\"update\":{\"x\":{\"scale\":\"xScale\",\"field\":\"BenchVal\"},\"y\":{\"signal\":\"height * 0.50\"},\"shape\":{\"value\":\"circle\"},\"size\":{\"value\":135},\"fill\":{\"value\":\"#D9822B\"},\"stroke\":{\"value\":\"#0F172A\"},\"strokeWidth\":{\"value\":1.2},\"fillOpacity\":[{\"test\":\"isValid(datum.BenchVal)\",\"value\":1},{\"value\":0}],\"strokeOpacity\":[{\"test\":\"isValid(datum.BenchVal)\",\"value\":1},{\"value\":0}],\"tooltip\":{\"signal\":\"isValid(datum.BenchVal) ? {''Selected Site'': datum.isTotal ? format(datum.BenchVal, '',.0f'') : format(datum.BenchVal, '',.2f'')} : null\"}}}},{\"type\":\"text\",\"interactive\":false,\"from\":{\"data\":\"stats\"},\"encode\":{\"update\":{\"x\":{\"signal\":\"max(24, scale(''xScale'', datum.MinVal) - 26)\"},\"y\":{\"signal\":\"height * 0.50 - 2\"},\"align\":{\"value\":\"center\"},\"baseline\":{\"value\":\"bottom\"},\"font\":{\"value\":\"Segoe UI Semibold\"},\"fontSize\":{\"value\":10.5},\"fill\":{\"value\":\"#262E2F\"},\"text\":{\"field\":\"minText\"}}}},{\"type\":\"text\",\"interactive\":false,\"from\":{\"data\":\"stats\"},\"encode\":{\"update\":{\"x\":{\"signal\":\"max(24, scale(''xScale'', datum.MinVal) - 26)\"},\"y\":{\"signal\":\"height * 0.50 + 2\"},\"align\":{\"value\":\"center\"},\"baseline\":{\"value\":\"top\"},\"font\":{\"value\":\"Segoe UI\"},\"fontSize\":{\"value\":9.5},\"fill\":{\"value\":\"#727778\"},\"text\":{\"field\":\"minCap\"}}}},{\"type\":\"text\",\"interactive\":false,\"from\":{\"data\":\"stats\"},\"encode\":{\"update\":{\"x\":{\"signal\":\"min(width - 24, scale(''xScale'', datum.MaxVal) + 26)\"},\"y\":{\"signal\":\"height * 0.50 - 2\"},\"align\":{\"value\":\"center\"},\"baseline\":{\"value\":\"bottom\"},\"font\":{\"value\":\"Segoe UI Semibold\"},\"fontSize\":{\"value\":10.5},\"fill\":{\"value\":\"#262E2F\"},\"text\":{\"field\":\"maxText\"}}}},{\"type\":\"text\",\"interactive\":false,\"from\":{\"data\":\"stats\"},\"encode\":{\"update\":{\"x\":{\"signal\":\"min(width - 24, scale(''xScale'', datum.MaxVal) + 26)\"},\"y\":{\"signal\":\"height * 0.50 + 2\"},\"align\":{\"value\":\"center\"},\"baseline\":{\"value\":\"top\"},\"font\":{\"value\":\"Segoe UI\"},\"fontSize\":{\"value\":9.5},\"fill\":{\"value\":\"#727778\"},\"text\":{\"field\":\"maxCap\"}}}}]}'"
+                }
+              }
+            },
+            "jsonConfig": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{}'"
+                }
+              }
+            },
+            "enableContextMenu": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "enableSelection": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "enableTooltips": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "padding": [
+        {
+          "properties": {
+            "top": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "bottom": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "left": {
+              "expr": {
+                "Literal": {
+                  "Value": "4D"
+                }
+              }
+            },
+            "right": {
+              "expr": {
+                "Literal": {
+                  "Value": "4D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Similar Stores Min-Max dumbbell range plot with Median diamond, Mean dashed line, and Selected Location orange dot'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

@@ -1,0 +1,169 @@
+/// Nearby operating MetroFresh Express stores within radius of each candidate location
+table FactOpenStores
+
+	column LocationID
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: LocationID
+
+	column CandidateStoreCode
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: CandidateStoreCode
+
+	/// Operating peer store code
+	column PeerStoreCode
+		dataType: string
+		summarizeBy: none
+		sourceColumn: PeerStoreCode
+
+	column City
+		dataType: string
+		dataCategory: City
+		summarizeBy: none
+		sourceColumn: City
+
+	column StreetAddress
+		dataType: string
+		summarizeBy: none
+		sourceColumn: StreetAddress
+
+	column TerytCode
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: TerytCode
+
+	column Latitude
+		dataType: double
+		dataCategory: Latitude
+		summarizeBy: none
+		sourceColumn: Latitude
+
+	column Longitude
+		dataType: double
+		dataCategory: Longitude
+		summarizeBy: none
+		sourceColumn: Longitude
+
+	/// Straight-line Haversine distance in meters from candidate location
+	column DistanceMeters
+		dataType: int64
+		formatString: #,##0
+		summarizeBy: none
+		sourceColumn: DistanceMeters
+
+	column OpeningDate
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		summarizeBy: none
+		sourceColumn: OpeningDate
+
+	/// Store operating tenure in months
+	column StoreAgeMonths
+		dataType: int64
+		formatString: #,##0
+		summarizeBy: none
+		sourceColumn: StoreAgeMonths
+
+	/// Store operating tenure in years
+	column StoreAgeYears
+		dataType: decimal
+		formatString: 0.0
+		summarizeBy: average
+		sourceColumn: StoreAgeYears
+
+	column LocationType
+		dataType: string
+		summarizeBy: none
+		sourceColumn: LocationType
+
+	column PremisesType
+		dataType: string
+		summarizeBy: none
+		sourceColumn: PremisesType
+
+	column LocationFunctionCode
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: LocationFunctionCode
+
+	/// Total leased area (m2)
+	column TotalAreaSqm
+		dataType: decimal
+		formatString: #,##0.0
+		summarizeBy: average
+		sourceColumn: TotalAreaSqm
+
+	/// Net sales area (m2)
+	column SalesAreaSqm
+		dataType: decimal
+		formatString: #,##0.0
+		summarizeBy: average
+		sourceColumn: SalesAreaSqm
+
+	/// Indexed contract monthly rent per m2 (PLN/m2)
+	column ContractRentPerSqm
+		dataType: decimal
+		formatString: #,##0.00
+		summarizeBy: average
+		sourceColumn: ContractRentPerSqm
+
+	/// Indexed contract total monthly rent (PLN)
+	column ContractRentTotal
+		dataType: decimal
+		formatString: #,##0.00
+		summarizeBy: average
+		sourceColumn: ContractRentTotal
+
+	/// Combined City and Store Code display label
+	column CityStoreLabel
+		dataType: string
+		summarizeBy: none
+		sourceColumn: CityStoreLabel
+
+	/// Trailing 6-month average actual monthly rent from store ledger
+	column L6MAvgRentTotal
+		dataType: decimal
+		formatString: #,##0.00
+		summarizeBy: average
+		sourceColumn: L6MAvgRentTotal
+
+	/// Trailing 6-month average actual monthly rent per m2 from store ledger
+	column L6MAvgRentPerSqm
+		dataType: decimal
+		formatString: #,##0.00
+		summarizeBy: average
+		sourceColumn: L6MAvgRentPerSqm
+
+	/// Rounded integer sales area key linked to DimSalesArea
+	column SalesAreaSqmInt = MIN(180, MAX(30, ROUND(FactOpenStores[SalesAreaSqm], 0)))
+		dataType: int64
+		isHidden
+		summarizeBy: none
+
+
+
+	partition FactOpenStores = m
+		mode: import
+		source =
+			let
+				Source = Csv.Document(File.Contents(#"DataFolderPath" & "\fact_open_stores.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				#"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				#"Changed Types" = Table.TransformColumnTypes(#"Promoted Headers", {{"LocationID", Int64.Type}, {"CandidateStoreCode", type text}, {"PeerStoreCode", type text}, {"City", type text}, {"StreetAddress", type text}, {"TerytCode", type text}, {"Latitude", type number}, {"Longitude", type number}, {"DistanceMeters", Int64.Type}, {"OpeningDate", type date}, {"StoreAgeMonths", Int64.Type}, {"StoreAgeYears", Currency.Type}, {"LocationType", type text}, {"PremisesType", type text}, {"LocationFunctionCode", type text}, {"TotalAreaSqm", Currency.Type}, {"SalesAreaSqm", Currency.Type}, {"ContractRentPerSqm", Currency.Type}, {"ContractRentTotal", Currency.Type}, {"CityStoreLabel", type text}}, "en-US"),
+				HistSource = Csv.Document(File.Contents(#"DataFolderPath" & "\fact_store_rent_history.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				HistHeaders = Table.PromoteHeaders(HistSource, [PromoteAllScalars=true]),
+				HistTyped = Table.TransformColumnTypes(HistHeaders, {{"PeerStoreCode", type text}, {"ActualMonthlyRent", Currency.Type}, {"ActualRentPerSqm", Currency.Type}}, "en-US"),
+				HistGrouped = Table.Group(HistTyped, {"PeerStoreCode"}, {{"L6MAvgRentTotal", each List.Average([ActualMonthlyRent]), Currency.Type}, {"L6MAvgRentPerSqm", each List.Average([ActualRentPerSqm]), Currency.Type}}),
+				Merged = Table.NestedJoin(#"Changed Types", {"PeerStoreCode"}, HistGrouped, {"PeerStoreCode"}, "Hist", JoinKind.LeftOuter),
+				Expanded = Table.ExpandTableColumn(Merged, "Hist", {"L6MAvgRentTotal", "L6MAvgRentPerSqm"}, {"L6MAvgRentTotal", "L6MAvgRentPerSqm"})
+			in
+				Expanded
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

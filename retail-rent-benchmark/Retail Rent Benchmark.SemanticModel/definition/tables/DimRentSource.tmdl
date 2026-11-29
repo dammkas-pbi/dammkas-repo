@@ -1,0 +1,26 @@
+/// Toggle between Indexed Contract Rent and Last 6M Actual Ledger Rent
+table DimRentSource
+
+	column RentSource
+		dataType: string
+		summarizeBy: none
+		sourceColumn: [RentSource]
+		sortByColumn: SortOrder
+
+	column SortOrder
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: [SortOrder]
+
+	partition DimRentSource = calculated
+		mode: import
+		source =
+			DATATABLE(
+			    "RentSource", STRING,
+			    "SortOrder", INTEGER,
+			    {
+			        {"Indexed Contract Rent", 1},
+			        {"Last 6M Actual Rent", 2}
+			    }
+			)
