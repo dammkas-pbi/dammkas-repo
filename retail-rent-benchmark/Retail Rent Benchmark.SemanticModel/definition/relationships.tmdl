@@ -34,10 +34,6 @@ relationship Rel_SimilarStores_StoreAge
 	fromColumn: FactSimilarStores.StoreAgeMonths
 	toColumn: DimStoreAge.StoreAgeMonths
 
-relationship Rel_ApprovedProjects_StoreAge
-	fromColumn: FactApprovedProjects.StoreAgeMonths
-	toColumn: DimStoreAge.StoreAgeMonths
-
 relationship Rel_OpenStores_LocationType
 	fromColumn: FactOpenStores.LocationType
 	toColumn: DimLocationType.LocationType
@@ -99,13 +95,13 @@ relationship Rel_Listings_Map
 	toColumn: DimListingsMap.PointLabel
 
 relationship Rel_OpenStores_SalesArea
-	fromColumn: FactOpenStores.SalesAreaSqmInt
+	fromColumn: FactOpenStores.SalesAreaSqm
 	toColumn: DimSalesArea.SalesAreaSqm
 
 relationship Rel_SimilarStores_SalesArea
-	fromColumn: FactSimilarStores.SalesAreaSqmInt
+	fromColumn: FactSimilarStores.SalesAreaSqm
 	toColumn: DimSalesArea.SalesAreaSqm
 
 relationship Rel_ApprovedProjects_SalesArea
-	fromColumn: FactApprovedProjects.SalesAreaSqmInt
+	fromColumn: FactApprovedProjects.SalesAreaSqm
 	toColumn: DimSalesArea.SalesAreaSqm

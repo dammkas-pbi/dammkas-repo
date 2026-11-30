@@ -3,37 +3,17 @@
   "name": "c00000000000000001d7",
   "position": {
     "x": 32,
-    "y": 652,
-    "z": 1200,
-    "width": 920,
-    "height": 396,
-    "tabOrder": 1200
+    "y": 90,
+    "z": 1600,
+    "width": 232,
+    "height": 118,
+    "tabOrder": 1600
   },
   "visual": {
-    "visualType": "scatterChart",
+    "visualType": "cardVisual",
     "query": {
       "queryState": {
-        "Category": {
-          "projections": [
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "DimProjectsMap"
-                    }
-                  },
-                  "Property": "PointLabel"
-                }
-              },
-              "queryRef": "DimProjectsMap.PointLabel",
-              "nativeQueryRef": "PointLabel",
-              "displayName": "Location",
-              "active": true
-            }
-          ]
-        },
-        "X": {
+        "Data": {
           "projections": [
             {
               "field": {
@@ -43,354 +23,67 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Projects Scatter X Area"
+                  "Property": "Projects Detail Count"
                 }
               },
-              "queryRef": "_Measures.Projects Scatter X Area",
-              "nativeQueryRef": "Projects Scatter X Area",
-              "displayName": "Total Area (m²)"
-            }
-          ]
-        },
-        "Y": {
-          "projections": [
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_Measures"
-                    }
-                  },
-                  "Property": "Projects Scatter Y Rent"
-                }
-              },
-              "queryRef": "_Measures.Projects Scatter Y Rent",
-              "nativeQueryRef": "Projects Scatter Y Rent",
-              "displayName": "Monthly Rent (PLN)"
-            }
-          ]
-        },
-        "Tooltips": {
-          "projections": [
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_Measures"
-                    }
-                  },
-                  "Property": "Projects Diff vs Benchmark"
-                }
-              },
-              "queryRef": "_Measures.Projects Diff vs Benchmark",
-              "nativeQueryRef": "Projects Diff vs Benchmark",
-              "displayName": "Diff vs. Selected Site"
+              "queryRef": "_Measures.Projects Detail Count",
+              "nativeQueryRef": "Projects Detail Count",
+              "displayName": "Peers in Selection"
             }
           ]
         }
       }
     },
     "objects": {
-      "categoryLabels": [
+      "value": [
         {
           "properties": {
-            "show": {
+            "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
-                }
-              }
-            }
-          }
-        }
-      ],
-      "dataPoint": [
-        {
-          "properties": {
-            "fill": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Conditional": {
-                      "Cases": [
-                        {
-                          "Condition": {
-                            "Comparison": {
-                              "ComparisonKind": 1,
-                              "Left": {
-                                "Measure": {
-                                  "Expression": {
-                                    "SourceRef": {
-                                      "Entity": "_Measures"
-                                    }
-                                  },
-                                  "Property": "Projects Diff vs Benchmark"
-                                }
-                              },
-                              "Right": {
-                                "Literal": {
-                                  "Value": "0D"
-                                }
-                              }
-                            }
-                          },
-                          "Value": {
-                            "Literal": {
-                              "Value": "'#16A34A'"
-                            }
-                          }
-                        },
-                        {
-                          "Condition": {
-                            "Comparison": {
-                              "ComparisonKind": 3,
-                              "Left": {
-                                "Measure": {
-                                  "Expression": {
-                                    "SourceRef": {
-                                      "Entity": "_Measures"
-                                    }
-                                  },
-                                  "Property": "Projects Diff vs Benchmark"
-                                }
-                              },
-                              "Right": {
-                                "Literal": {
-                                  "Value": "0D"
-                                }
-                              }
-                            }
-                          },
-                          "Value": {
-                            "Literal": {
-                              "Value": "'#DC2626'"
-                            }
-                          }
-                        },
-                        {
-                          "Condition": {
-                            "Comparison": {
-                              "ComparisonKind": 0,
-                              "Left": {
-                                "Measure": {
-                                  "Expression": {
-                                    "SourceRef": {
-                                      "Entity": "_Measures"
-                                    }
-                                  },
-                                  "Property": "Projects Diff vs Benchmark"
-                                }
-                              },
-                              "Right": {
-                                "Literal": {
-                                  "Value": "0D"
-                                }
-                              }
-                            }
-                          },
-                          "Value": {
-                            "Literal": {
-                              "Value": "'#64748B'"
-                            }
-                          }
-                        }
-                      ]
-                    }
-                  }
-                }
-              }
-            }
-          },
-          "selector": {
-            "data": [
-              {
-                "dataViewWildcard": {
-                  "matchingOption": 1
-                }
-              }
-            ]
-          }
-        },
-        {
-          "properties": {
-            "fill": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#D9822B'"
-                    }
-                  }
-                }
-              }
-            }
-          },
-          "selector": {
-            "data": [
-              {
-                "scopeId": {
-                  "Comparison": {
-                    "ComparisonKind": 0,
-                    "Left": {
-                      "Column": {
-                        "Expression": {
-                          "SourceRef": {
-                            "Entity": "DimProjectsMap"
-                          }
-                        },
-                        "Property": "PointLabel"
-                      }
-                    },
-                    "Right": {
-                      "Literal": {
-                        "Value": "'Selected Location'"
-                      }
-                    }
-                  }
-                }
-              }
-            ]
-          }
-        }
-      ],
-      "bubbles": [
-        {
-          "properties": {
-            "markerShape": {
-              "expr": {
-                "Literal": {
-                  "Value": "'diamond'"
+                  "Value": "26D"
                 }
               }
             },
-            "bubbleSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "-2L"
-                }
-              }
-            }
-          }
-        },
-        {
-          "properties": {
-            "markerShape": {
-              "expr": {
-                "Literal": {
-                  "Value": "'circle'"
-                }
-              }
-            },
-            "bubbleSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "-2L"
-                }
-              }
-            }
-          },
-          "selector": {
-            "data": [
-              {
-                "scopeId": {
-                  "Comparison": {
-                    "ComparisonKind": 0,
-                    "Left": {
-                      "Column": {
-                        "Expression": {
-                          "SourceRef": {
-                            "Entity": "DimProjectsMap"
-                          }
-                        },
-                        "Property": "PointLabel"
-                      }
-                    },
-                    "Right": {
-                      "Literal": {
-                        "Value": "'Selected Location'"
-                      }
-                    }
-                  }
-                }
-              }
-            ]
-          }
-        }
-      ],
-      "markers": [
-        {
-          "properties": {
-            "borderShow": {
+            "bold": {
               "expr": {
                 "Literal": {
                   "Value": "true"
                 }
               }
             },
-            "borderColorMatchFill": {
-              "expr": {
-                "Literal": {
-                  "Value": "false"
-                }
-              }
-            },
-            "borderColor": {
+            "fontColor": {
               "solid": {
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#1A1A1A'"
+                      "Value": "'#262E2F'"
                     }
                   }
                 }
               }
             },
-            "borderTransparency": {
-              "expr": {
-                "Literal": {
-                  "Value": "0D"
-                }
-              }
-            },
-            "borderWidth": {
+            "labelDisplayUnits": {
               "expr": {
                 "Literal": {
                   "Value": "1D"
                 }
               }
+            },
+            "horizontalAlignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'left'"
+                }
+              }
             }
           },
           "selector": {
-            "data": [
-              {
-                "scopeId": {
-                  "Comparison": {
-                    "ComparisonKind": 0,
-                    "Left": {
-                      "Column": {
-                        "Expression": {
-                          "SourceRef": {
-                            "Entity": "DimProjectsMap"
-                          }
-                        },
-                        "Property": "PointLabel"
-                      }
-                    },
-                    "Right": {
-                      "Literal": {
-                        "Value": "'Selected Location'"
-                      }
-                    }
-                  }
-                }
-              }
-            ]
+            "id": "default"
           }
         }
       ],
-      "categoryAxis": [
+      "label": [
         {
           "properties": {
             "show": {
@@ -400,40 +93,14 @@
                 }
               }
             },
-            "start": {
+            "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "0D"
+                  "Value": "10D"
                 }
               }
             },
-            "end": {
-              "expr": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_Measures"
-                    }
-                  },
-                  "Property": "Projects Scatter Max X"
-                }
-              }
-            },
-            "showAxisTitle": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "titleText": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Total Area (m²)'"
-                }
-              }
-            },
-            "labelColor": {
+            "fontColor": {
               "solid": {
                 "color": {
                   "expr": {
@@ -444,139 +111,88 @@
                 }
               }
             },
-            "titleColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#262E2F'"
-                    }
-                  }
-                }
-              }
-            },
-            "fontSize": {
+            "position": {
               "expr": {
                 "Literal": {
-                  "Value": "9D"
+                  "Value": "'aboveValue'"
                 }
               }
-            },
-            "gridlineShow": {
+            }
+          },
+          "selector": {
+            "id": "default"
+          }
+        }
+      ],
+      "outline": [
+        {
+          "properties": {
+            "show": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "false"
                 }
               }
-            },
-            "gridlineColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#E5E7E6'"
-                    }
-                  }
+            }
+          },
+          "selector": {
+            "id": "default"
+          }
+        }
+      ],
+      "fillCustom": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
                 }
               }
             }
           }
         }
       ],
-      "valueAxis": [
+      "padding": [
         {
           "properties": {
-            "show": {
+            "paddingUniform": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "4D"
                 }
               }
-            },
-            "start": {
+            }
+          },
+          "selector": {
+            "id": "default"
+          }
+        }
+      ],
+      "layout": [
+        {
+          "properties": {
+            "paddingUniform": {
               "expr": {
                 "Literal": {
                   "Value": "0D"
                 }
               }
             },
-            "end": {
-              "expr": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_Measures"
-                    }
-                  },
-                  "Property": "Projects Scatter Max Y"
-                }
-              }
-            },
-            "showAxisTitle": {
+            "alignment": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "titleText": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Monthly Rent (PLN)'"
-                }
-              }
-            },
-            "labelColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#727778'"
-                    }
-                  }
-                }
-              }
-            },
-            "titleColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#262E2F'"
-                    }
-                  }
-                }
-              }
-            },
-            "fontSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "9D"
-                }
-              }
-            },
-            "gridlineShow": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "gridlineColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#E5E7E6'"
-                    }
-                  }
+                  "Value": "'middle'"
                 }
               }
             }
+          },
+          "selector": {
+            "id": "default"
           }
         }
       ],
-      "ratioLine": [
+      "accentBar": [
         {
           "properties": {
             "show": {
@@ -585,41 +201,39 @@
                   "Value": "true"
                 }
               }
-            },
-            "displayName": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Average Rent / m² Slope'"
+            }
+          }
+        },
+        {
+          "properties": {
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#B45309'"
+                    }
+                  }
                 }
               }
             },
             "width": {
               "expr": {
                 "Literal": {
-                  "Value": "2D"
+                  "Value": "4D"
                 }
               }
             },
-            "transparency": {
+            "position": {
               "expr": {
                 "Literal": {
-                  "Value": "45D"
+                  "Value": "'Left'"
                 }
               }
             }
-          }
-        }
-      ],
-      "legend": [
-        {
-          "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "false"
-                }
-              }
-            }
+          },
+          "selector": {
+            "id": "default"
           }
         }
       ]
@@ -631,84 +245,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "text": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Monthly Rent vs. Total Area (m²) - Peers & Selected Site'"
-                }
-              }
-            },
-            "fontSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "11D"
-                }
-              }
-            },
-            "fontFamily": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Segoe UI Semibold'"
-                }
-              }
-            },
-            "fontColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#262E2F'"
-                    }
-                  }
-                }
-              }
-            }
-          }
-        }
-      ],
-      "subTitle": [
-        {
-          "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "text": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Ratio line = avg rent/m²  ·  Green = peer pricier  ·  Red = peer cheaper  ·  Orange = selected site  ·  Click to cross-filter'"
-                }
-              }
-            },
-            "fontSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "9D"
-                }
-              }
-            },
-            "italic": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "fontColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#727778'"
-                    }
-                  }
+                  "Value": "false"
                 }
               }
             }
@@ -790,14 +327,14 @@
             "top": {
               "expr": {
                 "Literal": {
-                  "Value": "8D"
+                  "Value": "4D"
                 }
               }
             },
             "bottom": {
               "expr": {
                 "Literal": {
-                  "Value": "8D"
+                  "Value": "4D"
                 }
               }
             },
@@ -812,19 +349,6 @@
               "expr": {
                 "Literal": {
                   "Value": "8D"
-                }
-              }
-            }
-          }
-        }
-      ],
-      "general": [
-        {
-          "properties": {
-            "altText": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Unified cross-filtering scatter chart comparing selected site (orange) against peers (green/red) with ratio line'"
                 }
               }
             }

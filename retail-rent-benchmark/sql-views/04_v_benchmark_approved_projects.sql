@@ -1,122 +1,71 @@
 -- =============================================================================
 -- View:    METROFRESH_DW.EXPANSION.V_BENCHMARK_APPROVED_PROJECTS
 -- Target:  FactApprovedProjects (Power BI Semantic Model — Post-IC Pipeline)
--- Engine:  Snowflake SQL (Self-Join Geospatial + Contract-to-IC Rent Fallback)
+-- Engine:  Snowflake SQL (Geospatial Pipeline Pairing + Stage-Based Rent Basis)
 -- Author:  Portfolio Case Study — MetroFresh Express Retail Rent Benchmark
 -- =============================================================================
--- Business Purpose:
---   Benchmarks each candidate site against nearby Investment Committee (IC)-
---   approved pipeline projects within 10 km. Captures forward-looking market
---   rent dynamics (recently negotiated leases not yet open) so expansion
---   committees compare proposed rents against the freshest signed deals.
---
 -- Key Engineering Highlights:
---   1. Spatial self-join with `cand.location_id <> proj.location_id` and
---      ST_DWITHIN(..., 10000) + ST_DISTANCE.
---   2. Resilient rent coalescing: falls back from final signed contract rent
---      to IC-application rent whenever a lease is still in signature stage,
---      preventing NULL gaps in benchmark distributions.
---   3. Restricts strictly to active post-IC pipeline stages.
+--   1. Benchmarks each candidate site against post-IC pipeline projects within
+--      10,000 m (10 km) across active rollout stages ('IC Approved',
+--      'Lease Signed', 'Fit-Out In Progress').
+--   2. Exposes explicit `rent_basis` ('IC application' vs 'Signed contract')
+--      alongside coalesced effective rent so Investment Committee reviewers know
+--      whether each pipeline peer reflects an IC cap or an executed lease.
 -- =============================================================================
 
-CREATE OR REPLACE VIEW METROFRESH_DW.EXPANSION.V_BENCHMARK_APPROVED_PROJECTS (
-    LOCATION_ID,
-    PROJECT_ID,
-    PROJECT_CODE,
-    CITY,
-    STREET_ADDRESS,
-    LATITUDE,
-    LONGITUDE,
-    DISTANCE_METERS,
-    APPROVAL_DATE,
-    PROJECT_STATUS,
-    STORE_AGE_MONTHS,
-    LOCATION_TYPE,
-    PREMISES_TYPE,
-    LOCATION_FUNCTION_CODE,
-    TOTAL_AREA_SQM,
-    SALES_AREA_SQM,
-    CONTRACT_RENT_PER_SQM,
-    CONTRACT_RENT_TOTAL,
-    L6M_AVG_RENT_TOTAL,
-    PHOTO_URL,
-    MAP_URL,
-    CITY_PROJECT_LABEL
-) AS
-WITH pipeline_pairs AS (
+CREATE OR REPLACE VIEW METROFRESH_DW.EXPANSION.V_BENCHMARK_APPROVED_PROJECTS AS
+WITH projects AS (
     SELECT
-        cand.location_id,
-        proj.location_id                                                   AS project_id,
-        proj.project_code,
-        proj.city,
-        proj.street_address,
-        proj.latitude,
-        proj.longitude,
-        ROUND(
-            ST_DISTANCE(
-                ST_MAKEPOINT(cand.longitude, cand.latitude),
-                ST_MAKEPOINT(proj.longitude, proj.latitude)
-            ),
-            0
-        )::NUMBER(10, 0)                                                   AS distance_meters,
-        proj.ic_approval_date                                              AS approval_date,
-        proj.store_status                                                  AS project_status,
-        DATEDIFF('month', proj.ic_approval_date, CURRENT_DATE())           AS store_age_months,
-        proj.location_type,
-        proj.premises_type,
-        proj.location_function_code,
-        proj.total_area_sqm,
-        proj.sales_area_sqm,
-        -- Fallback to IC-approved application rent while final lease contract is pending signature
-        CASE
-            WHEN proj.contract_rent_per_sqm IS NULL THEN proj.application_rent_per_sqm
-            ELSE proj.contract_rent_per_sqm
-        END                                                                AS contract_rent_per_sqm,
-        CASE
-            WHEN proj.contract_rent_total IS NULL THEN proj.application_rent_total
-            ELSE proj.contract_rent_total
-        END                                                                AS contract_rent_total,
-        proj.l6m_avg_rent_total,
-        proj.photo_url,
-        proj.map_url,
-        proj.city || ' - ' || proj.project_code                            AS city_project_label
-    FROM METROFRESH_DW.EXPANSION.V_MASTER_LOCATIONS AS cand
-    INNER JOIN METROFRESH_DW.EXPANSION.V_MASTER_LOCATIONS AS proj
-        ON cand.location_id <> proj.location_id
-       AND ST_DWITHIN(
-            ST_MAKEPOINT(cand.longitude, cand.latitude),
-            ST_MAKEPOINT(proj.longitude, proj.latitude),
-            10000 -- 10 km pipeline benchmark radius
-        )
-       AND proj.store_status IN (
-            'IC Approved',
-            'Lease Negotiation',
-            'Lease Signed',
-            'Handover',
-            'Fit-Out'
-        )
+        p.*,
+        ST_MAKEPOINT(p.longitude, p.latitude) AS geo,
+        DATEDIFF('month', p.approval_date, d.snapshot_date)
+            - CASE WHEN DAY(p.approval_date) > DAY(d.snapshot_date) THEN 1 ELSE 0 END AS months_since_approval,
+        CASE p.project_status
+            WHEN 'IC Approved' THEN 'IC application'
+            ELSE 'Signed contract'
+        END AS rent_basis,
+        CASE p.project_status
+            WHEN 'IC Approved' THEN p.application_rent_per_sqm
+            ELSE p.contract_rent_per_sqm
+        END AS effective_rent_per_sqm,
+        CASE p.project_status
+            WHEN 'IC Approved' THEN p.application_rent_total
+            ELSE p.contract_rent_total
+        END AS effective_rent_total
+    FROM METROFRESH_DW.CORE.APPROVED_PROJECT_SNAPSHOT AS p
+    INNER JOIN METROFRESH_DW.EXPANSION.V_RENT_BENCHMARK_DATE AS d
+        ON d.snapshot_date = p.snapshot_date
+    WHERE p.project_id IS NOT NULL
+      AND p.project_status IN ('IC Approved', 'Lease Signed', 'Fit-Out In Progress')
+      AND p.approval_date <= d.snapshot_date
+      AND p.longitude BETWEEN -180 AND 180
+      AND p.latitude BETWEEN -90 AND 90
 )
 SELECT
-    location_id,
-    project_id,
-    project_code,
-    city,
-    street_address,
-    latitude,
-    longitude,
-    distance_meters,
-    approval_date,
-    project_status,
-    store_age_months,
-    location_type,
-    premises_type,
-    location_function_code,
-    total_area_sqm,
-    sales_area_sqm,
-    contract_rent_per_sqm,
-    contract_rent_total,
-    l6m_avg_rent_total,
-    photo_url,
-    map_url,
-    city_project_label
-FROM pipeline_pairs;
+    c.location_id,
+    p.project_id,
+    p.project_code,
+    p.city,
+    p.street_address,
+    p.latitude,
+    p.longitude,
+    CEIL(ST_DISTANCE(c.geo, p.geo))     AS distance_meters,
+    p.approval_date,
+    p.project_status,
+    p.months_since_approval             AS store_age_months,
+    p.location_type,
+    p.premises_type,
+    p.location_function_code,
+    p.total_area_sqm,
+    p.sales_area_sqm,
+    p.effective_rent_per_sqm            AS contract_rent_per_sqm,
+    p.effective_rent_total              AS contract_rent_total,
+    p.city || ' - ' || p.project_code   AS city_project_label,
+    p.rent_basis
+FROM METROFRESH_DW.EXPANSION.V_RENT_BENCHMARK_CANDIDATES AS c
+INNER JOIN projects AS p
+    ON p.snapshot_date = c.snapshot_date
+   AND p.source_location_id IS DISTINCT FROM c.location_id
+   AND ST_DWITHIN(c.geo, p.geo, 10000) -- 10 km pipeline benchmark radius
+WHERE p.effective_rent_per_sqm > 0
+  AND p.effective_rent_total > 0;

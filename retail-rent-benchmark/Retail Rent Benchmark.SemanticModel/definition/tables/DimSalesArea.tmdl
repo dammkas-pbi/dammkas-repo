@@ -1,12 +1,19 @@
-/// Sales floor area numeric slicer table (m2)
+/// Exact decimal sales floor area slicer table (m2) conformed across Open, Similar, and Projects
 table DimSalesArea
 
 	column SalesAreaSqm
-		dataType: int64
-		formatString: #,##0
+		dataType: decimal
+		formatString: #,##0.00
 		summarizeBy: none
 		sourceColumn: [Value]
 
 	partition DimSalesArea = calculated
 		mode: import
-		source = GENERATESERIES(30, 180, 1)
+		source =
+			DISTINCT(
+			    UNION(
+			        SELECTCOLUMNS(DISTINCT(FactOpenStores[SalesAreaSqm]), "Value", FactOpenStores[SalesAreaSqm]),
+			        SELECTCOLUMNS(DISTINCT(FactSimilarStores[SalesAreaSqm]), "Value", FactSimilarStores[SalesAreaSqm]),
+			        SELECTCOLUMNS(DISTINCT(FactApprovedProjects[SalesAreaSqm]), "Value", FactApprovedProjects[SalesAreaSqm])
+			    )
+			)

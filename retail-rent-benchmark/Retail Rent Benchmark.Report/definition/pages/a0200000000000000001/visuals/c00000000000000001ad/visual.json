@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.5.0/schema.json",
   "name": "c00000000000000001ad",
   "position": {
-    "x": 1680,
-    "y": 18,
-    "z": 2500,
-    "width": 208,
-    "height": 42,
-    "tabOrder": 2500
+    "x": 1384,
+    "y": 1006,
+    "z": 20410,
+    "width": 214,
+    "height": 40,
+    "tabOrder": 20410
   },
   "visual": {
     "visualType": "actionButton",
@@ -29,14 +29,14 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Full Data Table ->'"
+                  "Value": "'Clear Workspace Slicers'"
                 }
               }
             },
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "10D"
+                  "Value": "9.5D"
                 }
               }
             },
@@ -52,7 +52,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#0B2933'"
+                      "Value": "'#262E2F'"
                     }
                   }
                 }
@@ -159,7 +159,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#61C2D9'"
+                      "Value": "'#F7F8F7'"
                     }
                   }
                 }
@@ -184,7 +184,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#262E2F'"
+                      "Value": "'#D7DEDC'"
                     }
                   }
                 }
@@ -222,7 +222,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#D7DEDC'"
+                      "Value": "'#8E9996'"
                     }
                   }
                 }
@@ -350,21 +350,14 @@
             "type": {
               "expr": {
                 "Literal": {
-                  "Value": "'Bookmark'"
-                }
-              }
-            },
-            "bookmark": {
-              "expr": {
-                "Literal": {
-                  "Value": "'b0000000000000000102'"
+                  "Value": "'ClearAllSlicers'"
                 }
               }
             },
             "tooltip": {
               "expr": {
                 "Literal": {
-                  "Value": "'Open full peer table for Benchmark - Market Listings (or right-click any Deneb histogram bar -> Drill through to inspect exact locations in that bin)'"
+                  "Value": "'Clear active slicers across all workspace views'"
                 }
               }
             }

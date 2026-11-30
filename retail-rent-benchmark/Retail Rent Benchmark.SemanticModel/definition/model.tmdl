@@ -8,7 +8,7 @@ model Model
 
 annotation __PBI_TimeIntelligenceEnabled = 0
 
-annotation PBI_QueryOrder = ["DataFolderPath","DimLocation","FactOpenStores","FactSimilarStores","FactApprovedProjects","FactMarketListings","DimRegion"]
+annotation PBI_QueryOrder = ["DataFolderPath","BenchmarkSnapshotDate","ReadBenchmarkCsv","DimLocation","FactOpenStores","FactSimilarStores","FactApprovedProjects","FactMarketListings","DimRegion"]
 
 ref table DimLocation
 ref table FactOpenStores

@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.5.0/schema.json",
   "name": "c0000000000000000166",
   "position": {
-    "x": 28,
-    "y": 18,
-    "z": 2500,
-    "width": 112,
-    "height": 42,
-    "tabOrder": 2500
+    "x": 1384,
+    "y": 1006,
+    "z": 20410,
+    "width": 214,
+    "height": 40,
+    "tabOrder": 20410
   },
   "visual": {
     "visualType": "actionButton",
@@ -29,7 +29,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'← One-Pager'"
+                  "Value": "'Clear Workspace Slicers'"
                 }
               }
             },
@@ -52,7 +52,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#FFFFFF'"
+                      "Value": "'#262E2F'"
                     }
                   }
                 }
@@ -159,7 +159,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#364340'"
+                      "Value": "'#F7F8F7'"
                     }
                   }
                 }
@@ -184,7 +184,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#262E2F'"
+                      "Value": "'#D7DEDC'"
                     }
                   }
                 }
@@ -350,21 +350,14 @@
             "type": {
               "expr": {
                 "Literal": {
-                  "Value": "'Bookmark'"
-                }
-              }
-            },
-            "bookmark": {
-              "expr": {
-                "Literal": {
-                  "Value": "'b00000000000000000fb'"
+                  "Value": "'ClearAllSlicers'"
                 }
               }
             },
             "tooltip": {
               "expr": {
                 "Literal": {
-                  "Value": "'Return to Executive One-Pager for this location'"
+                  "Value": "'Clear active slicers across all workspace views'"
                 }
               }
             }

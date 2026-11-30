@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.5.0/schema.json",
   "name": "c000000000000000015e",
   "position": {
-    "x": 1384,
-    "y": 222,
-    "z": 20320,
+    "x": 1641,
+    "y": 108,
+    "z": 20305,
     "width": 243,
     "height": 104,
-    "tabOrder": 20320
+    "tabOrder": 20305
   },
   "visual": {
     "visualType": "slicer",
@@ -20,14 +20,14 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "DimSalesArea"
+                      "Entity": "DimStoreAge"
                     }
                   },
-                  "Property": "SalesAreaSqm"
+                  "Property": "StoreAgeMonths"
                 }
               },
-              "queryRef": "DimSalesArea.SalesAreaSqm",
-              "nativeQueryRef": "SalesAreaSqm"
+              "queryRef": "DimStoreAge.StoreAgeMonths",
+              "nativeQueryRef": "StoreAgeMonths"
             }
           ]
         }
@@ -60,7 +60,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Sales Area (m²)'"
+                  "Value": "'Store Age (Months)'"
                 }
               }
             }
@@ -212,7 +212,7 @@
       ]
     },
     "syncGroup": {
-      "groupName": "Sync_SalesArea",
+      "groupName": "Sync_StoreAge",
       "fieldChanges": true,
       "filterChanges": true
     }

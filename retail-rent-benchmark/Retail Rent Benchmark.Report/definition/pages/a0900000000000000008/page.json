@@ -75,7 +75,7 @@
   "filterConfig": {
     "filters": [
       {
-        "name": "f00000000000000002d6",
+        "name": "f0000000000000000297",
         "field": {
           "Column": {
             "Expression": {
@@ -92,12 +92,12 @@
     ]
   },
   "pageBinding": {
-    "name": "f00000000000000002d8",
+    "name": "f0000000000000000299",
     "type": "Drillthrough",
     "parameters": [
       {
-        "name": "f00000000000000002d7",
-        "boundFilter": "f00000000000000002d6",
+        "name": "f0000000000000000298",
+        "boundFilter": "f0000000000000000297",
         "fieldExpr": {
           "Column": {
             "Expression": {
@@ -110,5 +110,37 @@
         }
       }
     ]
-  }
+  },
+  "visualInteractions": [
+    {
+      "source": "c0000000000000000295",
+      "target": "c000000000000000028c",
+      "type": "NoFilter"
+    },
+    {
+      "source": "c0000000000000000295",
+      "target": "c0000000000000000290",
+      "type": "NoFilter"
+    },
+    {
+      "source": "c0000000000000000295",
+      "target": "c0000000000000000291",
+      "type": "NoFilter"
+    },
+    {
+      "source": "c0000000000000000295",
+      "target": "c0000000000000000292",
+      "type": "NoFilter"
+    },
+    {
+      "source": "c0000000000000000295",
+      "target": "c0000000000000000293",
+      "type": "NoFilter"
+    },
+    {
+      "source": "c0000000000000000295",
+      "target": "c0000000000000000294",
+      "type": "NoFilter"
+    }
+  ]
 }

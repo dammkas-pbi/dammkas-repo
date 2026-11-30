@@ -29,8 +29,9 @@ table DimBenchmarkAttributes
 			        {"Premises Type", 7},
 			        {"Total Area (m²)", 8},
 			        {"Sales Area (m²)", 9},
-			        {"Contract Rent / m²", 10},
-			        {"Contract Total Rent", 11},
-			        {"Expansion Manager", 12}
+			        {"Rent Basis", 10},
+			        {"Benchmark Rent / m²", 11},
+			        {"Benchmark Total Rent", 12},
+			        {"Expansion Manager", 13}
 			    }
 			)

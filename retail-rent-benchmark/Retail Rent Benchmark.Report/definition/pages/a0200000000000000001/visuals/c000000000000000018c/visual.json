@@ -2,10 +2,10 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.5.0/schema.json",
   "name": "c000000000000000018c",
   "position": {
-    "x": 1680,
+    "x": 28,
     "y": 18,
     "z": 2500,
-    "width": 208,
+    "width": 112,
     "height": 42,
     "tabOrder": 2500
   },
@@ -29,14 +29,14 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Full Data Table ->'"
+                  "Value": "'← One-Pager'"
                 }
               }
             },
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "10D"
+                  "Value": "9.5D"
                 }
               }
             },
@@ -52,7 +52,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#102A24'"
+                      "Value": "'#FFFFFF'"
                     }
                   }
                 }
@@ -159,7 +159,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#5CC09F'"
+                      "Value": "'#364340'"
                     }
                   }
                 }
@@ -222,7 +222,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#D7DEDC'"
+                      "Value": "'#8E9996'"
                     }
                   }
                 }
@@ -357,14 +357,14 @@
             "bookmark": {
               "expr": {
                 "Literal": {
-                  "Value": "'b0000000000000000101'"
+                  "Value": "'b00000000000000000fb'"
                 }
               }
             },
             "tooltip": {
               "expr": {
                 "Literal": {
-                  "Value": "'Open full peer table for Benchmark - Similar Stores (or right-click any Deneb histogram bar -> Drill through to inspect exact locations in that bin)'"
+                  "Value": "'Return to Executive One-Pager for this location'"
                 }
               }
             }

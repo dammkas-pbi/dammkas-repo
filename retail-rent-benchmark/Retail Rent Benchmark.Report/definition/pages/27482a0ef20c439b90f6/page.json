@@ -70,5 +70,57 @@
         }
       }
     ]
-  }
+  },
+  "visualInteractions": [
+    {
+      "source": "c00000000000000000ee",
+      "target": "c00000000000000000ca",
+      "type": "NoFilter"
+    },
+    {
+      "source": "c00000000000000000ee",
+      "target": "c00000000000000000dd",
+      "type": "NoFilter"
+    },
+    {
+      "source": "c00000000000000000ef",
+      "target": "c00000000000000000ca",
+      "type": "NoFilter"
+    },
+    {
+      "source": "c00000000000000000ef",
+      "target": "c00000000000000000dd",
+      "type": "NoFilter"
+    },
+    {
+      "source": "c00000000000000000f1",
+      "target": "c00000000000000000ca",
+      "type": "NoFilter"
+    },
+    {
+      "source": "c00000000000000000f1",
+      "target": "c00000000000000000dd",
+      "type": "NoFilter"
+    },
+    {
+      "source": "c00000000000000000f3",
+      "target": "c00000000000000000ca",
+      "type": "NoFilter"
+    },
+    {
+      "source": "c00000000000000000f3",
+      "target": "c00000000000000000dd",
+      "type": "NoFilter"
+    },
+    {
+      "source": "c00000000000000000f5",
+      "target": "c00000000000000000ca",
+      "type": "NoFilter"
+    },
+    {
+      "source": "c00000000000000000f5",
+      "target": "c00000000000000000dd",
+      "type": "NoFilter"
+    }
+  ]
 }

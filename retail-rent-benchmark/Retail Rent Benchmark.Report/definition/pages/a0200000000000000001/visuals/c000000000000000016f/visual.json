@@ -2,10 +2,10 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.5.0/schema.json",
   "name": "c000000000000000016f",
   "position": {
-    "x": 1500,
+    "x": 688,
     "y": 90,
     "z": 1600,
-    "width": 388,
+    "width": 392,
     "height": 118,
     "tabOrder": 1600
   },
@@ -23,12 +23,12 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Open Stores Max Rent"
+                  "Property": "Open Stores Detail Median Rent"
                 }
               },
-              "queryRef": "_Measures.Open Stores Max Rent",
-              "nativeQueryRef": "Open Stores Max Rent",
-              "displayName": "Max Rent"
+              "queryRef": "_Measures.Open Stores Detail Median Rent",
+              "nativeQueryRef": "Open Stores Detail Median Rent",
+              "displayName": "Median Rent"
             }
           ]
         }
@@ -156,7 +156,7 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Open Stores Max Ref Label"
+                  "Property": "Open Stores Detail Median Ref Label"
                 }
               }
             }
@@ -169,8 +169,8 @@
                 }
               }
             ],
-            "metadata": "_Measures.Open Stores Max Rent",
-            "id": "ref-openstoresmaxrent",
+            "metadata": "_Measures.Open Stores Detail Median Rent",
+            "id": "ref-openstoresdetailmedianrent",
             "order": 0
           }
         }
@@ -187,7 +187,7 @@
             }
           },
           "selector": {
-            "metadata": "_Measures.Open Stores Max Rent"
+            "metadata": "_Measures.Open Stores Detail Median Rent"
           }
         }
       ],
@@ -240,8 +240,8 @@
             }
           },
           "selector": {
-            "metadata": "_Measures.Open Stores Max Rent",
-            "id": "ref-openstoresmaxrent"
+            "metadata": "_Measures.Open Stores Detail Median Rent",
+            "id": "ref-openstoresdetailmedianrent"
           }
         }
       ],
@@ -264,8 +264,8 @@
             }
           },
           "selector": {
-            "metadata": "_Measures.Open Stores Max Rent",
-            "id": "ref-openstoresmaxrent"
+            "metadata": "_Measures.Open Stores Detail Median Rent",
+            "id": "ref-openstoresdetailmedianrent"
           }
         },
         {
@@ -278,7 +278,7 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Open Stores Max Ref Label"
+                  "Property": "Open Stores Detail Median Ref Label"
                 }
               }
             },
@@ -306,7 +306,7 @@
                                       "Entity": "_Measures"
                                     }
                                   },
-                                  "Property": "Open Stores Max Diff"
+                                  "Property": "Open Stores Detail Median Diff"
                                 }
                               },
                               "Right": {
@@ -333,7 +333,7 @@
                                       "Entity": "_Measures"
                                     }
                                   },
-                                  "Property": "Open Stores Max Diff"
+                                  "Property": "Open Stores Detail Median Diff"
                                 }
                               },
                               "Right": {
@@ -360,7 +360,7 @@
                                       "Entity": "_Measures"
                                     }
                                   },
-                                  "Property": "Open Stores Max Diff"
+                                  "Property": "Open Stores Detail Median Diff"
                                 }
                               },
                               "Right": {
@@ -387,7 +387,7 @@
                                       "Entity": "_Measures"
                                     }
                                   },
-                                  "Property": "Open Stores Max Diff"
+                                  "Property": "Open Stores Detail Median Diff"
                                 }
                               },
                               "Right": {
@@ -426,7 +426,7 @@
                                       "Entity": "_Measures"
                                     }
                                   },
-                                  "Property": "Open Stores Max Diff"
+                                  "Property": "Open Stores Detail Median Diff"
                                 }
                               },
                               "Right": {
@@ -453,7 +453,7 @@
                                       "Entity": "_Measures"
                                     }
                                   },
-                                  "Property": "Open Stores Max Diff"
+                                  "Property": "Open Stores Detail Median Diff"
                                 }
                               },
                               "Right": {
@@ -480,7 +480,7 @@
                                       "Entity": "_Measures"
                                     }
                                   },
-                                  "Property": "Open Stores Max Diff"
+                                  "Property": "Open Stores Detail Median Diff"
                                 }
                               },
                               "Right": {
@@ -507,7 +507,7 @@
                                       "Entity": "_Measures"
                                     }
                                   },
-                                  "Property": "Open Stores Max Diff"
+                                  "Property": "Open Stores Detail Median Diff"
                                 }
                               },
                               "Right": {
@@ -538,8 +538,8 @@
                 }
               }
             ],
-            "metadata": "_Measures.Open Stores Max Rent",
-            "id": "ref-openstoresmaxrent"
+            "metadata": "_Measures.Open Stores Detail Median Rent",
+            "id": "ref-openstoresdetailmedianrent"
           }
         }
       ],
@@ -784,6 +784,33 @@
               "expr": {
                 "Literal": {
                   "Value": "8D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "visualTooltip": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "type": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Canvas'"
+                }
+              }
+            },
+            "section": {
+              "expr": {
+                "Literal": {
+                  "Value": "'a1100000000000000010'"
                 }
               }
             }

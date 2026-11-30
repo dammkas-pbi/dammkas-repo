@@ -38,11 +38,26 @@
                       "Entity": "DimLocation"
                     }
                   },
-                  "Property": "ContractRentPerSqm"
+                  "Property": "BenchmarkRentBasis"
                 }
               },
-              "queryRef": "DimLocation.ContractRentPerSqm",
-              "nativeQueryRef": "ContractRentPerSqm",
+              "queryRef": "DimLocation.BenchmarkRentBasis",
+              "nativeQueryRef": "BenchmarkRentBasis",
+              "displayName": "Rent Basis"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimLocation"
+                    }
+                  },
+                  "Property": "BenchmarkRentPerSqm"
+                }
+              },
+              "queryRef": "DimLocation.BenchmarkRentPerSqm",
+              "nativeQueryRef": "BenchmarkRentPerSqm",
               "displayName": "Rent / m²"
             },
             {
@@ -53,11 +68,11 @@
                       "Entity": "DimLocation"
                     }
                   },
-                  "Property": "ContractRentTotal"
+                  "Property": "BenchmarkRentTotal"
                 }
               },
-              "queryRef": "DimLocation.ContractRentTotal",
-              "nativeQueryRef": "ContractRentTotal",
+              "queryRef": "DimLocation.BenchmarkRentTotal",
+              "nativeQueryRef": "BenchmarkRentTotal",
               "displayName": "Total Rent"
             },
             {
@@ -197,6 +212,23 @@
             }
           ]
         }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "DimLocation"
+                  }
+                },
+                "Property": "LocationIDText"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ]
       }
     },
     "objects": {
@@ -381,7 +413,7 @@
             }
           },
           "selector": {
-            "metadata": "DimLocation.ContractRentPerSqm"
+            "metadata": "DimLocation.BenchmarkRentBasis"
           }
         },
         {
@@ -416,7 +448,42 @@
             }
           },
           "selector": {
-            "metadata": "DimLocation.ContractRentTotal"
+            "metadata": "DimLocation.BenchmarkRentPerSqm"
+          }
+        },
+        {
+          "properties": {
+            "styleHeader": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "styleTotal": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "styleValues": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "alignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Center'"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "DimLocation.BenchmarkRentTotal"
           }
         },
         {
@@ -917,7 +984,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Searchable directory of 60 candidate store locations with rent, area, city, address, and status'"
+                  "Value": "'Searchable directory of 60 candidate store locations with stage-based rent basis, rate, area, city, address, and status'"
                 }
               }
             }

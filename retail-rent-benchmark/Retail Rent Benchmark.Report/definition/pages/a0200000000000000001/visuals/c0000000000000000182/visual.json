@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.5.0/schema.json",
   "name": "c0000000000000000182",
   "position": {
-    "x": 1384,
-    "y": 312,
-    "z": 20340,
+    "x": 1641,
+    "y": 108,
+    "z": 20305,
     "width": 243,
     "height": 80,
-    "tabOrder": 20340
+    "tabOrder": 20305
   },
   "visual": {
     "visualType": "slicer",
@@ -20,14 +20,14 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "DimLocationType"
+                      "Entity": "DimRegion"
                     }
                   },
-                  "Property": "LocationType"
+                  "Property": "Voivodeship"
                 }
               },
-              "queryRef": "DimLocationType.LocationType",
-              "nativeQueryRef": "LocationType"
+              "queryRef": "DimRegion.Voivodeship",
+              "nativeQueryRef": "Voivodeship"
             }
           ]
         }
@@ -60,7 +60,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Location Type'"
+                  "Value": "'Peer Voivodeship'"
                 }
               }
             }
@@ -194,7 +194,7 @@
       ]
     },
     "syncGroup": {
-      "groupName": "Sync_LocType",
+      "groupName": "Sync_PeerRegion",
       "fieldChanges": true,
       "filterChanges": true
     }

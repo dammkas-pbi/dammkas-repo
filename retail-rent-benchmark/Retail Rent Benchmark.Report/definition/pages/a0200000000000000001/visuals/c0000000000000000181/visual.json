@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.5.0/schema.json",
   "name": "c0000000000000000181",
   "position": {
-    "x": 1641,
-    "y": 198,
-    "z": 20325,
+    "x": 1384,
+    "y": 108,
+    "z": 20300,
     "width": 243,
-    "height": 104,
-    "tabOrder": 20325
+    "height": 80,
+    "tabOrder": 20300
   },
   "visual": {
     "visualType": "slicer",
@@ -20,14 +20,14 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "DimSalesArea"
+                      "Entity": "DimSimilarityBand"
                     }
                   },
-                  "Property": "SalesAreaSqm"
+                  "Property": "SimilarityBand"
                 }
               },
-              "queryRef": "DimSalesArea.SalesAreaSqm",
-              "nativeQueryRef": "SalesAreaSqm"
+              "queryRef": "DimSimilarityBand.SimilarityBand",
+              "nativeQueryRef": "SimilarityBand"
             }
           ]
         }
@@ -40,7 +40,7 @@
             "mode": {
               "expr": {
                 "Literal": {
-                  "Value": "'Between'"
+                  "Value": "'Dropdown'"
                 }
               }
             }
@@ -60,45 +60,27 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Sales Area (m²)'"
+                  "Value": "'Similarity Band'"
                 }
               }
             }
           }
         }
       ],
-      "slider": [
+      "selection": [
         {
           "properties": {
-            "show": {
+            "singleSelect": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "false"
                 }
               }
             },
-            "color": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#485754'"
-                    }
-                  }
-                }
-              }
-            },
-            "handleWidth": {
+            "strictSingleSelect": {
               "expr": {
                 "Literal": {
-                  "Value": "3D"
-                }
-              }
-            },
-            "handleHeight": {
-              "expr": {
-                "Literal": {
-                  "Value": "16D"
+                  "Value": "false"
                 }
               }
             }
@@ -212,7 +194,7 @@
       ]
     },
     "syncGroup": {
-      "groupName": "Sync_SalesArea",
+      "groupName": "Sync_SimBand",
       "fieldChanges": true,
       "filterChanges": true
     }

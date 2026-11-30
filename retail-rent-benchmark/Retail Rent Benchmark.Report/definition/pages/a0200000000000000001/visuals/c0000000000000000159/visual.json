@@ -3,11 +3,11 @@
   "name": "c0000000000000000159",
   "position": {
     "x": 1365,
-    "y": 83,
-    "z": 20110,
+    "y": 17,
+    "z": 20100,
     "width": 538,
-    "height": 10,
-    "tabOrder": 20110
+    "height": 76,
+    "tabOrder": 20100
   },
   "visual": {
     "visualType": "shape",
@@ -18,7 +18,14 @@
             "tileShape": {
               "expr": {
                 "Literal": {
-                  "Value": "'rectangle'"
+                  "Value": "'rectangleRoundedByPixel'"
+                }
+              }
+            },
+            "rectangleRoundedCurve": {
+              "expr": {
+                "Literal": {
+                  "Value": "5L"
                 }
               }
             }

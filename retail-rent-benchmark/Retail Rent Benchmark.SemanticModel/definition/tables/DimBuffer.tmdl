@@ -9,4 +9,4 @@ table DimBuffer
 
 	partition DimBuffer = calculated
 		mode: import
-		source = GENERATESERIES(0, 5000, 1)
+		source = GENERATESERIES(0, 10000, 1)

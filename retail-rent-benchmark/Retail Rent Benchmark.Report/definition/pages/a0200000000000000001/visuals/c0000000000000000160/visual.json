@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.5.0/schema.json",
   "name": "c0000000000000000160",
   "position": {
-    "x": 1384,
-    "y": 336,
-    "z": 20340,
+    "x": 1641,
+    "y": 222,
+    "z": 20325,
     "width": 243,
     "height": 80,
-    "tabOrder": 20340
+    "tabOrder": 20325
   },
   "visual": {
     "visualType": "slicer",
@@ -20,14 +20,14 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "DimPremisesType"
+                      "Entity": "DimLocationType"
                     }
                   },
-                  "Property": "PremisesType"
+                  "Property": "LocationType"
                 }
               },
-              "queryRef": "DimPremisesType.PremisesType",
-              "nativeQueryRef": "PremisesType"
+              "queryRef": "DimLocationType.LocationType",
+              "nativeQueryRef": "LocationType"
             }
           ]
         }
@@ -60,7 +60,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Premises Type'"
+                  "Value": "'Location Type'"
                 }
               }
             }
@@ -194,7 +194,7 @@
       ]
     },
     "syncGroup": {
-      "groupName": "Sync_PremType",
+      "groupName": "Sync_LocType",
       "fieldChanges": true,
       "filterChanges": true
     }

@@ -2,34 +2,39 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.5.0/schema.json",
   "name": "c0000000000000000174",
   "position": {
-    "x": 968,
-    "y": 652,
+    "x": 1152,
+    "y": 222,
     "z": 1200,
-    "width": 920,
-    "height": 396,
+    "width": 736,
+    "height": 416,
     "tabOrder": 1200
   },
   "visual": {
-    "visualType": "tableEx",
+    "visualType": "azureMap",
     "query": {
       "queryState": {
-        "Values": {
+        "Category": {
           "projections": [
             {
               "field": {
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "FactOpenStores"
+                      "Entity": "DimOpenStoresMap"
                     }
                   },
-                  "Property": "CityStoreLabel"
+                  "Property": "PointLabel"
                 }
               },
-              "queryRef": "FactOpenStores.CityStoreLabel",
-              "nativeQueryRef": "CityStoreLabel",
-              "displayName": "Peer Location"
-            },
+              "queryRef": "DimOpenStoresMap.PointLabel",
+              "nativeQueryRef": "PointLabel",
+              "displayName": "Location",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
             {
               "field": {
                 "Measure": {
@@ -38,13 +43,55 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Open Stores Selected Rent"
+                  "Property": "Open Map Lat"
                 }
               },
-              "queryRef": "_Measures.Open Stores Selected Rent",
-              "nativeQueryRef": "Open Stores Selected Rent",
-              "displayName": "Peer Rent"
-            },
+              "queryRef": "_Measures.Open Map Lat",
+              "nativeQueryRef": "Open Map Lat",
+              "displayName": "Latitude"
+            }
+          ]
+        },
+        "X": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Open Map Lon"
+                }
+              },
+              "queryRef": "_Measures.Open Map Lon",
+              "nativeQueryRef": "Open Map Lon",
+              "displayName": "Longitude"
+            }
+          ]
+        },
+        "Size": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Open Map Marker Size"
+                }
+              },
+              "queryRef": "_Measures.Open Map Marker Size",
+              "nativeQueryRef": "Open Map Marker Size",
+              "displayName": "Marker Size"
+            }
+          ]
+        },
+        "Tooltips": {
+          "projections": [
             {
               "field": {
                 "Measure": {
@@ -58,222 +105,108 @@
               },
               "queryRef": "_Measures.Open Stores Diff vs Benchmark",
               "nativeQueryRef": "Open Stores Diff vs Benchmark",
-              "displayName": "Diff vs Site"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_Measures"
-                    }
-                  },
-                  "Property": "Open Stores Variance Pct"
-                }
-              },
-              "queryRef": "_Measures.Open Stores Variance Pct",
-              "nativeQueryRef": "Open Stores Variance Pct",
-              "displayName": "Var %"
-            },
-            {
-              "field": {
-                "Aggregation": {
-                  "Expression": {
-                    "Column": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "FactOpenStores"
-                        }
-                      },
-                      "Property": "DistanceMeters"
-                    }
-                  },
-                  "Function": 3
-                }
-              },
-              "queryRef": "Min(FactOpenStores.DistanceMeters)",
-              "nativeQueryRef": "DistanceMeters",
-              "displayName": "Distance (m)"
+              "displayName": "Diff vs. Selected Site"
             }
           ]
         }
       }
     },
     "objects": {
-      "columnHeaders": [
+      "mapControls": [
         {
           "properties": {
-            "columnAdjustment": {
-              "expr": {
-                "Literal": {
-                  "Value": "'growToFit'"
-                }
-              }
-            },
-            "autoSizeColumnWidth": {
+            "autoZoom": {
               "expr": {
                 "Literal": {
                   "Value": "true"
                 }
               }
             },
-            "backColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#485754'"
-                    }
-                  }
-                }
-              }
-            },
-            "fontColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#FFFFFF'"
-                    }
-                  }
-                }
-              }
-            },
-            "bold": {
+            "defaultStyle": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "'grayscale_light'"
                 }
               }
             },
-            "alignment": {
+            "showStylePicker": {
               "expr": {
                 "Literal": {
-                  "Value": "'Center'"
+                  "Value": "false"
+                }
+              }
+            },
+            "showSelectionControl": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
                 }
               }
             }
           }
         }
       ],
-      "values": [
+      "bubbleLayer": [
         {
           "properties": {
-            "backColorPrimary": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#FFFFFF'"
-                    }
-                  }
-                }
-              }
-            },
-            "backColorSecondary": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#F7F8F7'"
-                    }
-                  }
-                }
-              }
-            },
-            "fontColorPrimary": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#262E2F'"
-                    }
-                  }
-                }
-              }
-            },
-            "fontColorSecondary": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#262E2F'"
-                    }
-                  }
-                }
-              }
-            },
-            "urlIcon": {
+            "show": {
               "expr": {
                 "Literal": {
                   "Value": "true"
                 }
               }
-            }
-          }
-        },
-        {
-          "properties": {
-            "backColor": {
+            },
+            "sizeByValue": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "bubbleRadius": {
+              "expr": {
+                "Literal": {
+                  "Value": "8L"
+                }
+              }
+            },
+            "bubbleStrokeWidth": {
+              "expr": {
+                "Literal": {
+                  "Value": "1L"
+                }
+              }
+            },
+            "autoStrokeColor": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "strokeColor": {
               "solid": {
                 "color": {
                   "expr": {
-                    "FillRule": {
-                      "Input": {
-                        "Measure": {
-                          "Expression": {
-                            "SourceRef": {
-                              "Entity": "_Measures"
-                            }
-                          },
-                          "Property": "Open Stores Selected Rent"
-                        }
-                      },
-                      "FillRule": {
-                        "linearGradient2": {
-                          "min": {
-                            "color": {
-                              "Literal": {
-                                "Value": "'#FFFFFF'"
-                              }
-                            }
-                          },
-                          "max": {
-                            "color": {
-                              "Literal": {
-                                "Value": "'#C7D2FE'"
-                              }
-                            }
-                          },
-                          "nullColoringStrategy": {
-                            "strategy": {
-                              "Literal": {
-                                "Value": "'noColor'"
-                              }
-                            }
-                          }
-                        }
-                      }
+                    "Literal": {
+                      "Value": "'#0F172A'"
                     }
                   }
                 }
               }
-            }
-          },
-          "selector": {
-            "data": [
-              {
-                "dataViewWildcard": {
-                  "matchingOption": 1
+            },
+            "mapTransparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
                 }
               }
-            ],
-            "metadata": "_Measures.Open Stores Selected Rent"
+            }
           }
         },
         {
           "properties": {
-            "fontColor": {
+            "fillColor": {
               "solid": {
                 "color": {
                   "expr": {
@@ -302,7 +235,7 @@
                           },
                           "Value": {
                             "Literal": {
-                              "Value": "'#15803D'"
+                              "Value": "'#16A34A'"
                             }
                           }
                         },
@@ -329,7 +262,7 @@
                           },
                           "Value": {
                             "Literal": {
-                              "Value": "'#B91C1C'"
+                              "Value": "'#DC2626'"
                             }
                           }
                         },
@@ -356,7 +289,7 @@
                           },
                           "Value": {
                             "Literal": {
-                              "Value": "'#727778'"
+                              "Value": "'#64748B'"
                             }
                           }
                         }
@@ -374,13 +307,55 @@
                   "matchingOption": 1
                 }
               }
-            ],
-            "metadata": "_Measures.Open Stores Diff vs Benchmark"
+            ]
           }
         },
         {
           "properties": {
-            "fontColor": {
+            "fillColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#D9822B'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "DimOpenStoresMap"
+                          }
+                        },
+                        "Property": "PointLabel"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'Selected Location'"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "dataPoint": [
+        {
+          "properties": {
+            "fill": {
               "solid": {
                 "color": {
                   "expr": {
@@ -409,7 +384,7 @@
                           },
                           "Value": {
                             "Literal": {
-                              "Value": "'#15803D'"
+                              "Value": "'#16A34A'"
                             }
                           }
                         },
@@ -436,7 +411,7 @@
                           },
                           "Value": {
                             "Literal": {
-                              "Value": "'#B91C1C'"
+                              "Value": "'#DC2626'"
                             }
                           }
                         },
@@ -463,7 +438,7 @@
                           },
                           "Value": {
                             "Literal": {
-                              "Value": "'#727778'"
+                              "Value": "'#64748B'"
                             }
                           }
                         }
@@ -481,252 +456,53 @@
                   "matchingOption": 1
                 }
               }
-            ],
-            "metadata": "_Measures.Open Stores Variance Pct"
+            ]
           }
-        }
-      ],
-      "columnFormatting": [
+        },
         {
           "properties": {
-            "styleHeader": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "styleTotal": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "styleValues": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "alignment": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Center'"
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#D9822B'"
+                    }
+                  }
                 }
               }
             }
           },
           "selector": {
-            "metadata": "FactOpenStores.CityStoreLabel"
-          }
-        },
-        {
-          "properties": {
-            "styleHeader": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "styleTotal": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "styleValues": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "alignment": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Center'"
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "_Measures.Open Stores Selected Rent"
-          }
-        },
-        {
-          "properties": {
-            "styleHeader": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "styleTotal": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "styleValues": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "alignment": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Center'"
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "_Measures.Open Stores Diff vs Benchmark"
-          }
-        },
-        {
-          "properties": {
-            "styleHeader": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "styleTotal": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "styleValues": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "alignment": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Center'"
-                }
-              }
-            },
-            "dataBars": {
-              "positiveColor": {
-                "solid": {
-                  "color": {
-                    "expr": {
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "DimOpenStoresMap"
+                          }
+                        },
+                        "Property": "PointLabel"
+                      }
+                    },
+                    "Right": {
                       "Literal": {
-                        "Value": "'#BBF7D0'"
+                        "Value": "'Selected Location'"
                       }
                     }
                   }
                 }
-              },
-              "negativeColor": {
-                "solid": {
-                  "color": {
-                    "expr": {
-                      "Literal": {
-                        "Value": "'#FECACA'"
-                      }
-                    }
-                  }
-                }
-              },
-              "axisColor": {
-                "solid": {
-                  "color": {
-                    "expr": {
-                      "Literal": {
-                        "Value": "'#94A3B8'"
-                      }
-                    }
-                  }
-                }
-              },
-              "reverseDirection": {
-                "expr": {
-                  "Literal": {
-                    "Value": "false"
-                  }
-                }
-              },
-              "hideText": {
-                "expr": {
-                  "Literal": {
-                    "Value": "false"
-                  }
-                }
               }
-            }
-          },
-          "selector": {
-            "metadata": "_Measures.Open Stores Variance Pct"
-          }
-        },
-        {
-          "properties": {
-            "styleHeader": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "styleTotal": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "styleValues": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "alignment": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Center'"
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "Min(FactOpenStores.DistanceMeters)"
+            ]
           }
         }
       ]
     },
     "visualContainerObjects": {
-      "stylePreset": [
-        {
-          "properties": {
-            "name": {
-              "expr": {
-                "Literal": {
-                  "Value": "'None'"
-                }
-              }
-            }
-          }
-        }
-      ],
       "title": [
         {
           "properties": {
@@ -740,7 +516,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Peer Comparison Ranking vs. Selected Site'"
+                  "Value": "'Spatial Rent Deviation Map - Peers vs. Selected Location'"
                 }
               }
             },
@@ -764,6 +540,51 @@
                   "expr": {
                     "Literal": {
                       "Value": "'#262E2F'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Green = peer pricier  ·  Red = peer cheaper  ·  Orange = selected site  ·  Click a point to cross-filter'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "9D"
+                }
+              }
+            },
+            "italic": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#727778'"
                     }
                   }
                 }
@@ -881,7 +702,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Conditionally formatted table ranking peers and their rent deviation from selected site with diverging Var % data bars'"
+                  "Value": "'Conditionally formatted cross-filtering Azure Map showing peers cheaper (red) or pricier (green) than selected location (orange)'"
                 }
               }
             }

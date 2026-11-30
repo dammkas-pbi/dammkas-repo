@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.5.0/schema.json",
   "name": "c0000000000000000117",
   "position": {
-    "x": 1696,
+    "x": 1384,
     "y": 1006,
-    "z": 20420,
-    "width": 188,
+    "z": 20410,
+    "width": 214,
     "height": 40,
-    "tabOrder": 20420
+    "tabOrder": 20410
   },
   "visual": {
     "visualType": "actionButton",
@@ -29,14 +29,14 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Apply & Close'"
+                  "Value": "'Clear Workspace Slicers'"
                 }
               }
             },
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "10D"
+                  "Value": "9.5D"
                 }
               }
             },
@@ -52,7 +52,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#FFFFFF'"
+                      "Value": "'#262E2F'"
                     }
                   }
                 }
@@ -159,7 +159,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#485754'"
+                      "Value": "'#F7F8F7'"
                     }
                   }
                 }
@@ -184,7 +184,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#262E2F'"
+                      "Value": "'#D7DEDC'"
                     }
                   }
                 }
@@ -209,10 +209,35 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "true"
                 }
               }
             }
+          }
+        },
+        {
+          "properties": {
+            "lineColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#8E9996'"
+                    }
+                  }
+                }
+              }
+            },
+            "weight": {
+              "expr": {
+                "Literal": {
+                  "Value": "1.2D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "id": "default"
           }
         }
       ],
@@ -325,21 +350,14 @@
             "type": {
               "expr": {
                 "Literal": {
-                  "Value": "'Bookmark'"
-                }
-              }
-            },
-            "bookmark": {
-              "expr": {
-                "Literal": {
-                  "Value": "'b0000000000000000105'"
+                  "Value": "'ClearAllSlicers'"
                 }
               }
             },
             "tooltip": {
               "expr": {
                 "Literal": {
-                  "Value": "'Hide Benchmark Filters panel'"
+                  "Value": "'Clear active slicers across all workspace views'"
                 }
               }
             }

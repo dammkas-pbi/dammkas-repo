@@ -2,9 +2,12 @@
 **/.pbi/localSettings.json
 **/.pbi/cache.abf
 **/.pbi/unappliedChanges.json
+*.pbix
 
-# Private / raw reference assets (NEVER commit raw work photos or original files)
+# Private / internal audit / template folders (never published to GitHub)
 SQL/
+GPT/
+layout template/
 *.JPEG
 *.jpeg
 

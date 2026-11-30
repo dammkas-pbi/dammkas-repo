@@ -2,7 +2,7 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.5.0/schema.json",
   "name": "c00000000000000000f3",
   "position": {
-    "x": 32,
+    "x": 960,
     "y": 576,
     "z": 1200,
     "width": 448,
@@ -20,29 +20,29 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "FactOpenStores"
+                      "Entity": "FactMarketListings"
                     }
                   },
-                  "Property": "PeerStoreCode"
+                  "Property": "ListingID"
                 }
               },
-              "queryRef": "FactOpenStores.PeerStoreCode",
-              "nativeQueryRef": "PeerStoreCode",
-              "displayName": "Store"
+              "queryRef": "FactMarketListings.ListingID",
+              "nativeQueryRef": "ListingID",
+              "displayName": "Listing"
             },
             {
               "field": {
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "FactOpenStores"
+                      "Entity": "FactMarketListings"
                     }
                   },
-                  "Property": "ContractRentTotal"
+                  "Property": "AskingRentTotal"
                 }
               },
-              "queryRef": "FactOpenStores.ContractRentTotal",
-              "nativeQueryRef": "ContractRentTotal",
+              "queryRef": "FactMarketListings.AskingRentTotal",
+              "nativeQueryRef": "AskingRentTotal",
               "displayName": "Total Rent"
             },
             {
@@ -53,11 +53,11 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Open Stores Selected Rent"
+                  "Property": "Listings Selected Rent"
                 }
               },
-              "queryRef": "_Measures.Open Stores Selected Rent",
-              "nativeQueryRef": "Open Stores Selected Rent",
+              "queryRef": "_Measures.Listings Selected Rent",
+              "nativeQueryRef": "Listings Selected Rent",
               "displayName": "Active Rent"
             },
             {
@@ -65,13 +65,13 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "FactOpenStores"
+                      "Entity": "FactMarketListings"
                     }
                   },
                   "Property": "TotalAreaSqm"
                 }
               },
-              "queryRef": "FactOpenStores.TotalAreaSqm",
+              "queryRef": "FactMarketListings.TotalAreaSqm",
               "nativeQueryRef": "TotalAreaSqm",
               "displayName": "Area"
             },
@@ -83,15 +83,32 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Open Stores Diff vs Benchmark"
+                  "Property": "Listings Diff vs Benchmark"
                 }
               },
-              "queryRef": "_Measures.Open Stores Diff vs Benchmark",
-              "nativeQueryRef": "Open Stores Diff vs Benchmark",
+              "queryRef": "_Measures.Listings Diff vs Benchmark",
+              "nativeQueryRef": "Listings Diff vs Benchmark",
               "displayName": "Diff"
             }
           ]
         }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "FactMarketListings"
+                  }
+                },
+                "Property": "ListingID"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ]
       }
     },
     "objects": {
@@ -117,7 +134,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#14245A'"
+                      "Value": "'#61C2D9'"
                     }
                   }
                 }
@@ -128,7 +145,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#FFFFFF'"
+                      "Value": "'#0B2933'"
                     }
                   }
                 }
@@ -220,10 +237,10 @@
                             "Column": {
                               "Expression": {
                                 "SourceRef": {
-                                  "Entity": "FactOpenStores"
+                                  "Entity": "FactMarketListings"
                                 }
                               },
-                              "Property": "ContractRentTotal"
+                              "Property": "AskingRentTotal"
                             }
                           },
                           "Function": 1
@@ -241,7 +258,7 @@
                           "max": {
                             "color": {
                               "Literal": {
-                                "Value": "'#C7D2FE'"
+                                "Value": "'#CFFAFE'"
                               }
                             }
                           },
@@ -268,7 +285,7 @@
                 }
               }
             ],
-            "metadata": "FactOpenStores.ContractRentTotal"
+            "metadata": "FactMarketListings.AskingRentTotal"
           }
         },
         {
@@ -285,7 +302,7 @@
                               "Entity": "_Measures"
                             }
                           },
-                          "Property": "Open Stores Selected Rent"
+                          "Property": "Listings Selected Rent"
                         }
                       },
                       "FillRule": {
@@ -300,7 +317,7 @@
                           "max": {
                             "color": {
                               "Literal": {
-                                "Value": "'#C7D2FE'"
+                                "Value": "'#CFFAFE'"
                               }
                             }
                           },
@@ -327,7 +344,7 @@
                 }
               }
             ],
-            "metadata": "_Measures.Open Stores Selected Rent"
+            "metadata": "_Measures.Listings Selected Rent"
           }
         },
         {
@@ -343,7 +360,7 @@
                             "Column": {
                               "Expression": {
                                 "SourceRef": {
-                                  "Entity": "FactOpenStores"
+                                  "Entity": "FactMarketListings"
                                 }
                               },
                               "Property": "TotalAreaSqm"
@@ -364,7 +381,7 @@
                           "max": {
                             "color": {
                               "Literal": {
-                                "Value": "'#C7D2FE'"
+                                "Value": "'#CFFAFE'"
                               }
                             }
                           },
@@ -391,7 +408,7 @@
                 }
               }
             ],
-            "metadata": "FactOpenStores.TotalAreaSqm"
+            "metadata": "FactMarketListings.TotalAreaSqm"
           }
         },
         {
@@ -413,7 +430,7 @@
                                       "Entity": "_Measures"
                                     }
                                   },
-                                  "Property": "Open Stores Diff vs Benchmark"
+                                  "Property": "Listings Diff vs Benchmark"
                                 }
                               },
                               "Right": {
@@ -440,7 +457,7 @@
                                       "Entity": "_Measures"
                                     }
                                   },
-                                  "Property": "Open Stores Diff vs Benchmark"
+                                  "Property": "Listings Diff vs Benchmark"
                                 }
                               },
                               "Right": {
@@ -467,7 +484,7 @@
                                       "Entity": "_Measures"
                                     }
                                   },
-                                  "Property": "Open Stores Diff vs Benchmark"
+                                  "Property": "Listings Diff vs Benchmark"
                                 }
                               },
                               "Right": {
@@ -498,7 +515,7 @@
                 }
               }
             ],
-            "metadata": "_Measures.Open Stores Diff vs Benchmark"
+            "metadata": "_Measures.Listings Diff vs Benchmark"
           }
         }
       ],
@@ -535,7 +552,7 @@
             }
           },
           "selector": {
-            "metadata": "FactOpenStores.PeerStoreCode"
+            "metadata": "FactMarketListings.ListingID"
           }
         },
         {
@@ -570,7 +587,7 @@
             }
           },
           "selector": {
-            "metadata": "FactOpenStores.ContractRentTotal"
+            "metadata": "FactMarketListings.AskingRentTotal"
           }
         },
         {
@@ -605,7 +622,7 @@
             }
           },
           "selector": {
-            "metadata": "_Measures.Open Stores Selected Rent"
+            "metadata": "_Measures.Listings Selected Rent"
           }
         },
         {
@@ -640,7 +657,7 @@
             }
           },
           "selector": {
-            "metadata": "FactOpenStores.TotalAreaSqm"
+            "metadata": "FactMarketListings.TotalAreaSqm"
           }
         },
         {
@@ -675,7 +692,7 @@
             }
           },
           "selector": {
-            "metadata": "_Measures.Open Stores Diff vs Benchmark"
+            "metadata": "_Measures.Listings Diff vs Benchmark"
           }
         }
       ],
@@ -720,7 +737,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Open Stores (Nearby)'"
+                  "Value": "'Market Listings (Commercial)'"
                 }
               }
             },
@@ -861,7 +878,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Conditionally formatted preview of nearby open stores; populates once one candidate location is selected'"
+                  "Value": "'Conditionally formatted preview of nearby commercial listings; populates once one candidate location is selected'"
                 }
               }
             }
@@ -920,7 +937,9 @@
             }
           ]
         },
-        "howCreated": "User"
+        "howCreated": "User",
+        "isLockedInViewMode": true,
+        "isHiddenInViewMode": true
       }
     ]
   }

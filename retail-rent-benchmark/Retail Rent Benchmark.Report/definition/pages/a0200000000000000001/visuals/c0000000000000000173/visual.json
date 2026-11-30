@@ -2,39 +2,35 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.5.0/schema.json",
   "name": "c0000000000000000173",
   "position": {
-    "x": 32,
-    "y": 652,
-    "z": 1200,
-    "width": 920,
-    "height": 396,
-    "tabOrder": 1200
+    "x": 416,
+    "y": 222,
+    "z": 1600,
+    "width": 720,
+    "height": 416,
+    "tabOrder": 1600
   },
   "visual": {
-    "visualType": "scatterChart",
+    "visualType": "deneb7E15AEF80B9E4D4F8E12924291ECE89A",
     "query": {
       "queryState": {
-        "Category": {
+        "dataset": {
           "projections": [
             {
               "field": {
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "DimOpenStoresMap"
+                      "Entity": "DimOpenHistBin"
                     }
                   },
-                  "Property": "PointLabel"
+                  "Property": "BinIndex"
                 }
               },
-              "queryRef": "DimOpenStoresMap.PointLabel",
-              "nativeQueryRef": "PointLabel",
-              "displayName": "Location",
+              "queryRef": "DimOpenHistBin.BinIndex",
+              "nativeQueryRef": "BinIndex",
+              "displayName": "BinIndex",
               "active": true
-            }
-          ]
-        },
-        "X": {
-          "projections": [
+            },
             {
               "field": {
                 "Measure": {
@@ -43,17 +39,13 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Open Stores Scatter X Area"
+                  "Property": "Open Stores Hist Bin Count"
                 }
               },
-              "queryRef": "_Measures.Open Stores Scatter X Area",
-              "nativeQueryRef": "Open Stores Scatter X Area",
-              "displayName": "Total Area (m²)"
-            }
-          ]
-        },
-        "Y": {
-          "projections": [
+              "queryRef": "_Measures.Open Stores Hist Bin Count",
+              "nativeQueryRef": "Open Stores Hist Bin Count",
+              "displayName": "peerCount"
+            },
             {
               "field": {
                 "Measure": {
@@ -62,17 +54,13 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Open Stores Scatter Y Rent"
+                  "Property": "Open Stores Hist Bin Low"
                 }
               },
-              "queryRef": "_Measures.Open Stores Scatter Y Rent",
-              "nativeQueryRef": "Open Stores Scatter Y Rent",
-              "displayName": "Monthly Rent (PLN)"
-            }
-          ]
-        },
-        "Tooltips": {
-          "projections": [
+              "queryRef": "_Measures.Open Stores Hist Bin Low",
+              "nativeQueryRef": "Open Stores Hist Bin Low",
+              "displayName": "binLow"
+            },
             {
               "field": {
                 "Measure": {
@@ -81,542 +69,142 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Open Stores Diff vs Benchmark"
+                  "Property": "Open Stores Hist Bin High"
                 }
               },
-              "queryRef": "_Measures.Open Stores Diff vs Benchmark",
-              "nativeQueryRef": "Open Stores Diff vs Benchmark",
-              "displayName": "Diff vs. Selected Site"
+              "queryRef": "_Measures.Open Stores Hist Bin High",
+              "nativeQueryRef": "Open Stores Hist Bin High",
+              "displayName": "binHigh"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Open Stores Hist Bin Label"
+                }
+              },
+              "queryRef": "_Measures.Open Stores Hist Bin Label",
+              "nativeQueryRef": "Open Stores Hist Bin Label",
+              "displayName": "binLabel"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Open Stores Hist Bin Mean"
+                }
+              },
+              "queryRef": "_Measures.Open Stores Hist Bin Mean",
+              "nativeQueryRef": "Open Stores Hist Bin Mean",
+              "displayName": "avgRent"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Open Stores Avg Rent"
+                }
+              },
+              "queryRef": "_Measures.Open Stores Avg Rent",
+              "nativeQueryRef": "Open Stores Avg Rent",
+              "displayName": "meanRent"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Benchmark Location Rent"
+                }
+              },
+              "queryRef": "_Measures.Benchmark Location Rent",
+              "nativeQueryRef": "Benchmark Location Rent",
+              "displayName": "benchVal"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Active Rent Variant"
+                }
+              },
+              "queryRef": "_Measures.Active Rent Variant",
+              "nativeQueryRef": "Active Rent Variant",
+              "displayName": "rentVariant"
             }
           ]
         }
       }
     },
     "objects": {
-      "categoryLabels": [
+      "vega": [
         {
           "properties": {
-            "show": {
+            "provider": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
-                }
-              }
-            }
-          }
-        }
-      ],
-      "dataPoint": [
-        {
-          "properties": {
-            "fill": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Conditional": {
-                      "Cases": [
-                        {
-                          "Condition": {
-                            "Comparison": {
-                              "ComparisonKind": 1,
-                              "Left": {
-                                "Measure": {
-                                  "Expression": {
-                                    "SourceRef": {
-                                      "Entity": "_Measures"
-                                    }
-                                  },
-                                  "Property": "Open Stores Diff vs Benchmark"
-                                }
-                              },
-                              "Right": {
-                                "Literal": {
-                                  "Value": "0D"
-                                }
-                              }
-                            }
-                          },
-                          "Value": {
-                            "Literal": {
-                              "Value": "'#16A34A'"
-                            }
-                          }
-                        },
-                        {
-                          "Condition": {
-                            "Comparison": {
-                              "ComparisonKind": 3,
-                              "Left": {
-                                "Measure": {
-                                  "Expression": {
-                                    "SourceRef": {
-                                      "Entity": "_Measures"
-                                    }
-                                  },
-                                  "Property": "Open Stores Diff vs Benchmark"
-                                }
-                              },
-                              "Right": {
-                                "Literal": {
-                                  "Value": "0D"
-                                }
-                              }
-                            }
-                          },
-                          "Value": {
-                            "Literal": {
-                              "Value": "'#DC2626'"
-                            }
-                          }
-                        },
-                        {
-                          "Condition": {
-                            "Comparison": {
-                              "ComparisonKind": 0,
-                              "Left": {
-                                "Measure": {
-                                  "Expression": {
-                                    "SourceRef": {
-                                      "Entity": "_Measures"
-                                    }
-                                  },
-                                  "Property": "Open Stores Diff vs Benchmark"
-                                }
-                              },
-                              "Right": {
-                                "Literal": {
-                                  "Value": "0D"
-                                }
-                              }
-                            }
-                          },
-                          "Value": {
-                            "Literal": {
-                              "Value": "'#64748B'"
-                            }
-                          }
-                        }
-                      ]
-                    }
-                  }
-                }
-              }
-            }
-          },
-          "selector": {
-            "data": [
-              {
-                "dataViewWildcard": {
-                  "matchingOption": 1
-                }
-              }
-            ]
-          }
-        },
-        {
-          "properties": {
-            "fill": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#D9822B'"
-                    }
-                  }
-                }
-              }
-            }
-          },
-          "selector": {
-            "data": [
-              {
-                "scopeId": {
-                  "Comparison": {
-                    "ComparisonKind": 0,
-                    "Left": {
-                      "Column": {
-                        "Expression": {
-                          "SourceRef": {
-                            "Entity": "DimOpenStoresMap"
-                          }
-                        },
-                        "Property": "PointLabel"
-                      }
-                    },
-                    "Right": {
-                      "Literal": {
-                        "Value": "'Selected Location'"
-                      }
-                    }
-                  }
-                }
-              }
-            ]
-          }
-        }
-      ],
-      "bubbles": [
-        {
-          "properties": {
-            "markerShape": {
-              "expr": {
-                "Literal": {
-                  "Value": "'diamond'"
+                  "Value": "'vega'"
                 }
               }
             },
-            "bubbleSize": {
+            "renderMode": {
               "expr": {
                 "Literal": {
-                  "Value": "-2L"
-                }
-              }
-            }
-          }
-        },
-        {
-          "properties": {
-            "markerShape": {
-              "expr": {
-                "Literal": {
-                  "Value": "'circle'"
+                  "Value": "'svg'"
                 }
               }
             },
-            "bubbleSize": {
+            "jsonSpec": {
               "expr": {
                 "Literal": {
-                  "Value": "-2L"
+                  "Value": "'{\"$schema\":\"https://vega.github.io/schema/vega/v5.json\",\"autosize\":{\"type\":\"fit\",\"contains\":\"padding\"},\"background\":\"transparent\",\"padding\":{\"left\":4,\"right\":8,\"top\":26,\"bottom\":6},\"data\":[{\"name\":\"dataset\"},{\"name\":\"bin_axis\",\"source\":\"dataset\",\"transform\":[{\"type\":\"filter\",\"expr\":\"isValid(datum.binLow) && isValid(datum.binHigh)\"},{\"type\":\"formula\",\"expr\":\"(datum.binLow + datum.binHigh) / 2\",\"as\":\"binMid\"}]},{\"name\":\"ref_lines\",\"source\":\"bin_axis\",\"transform\":[{\"type\":\"aggregate\",\"fields\":[\"binLow\",\"binHigh\",\"peerCount\",\"meanRent\",\"benchVal\",\"BinIndex\"],\"ops\":[\"min\",\"max\",\"max\",\"max\",\"max\",\"count\"],\"as\":[\"minBinLow\",\"maxBinHigh\",\"maxCount\",\"meanRent\",\"benchVal\",\"nBins\"]},{\"type\":\"filter\",\"expr\":\"datum.nBins > 0\"},{\"type\":\"formula\",\"expr\":\"max(0, datum.maxBinHigh - datum.minBinLow)\",\"as\":\"span\"},{\"type\":\"formula\",\"expr\":\"max(1, datum.span / max(1, datum.nBins))\",\"as\":\"step\"},{\"type\":\"formula\",\"expr\":\"data(''bin_axis'')[0].rentVariant === ''Total Monthly Rent''\",\"as\":\"isTotal\"},{\"type\":\"formula\",\"expr\":\"isValid(datum.benchVal) ? min(datum.minBinLow, datum.benchVal) : datum.minBinLow\",\"as\":\"xMinRaw\"},{\"type\":\"formula\",\"expr\":\"isValid(datum.benchVal) ? max(datum.maxBinHigh, datum.benchVal) : datum.maxBinHigh\",\"as\":\"xMaxRaw\"},{\"type\":\"formula\",\"expr\":\"datum.xMinRaw - datum.step * 0.15\",\"as\":\"xDomMin\"},{\"type\":\"formula\",\"expr\":\"datum.xMaxRaw + datum.step * 0.15\",\"as\":\"xDomMax\"},{\"type\":\"formula\",\"expr\":\"max(1, datum.maxCount)\",\"as\":\"safeMaxCount\"},{\"type\":\"formula\",\"expr\":\"datum.safeMaxCount * 1.52\",\"as\":\"yHeadroom\"},{\"type\":\"formula\",\"expr\":\"datum.safeMaxCount * 1.22\",\"as\":\"meanLineTop\"},{\"type\":\"formula\",\"expr\":\"isValid(datum.benchVal) && abs(datum.meanRent - datum.benchVal) < max(datum.step * 0.75, (datum.xDomMax - datum.xDomMin) * 0.14)\",\"as\":\"isClose\"},{\"type\":\"formula\",\"expr\":\"datum.isClose ? (datum.safeMaxCount * 1.40) : (datum.safeMaxCount * 1.22)\",\"as\":\"siteLineTop\"},{\"type\":\"formula\",\"expr\":\"datum.isTotal ? format(datum.meanRent, '',.0f'') : format(datum.meanRent, '',.1f'')\",\"as\":\"meanLabel\"},{\"type\":\"formula\",\"expr\":\"isValid(datum.benchVal) ? (datum.isTotal ? format(datum.benchVal, '',.0f'') : format(datum.benchVal, '',.1f'')) : ''''\",\"as\":\"siteLabel\"}]}],\"scales\":[{\"name\":\"xScale\",\"type\":\"linear\",\"range\":\"width\",\"nice\":false,\"zero\":false,\"domain\":{\"signal\":\"data(''ref_lines'').length ? [data(''ref_lines'')[0].xDomMin, data(''ref_lines'')[0].xDomMax] : [0, 1]\"}},{\"name\":\"yScale\",\"type\":\"linear\",\"range\":\"height\",\"nice\":true,\"zero\":true,\"domain\":{\"signal\":\"data(''ref_lines'').length ? [0, data(''ref_lines'')[0].yHeadroom] : [0, 1]\"}}],\"axes\":[{\"orient\":\"bottom\",\"scale\":\"xScale\",\"values\":{\"signal\":\"pluck(data(''bin_axis''), ''binMid'')\"},\"grid\":false,\"domainColor\":\"#8E9996\",\"tickColor\":\"#8E9996\",\"tickSize\":4,\"labelFont\":\"Segoe UI\",\"labelFontSize\":10,\"labelColor\":\"#485754\",\"labelAngle\":-32,\"labelAlign\":\"right\",\"labelBaseline\":\"top\",\"labelPadding\":4,\"labelLimit\":100,\"title\":{\"signal\":\"data(''ref_lines'').length > 0 && data(''ref_lines'')[0].isTotal ? ''Rent Range (PLN)'' : ''Rent Range (PLN / m²)''\"},\"titleFont\":\"Segoe UI Semibold\",\"titleFontSize\":11,\"titleColor\":\"#262E2F\",\"titlePadding\":6,\"encode\":{\"labels\":{\"update\":{\"text\":{\"signal\":\"data(''bin_axis'')[indexof(pluck(data(''bin_axis''), ''binMid''), datum.value)] ? data(''bin_axis'')[indexof(pluck(data(''bin_axis''), ''binMid''), datum.value)].binLabel : ''''\"}}}}},{\"orient\":\"left\",\"scale\":\"yScale\",\"tickMinStep\":1,\"format\":\",d\",\"grid\":true,\"gridColor\":\"#E5E7E6\",\"domainColor\":\"#8E9996\",\"tickColor\":\"#8E9996\",\"labelFont\":\"Segoe UI\",\"labelFontSize\":10,\"labelColor\":\"#485754\",\"title\":\"Open Stores Count\",\"titleFont\":\"Segoe UI Semibold\",\"titleFontSize\":11,\"titleColor\":\"#262E2F\",\"titlePadding\":6}],\"marks\":[{\"type\":\"rule\",\"interactive\":false,\"encode\":{\"update\":{\"x\":{\"signal\":\"width / 2 - 84\"},\"x2\":{\"signal\":\"width / 2 - 60\"},\"y\":{\"value\":-14},\"y2\":{\"value\":-14},\"stroke\":{\"value\":\"#262E2F\"},\"strokeWidth\":{\"value\":2},\"strokeDash\":{\"value\":[4,3]}}}},{\"type\":\"text\",\"interactive\":false,\"encode\":{\"update\":{\"x\":{\"signal\":\"width / 2 - 54\"},\"y\":{\"value\":-14},\"baseline\":{\"value\":\"middle\"},\"align\":{\"value\":\"left\"},\"text\":{\"value\":\"Mean\"},\"font\":{\"value\":\"Segoe UI Semibold\"},\"fontSize\":{\"value\":11},\"fill\":{\"value\":\"#262E2F\"}}}},{\"type\":\"rule\",\"interactive\":false,\"encode\":{\"update\":{\"x\":{\"signal\":\"width / 2 - 2\"},\"x2\":{\"signal\":\"width / 2 + 22\"},\"y\":{\"value\":-14},\"y2\":{\"value\":-14},\"stroke\":{\"value\":\"#D9822B\"},\"strokeWidth\":{\"value\":2.5}}}},{\"type\":\"text\",\"interactive\":false,\"encode\":{\"update\":{\"x\":{\"signal\":\"width / 2 + 28\"},\"y\":{\"value\":-14},\"baseline\":{\"value\":\"middle\"},\"align\":{\"value\":\"left\"},\"text\":{\"value\":\"Selected site\"},\"font\":{\"value\":\"Segoe UI Semibold\"},\"fontSize\":{\"value\":11},\"fill\":{\"value\":\"#262E2F\"}}}},{\"type\":\"rect\",\"clip\":true,\"from\":{\"data\":\"dataset\"},\"encode\":{\"update\":{\"x\":{\"signal\":\"isValid(datum.binLow) && isValid(datum.binHigh) && isValid(datum.peerCount) && datum.peerCount > 0 ? (datum.binHigh === datum.binLow ? scale(''xScale'', datum.binLow) - 6 : scale(''xScale'', datum.binLow + (datum.binHigh - datum.binLow) * 0.04)) : 0\"},\"x2\":{\"signal\":\"isValid(datum.binLow) && isValid(datum.binHigh) && isValid(datum.peerCount) && datum.peerCount > 0 ? (datum.binHigh === datum.binLow ? scale(''xScale'', datum.binHigh) + 6 : scale(''xScale'', datum.binHigh - (datum.binHigh - datum.binLow) * 0.04)) : 0\"},\"y\":{\"signal\":\"isValid(datum.binLow) && isValid(datum.binHigh) && isValid(datum.peerCount) && datum.peerCount > 0 ? scale(''yScale'', datum.peerCount) : 0\"},\"y2\":{\"signal\":\"isValid(datum.binLow) && isValid(datum.binHigh) && isValid(datum.peerCount) && datum.peerCount > 0 ? scale(''yScale'', 0) : 0\"},\"stroke\":{\"value\":\"#FFFFFF\"},\"strokeWidth\":{\"value\":1},\"cornerRadiusTopLeft\":{\"value\":3},\"cornerRadiusTopRight\":{\"value\":3},\"fill\":{\"value\":\"#14245A\"},\"fillOpacity\":[{\"test\":\"!isValid(datum.binLow) || !isValid(datum.peerCount) || datum.peerCount <= 0\",\"value\":0},{\"test\":\"datum.__selected__ === ''off''\",\"value\":0.28},{\"value\":0.88}],\"cursor\":{\"value\":\"pointer\"},\"tooltip\":{\"signal\":\"isValid(datum.binLow) && isValid(datum.peerCount) && datum.peerCount > 0 ? {''Rent Range'': datum.binLabel, ''Locations in Bin'': format(datum.peerCount, '',.0f''), ''Bin Avg Rent'': datum.rentVariant === ''Total Monthly Rent'' ? format(datum.avgRent, '',.0f'') : format(datum.avgRent, '',.2f''), ''Cohort Mean'': datum.rentVariant === ''Total Monthly Rent'' ? format(datum.meanRent, '',.0f'') : format(datum.meanRent, '',.2f''), ''Selected Site'': isValid(datum.benchVal) ? (datum.rentVariant === ''Total Monthly Rent'' ? format(datum.benchVal, '',.0f'') : format(datum.benchVal, '',.2f'')) : ''-'', ''Drillthrough'': ''Right-click bar -> Drill through to Detail Table''} : null\"}}}},{\"type\":\"text\",\"interactive\":false,\"from\":{\"data\":\"bin_axis\"},\"encode\":{\"update\":{\"x\":{\"scale\":\"xScale\",\"field\":\"binMid\"},\"y\":{\"scale\":\"yScale\",\"field\":\"peerCount\",\"offset\":-5},\"align\":{\"value\":\"center\"},\"baseline\":{\"value\":\"bottom\"},\"font\":{\"value\":\"Segoe UI Semibold\"},\"fontSize\":{\"value\":11},\"fill\":{\"value\":\"#262E2F\"},\"text\":{\"signal\":\"isValid(datum.peerCount) && datum.peerCount > 0 ? format(datum.peerCount, '',.0f'') : ''''\"}}}},{\"type\":\"rule\",\"interactive\":false,\"from\":{\"data\":\"ref_lines\"},\"encode\":{\"update\":{\"x\":{\"scale\":\"xScale\",\"field\":\"meanRent\"},\"y\":{\"scale\":\"yScale\",\"value\":0},\"y2\":{\"scale\":\"yScale\",\"field\":\"meanLineTop\"},\"stroke\":{\"value\":\"#262E2F\"},\"strokeWidth\":{\"value\":2},\"strokeDash\":{\"value\":[5,3]}}}},{\"type\":\"text\",\"interactive\":false,\"from\":{\"data\":\"ref_lines\"},\"encode\":{\"update\":{\"x\":{\"scale\":\"xScale\",\"field\":\"meanRent\"},\"y\":{\"scale\":\"yScale\",\"field\":\"meanLineTop\",\"offset\":-4},\"align\":{\"value\":\"center\"},\"baseline\":{\"value\":\"bottom\"},\"font\":{\"value\":\"Segoe UI Semibold\"},\"fontSize\":{\"value\":10.5},\"fill\":{\"value\":\"#262E2F\"},\"text\":{\"field\":\"meanLabel\"}}}},{\"type\":\"text\",\"interactive\":false,\"encode\":{\"update\":{\"x\":{\"signal\":\"width / 2\"},\"y\":{\"signal\":\"height / 2 - 8\"},\"align\":{\"value\":\"center\"},\"baseline\":{\"value\":\"middle\"},\"font\":{\"value\":\"Segoe UI Semibold\"},\"fontSize\":{\"value\":13},\"fill\":{\"value\":\"#485754\"},\"text\":{\"signal\":\"data(''ref_lines'').length === 0 ? ''No peers match these filters'' : ''''\"}}}},{\"type\":\"rule\",\"interactive\":false,\"from\":{\"data\":\"ref_lines\"},\"encode\":{\"update\":{\"x\":{\"scale\":\"xScale\",\"field\":\"benchVal\"},\"y\":{\"scale\":\"yScale\",\"value\":0},\"y2\":{\"scale\":\"yScale\",\"field\":\"siteLineTop\"},\"stroke\":{\"value\":\"#D9822B\"},\"strokeWidth\":{\"value\":3},\"strokeOpacity\":[{\"test\":\"isValid(datum.benchVal)\",\"value\":1},{\"value\":0}]}}},{\"type\":\"text\",\"interactive\":false,\"from\":{\"data\":\"ref_lines\"},\"encode\":{\"update\":{\"x\":{\"scale\":\"xScale\",\"field\":\"benchVal\"},\"y\":{\"scale\":\"yScale\",\"field\":\"siteLineTop\",\"offset\":-4},\"align\":{\"value\":\"center\"},\"baseline\":{\"value\":\"bottom\"},\"font\":{\"value\":\"Segoe UI Semibold\"},\"fontSize\":{\"value\":10.5},\"fill\":{\"value\":\"#B45309\"},\"text\":{\"field\":\"siteLabel\"}}}}]}'"
                 }
               }
-            }
-          },
-          "selector": {
-            "data": [
-              {
-                "scopeId": {
-                  "Comparison": {
-                    "ComparisonKind": 0,
-                    "Left": {
-                      "Column": {
-                        "Expression": {
-                          "SourceRef": {
-                            "Entity": "DimOpenStoresMap"
-                          }
-                        },
-                        "Property": "PointLabel"
-                      }
-                    },
-                    "Right": {
-                      "Literal": {
-                        "Value": "'Selected Location'"
-                      }
-                    }
-                  }
+            },
+            "jsonConfig": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{}'"
                 }
               }
-            ]
-          }
-        }
-      ],
-      "markers": [
-        {
-          "properties": {
-            "borderShow": {
+            },
+            "enableContextMenu": {
               "expr": {
                 "Literal": {
                   "Value": "true"
                 }
               }
             },
-            "borderColorMatchFill": {
-              "expr": {
-                "Literal": {
-                  "Value": "false"
-                }
-              }
-            },
-            "borderColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#1A1A1A'"
-                    }
-                  }
-                }
-              }
-            },
-            "borderTransparency": {
-              "expr": {
-                "Literal": {
-                  "Value": "0D"
-                }
-              }
-            },
-            "borderWidth": {
-              "expr": {
-                "Literal": {
-                  "Value": "1D"
-                }
-              }
-            }
-          },
-          "selector": {
-            "data": [
-              {
-                "scopeId": {
-                  "Comparison": {
-                    "ComparisonKind": 0,
-                    "Left": {
-                      "Column": {
-                        "Expression": {
-                          "SourceRef": {
-                            "Entity": "DimOpenStoresMap"
-                          }
-                        },
-                        "Property": "PointLabel"
-                      }
-                    },
-                    "Right": {
-                      "Literal": {
-                        "Value": "'Selected Location'"
-                      }
-                    }
-                  }
-                }
-              }
-            ]
-          }
-        }
-      ],
-      "categoryAxis": [
-        {
-          "properties": {
-            "show": {
+            "enableSelection": {
               "expr": {
                 "Literal": {
                   "Value": "true"
                 }
               }
             },
-            "start": {
-              "expr": {
-                "Literal": {
-                  "Value": "0D"
-                }
-              }
-            },
-            "end": {
-              "expr": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_Measures"
-                    }
-                  },
-                  "Property": "Open Stores Scatter Max X"
-                }
-              }
-            },
-            "showAxisTitle": {
+            "enableTooltips": {
               "expr": {
                 "Literal": {
                   "Value": "true"
-                }
-              }
-            },
-            "titleText": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Total Area (m²)'"
-                }
-              }
-            },
-            "labelColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#727778'"
-                    }
-                  }
-                }
-              }
-            },
-            "titleColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#262E2F'"
-                    }
-                  }
-                }
-              }
-            },
-            "fontSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "9D"
-                }
-              }
-            },
-            "gridlineShow": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "gridlineColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#E5E7E6'"
-                    }
-                  }
-                }
-              }
-            }
-          }
-        }
-      ],
-      "valueAxis": [
-        {
-          "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "start": {
-              "expr": {
-                "Literal": {
-                  "Value": "0D"
-                }
-              }
-            },
-            "end": {
-              "expr": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_Measures"
-                    }
-                  },
-                  "Property": "Open Stores Scatter Max Y"
-                }
-              }
-            },
-            "showAxisTitle": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "titleText": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Monthly Rent (PLN)'"
-                }
-              }
-            },
-            "labelColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#727778'"
-                    }
-                  }
-                }
-              }
-            },
-            "titleColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#262E2F'"
-                    }
-                  }
-                }
-              }
-            },
-            "fontSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "9D"
-                }
-              }
-            },
-            "gridlineShow": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "gridlineColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#E5E7E6'"
-                    }
-                  }
-                }
-              }
-            }
-          }
-        }
-      ],
-      "ratioLine": [
-        {
-          "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "displayName": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Average Rent / m² Slope'"
-                }
-              }
-            },
-            "width": {
-              "expr": {
-                "Literal": {
-                  "Value": "2D"
-                }
-              }
-            },
-            "transparency": {
-              "expr": {
-                "Literal": {
-                  "Value": "45D"
-                }
-              }
-            }
-          }
-        }
-      ],
-      "legend": [
-        {
-          "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "false"
                 }
               }
             }
@@ -638,7 +226,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Monthly Rent vs. Total Area (m²) - Peers & Selected Site'"
+                  "Value": "'Benchmark - Open Stores - Rent Distribution (Freedman-Diaconis)'"
                 }
               }
             },
@@ -683,7 +271,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Ratio line = avg rent/m²  ·  Green = peer pricier  ·  Red = peer cheaper  ·  Orange = selected site  ·  Click to cross-filter'"
+                  "Value": "'Equal-width Freedman-Diaconis bins across full peer range  ·  Left-click bar to filter ranking  ·  Right-click -> Drill through'"
                 }
               }
             },
@@ -824,7 +412,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Unified cross-filtering scatter chart comparing selected site (orange) against peers (green/red) with ratio line'"
+                  "Value": "'Interactive Deneb Vega Freedman-Diaconis histogram for Benchmark - Open Stores with dynamic bin intervals, hover tooltips, and right-click drillthrough'"
                 }
               }
             }

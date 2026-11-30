@@ -2,10 +2,10 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.5.0/schema.json",
   "name": "c00000000000000000f5",
   "position": {
-    "x": 496,
+    "x": 1424,
     "y": 576,
     "z": 1200,
-    "width": 448,
+    "width": 464,
     "height": 470,
     "tabOrder": 1200
   },
@@ -20,28 +20,28 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "FactSimilarStores"
+                      "Entity": "FactApprovedProjects"
                     }
                   },
-                  "Property": "SimilarStoreCode"
+                  "Property": "ProjectCode"
                 }
               },
-              "queryRef": "FactSimilarStores.SimilarStoreCode",
-              "nativeQueryRef": "SimilarStoreCode",
-              "displayName": "Store"
+              "queryRef": "FactApprovedProjects.ProjectCode",
+              "nativeQueryRef": "ProjectCode",
+              "displayName": "Project"
             },
             {
               "field": {
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "FactSimilarStores"
+                      "Entity": "FactApprovedProjects"
                     }
                   },
                   "Property": "ContractRentTotal"
                 }
               },
-              "queryRef": "FactSimilarStores.ContractRentTotal",
+              "queryRef": "FactApprovedProjects.ContractRentTotal",
               "nativeQueryRef": "ContractRentTotal",
               "displayName": "Total Rent"
             },
@@ -53,11 +53,11 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Similar Stores Selected Rent"
+                  "Property": "Projects Selected Rent"
                 }
               },
-              "queryRef": "_Measures.Similar Stores Selected Rent",
-              "nativeQueryRef": "Similar Stores Selected Rent",
+              "queryRef": "_Measures.Projects Selected Rent",
+              "nativeQueryRef": "Projects Selected Rent",
               "displayName": "Active Rent"
             },
             {
@@ -65,13 +65,13 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "FactSimilarStores"
+                      "Entity": "FactApprovedProjects"
                     }
                   },
                   "Property": "TotalAreaSqm"
                 }
               },
-              "queryRef": "FactSimilarStores.TotalAreaSqm",
+              "queryRef": "FactApprovedProjects.TotalAreaSqm",
               "nativeQueryRef": "TotalAreaSqm",
               "displayName": "Area"
             },
@@ -83,15 +83,32 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Similar Stores Diff vs Benchmark"
+                  "Property": "Projects Diff vs Benchmark"
                 }
               },
-              "queryRef": "_Measures.Similar Stores Diff vs Benchmark",
-              "nativeQueryRef": "Similar Stores Diff vs Benchmark",
+              "queryRef": "_Measures.Projects Diff vs Benchmark",
+              "nativeQueryRef": "Projects Diff vs Benchmark",
               "displayName": "Diff"
             }
           ]
         }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "FactApprovedProjects"
+                  }
+                },
+                "Property": "ProjectCode"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ]
       }
     },
     "objects": {
@@ -117,7 +134,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#5CC09F'"
+                      "Value": "'#B45309'"
                     }
                   }
                 }
@@ -128,7 +145,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#102A24'"
+                      "Value": "'#FFFFFF'"
                     }
                   }
                 }
@@ -220,7 +237,7 @@
                             "Column": {
                               "Expression": {
                                 "SourceRef": {
-                                  "Entity": "FactSimilarStores"
+                                  "Entity": "FactApprovedProjects"
                                 }
                               },
                               "Property": "ContractRentTotal"
@@ -241,7 +258,7 @@
                           "max": {
                             "color": {
                               "Literal": {
-                                "Value": "'#D1FAE5'"
+                                "Value": "'#FDE68A'"
                               }
                             }
                           },
@@ -268,7 +285,7 @@
                 }
               }
             ],
-            "metadata": "FactSimilarStores.ContractRentTotal"
+            "metadata": "FactApprovedProjects.ContractRentTotal"
           }
         },
         {
@@ -285,7 +302,7 @@
                               "Entity": "_Measures"
                             }
                           },
-                          "Property": "Similar Stores Selected Rent"
+                          "Property": "Projects Selected Rent"
                         }
                       },
                       "FillRule": {
@@ -300,7 +317,7 @@
                           "max": {
                             "color": {
                               "Literal": {
-                                "Value": "'#D1FAE5'"
+                                "Value": "'#FDE68A'"
                               }
                             }
                           },
@@ -327,7 +344,7 @@
                 }
               }
             ],
-            "metadata": "_Measures.Similar Stores Selected Rent"
+            "metadata": "_Measures.Projects Selected Rent"
           }
         },
         {
@@ -343,7 +360,7 @@
                             "Column": {
                               "Expression": {
                                 "SourceRef": {
-                                  "Entity": "FactSimilarStores"
+                                  "Entity": "FactApprovedProjects"
                                 }
                               },
                               "Property": "TotalAreaSqm"
@@ -364,7 +381,7 @@
                           "max": {
                             "color": {
                               "Literal": {
-                                "Value": "'#D1FAE5'"
+                                "Value": "'#FDE68A'"
                               }
                             }
                           },
@@ -391,7 +408,7 @@
                 }
               }
             ],
-            "metadata": "FactSimilarStores.TotalAreaSqm"
+            "metadata": "FactApprovedProjects.TotalAreaSqm"
           }
         },
         {
@@ -413,7 +430,7 @@
                                       "Entity": "_Measures"
                                     }
                                   },
-                                  "Property": "Similar Stores Diff vs Benchmark"
+                                  "Property": "Projects Diff vs Benchmark"
                                 }
                               },
                               "Right": {
@@ -440,7 +457,7 @@
                                       "Entity": "_Measures"
                                     }
                                   },
-                                  "Property": "Similar Stores Diff vs Benchmark"
+                                  "Property": "Projects Diff vs Benchmark"
                                 }
                               },
                               "Right": {
@@ -467,7 +484,7 @@
                                       "Entity": "_Measures"
                                     }
                                   },
-                                  "Property": "Similar Stores Diff vs Benchmark"
+                                  "Property": "Projects Diff vs Benchmark"
                                 }
                               },
                               "Right": {
@@ -498,7 +515,7 @@
                 }
               }
             ],
-            "metadata": "_Measures.Similar Stores Diff vs Benchmark"
+            "metadata": "_Measures.Projects Diff vs Benchmark"
           }
         }
       ],
@@ -535,7 +552,7 @@
             }
           },
           "selector": {
-            "metadata": "FactSimilarStores.SimilarStoreCode"
+            "metadata": "FactApprovedProjects.ProjectCode"
           }
         },
         {
@@ -570,7 +587,7 @@
             }
           },
           "selector": {
-            "metadata": "FactSimilarStores.ContractRentTotal"
+            "metadata": "FactApprovedProjects.ContractRentTotal"
           }
         },
         {
@@ -605,7 +622,7 @@
             }
           },
           "selector": {
-            "metadata": "_Measures.Similar Stores Selected Rent"
+            "metadata": "_Measures.Projects Selected Rent"
           }
         },
         {
@@ -640,7 +657,7 @@
             }
           },
           "selector": {
-            "metadata": "FactSimilarStores.TotalAreaSqm"
+            "metadata": "FactApprovedProjects.TotalAreaSqm"
           }
         },
         {
@@ -675,7 +692,7 @@
             }
           },
           "selector": {
-            "metadata": "_Measures.Similar Stores Diff vs Benchmark"
+            "metadata": "_Measures.Projects Diff vs Benchmark"
           }
         }
       ],
@@ -720,7 +737,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Similar Stores (Lookalikes)'"
+                  "Value": "'Approved Projects (Post-IC)'"
                 }
               }
             },
@@ -861,7 +878,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Conditionally formatted preview of similar lookalike stores; populates once one candidate location is selected'"
+                  "Value": "'Conditionally formatted preview of approved pipeline projects; populates once one candidate location is selected'"
                 }
               }
             }
@@ -920,7 +937,9 @@
             }
           ]
         },
-        "howCreated": "User"
+        "howCreated": "User",
+        "isLockedInViewMode": true,
+        "isHiddenInViewMode": true
       }
     ]
   }

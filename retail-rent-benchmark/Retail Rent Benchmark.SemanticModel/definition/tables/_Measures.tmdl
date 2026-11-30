@@ -1,16 +1,16 @@
 /// Centralized analytical measures for MetroFresh Express Retail Rent Benchmark
 table _Measures
 
-	/// Active rent metric of the selected candidate location (per m2 or total monthly)
+	/// Stage-specific active rent metric of the selected candidate location (Landlord offer / IC application / Signed contract)
 	measure 'Benchmark Location Rent' = ```
-			VAR _Variant = [Active Rent Variant]
-			RETURN
-			    SWITCH(
-			        _Variant,
-			        "Rent per m²", AVERAGE(DimLocation[ContractRentPerSqm]),
-			        "Total Monthly Rent", AVERAGE(DimLocation[ContractRentTotal]),
-			        AVERAGE(DimLocation[ContractRentPerSqm])
+			IF(
+			    HASONEVALUE(DimLocation[LocationID]),
+			    IF(
+			        [Active Rent Variant] = "Total Monthly Rent",
+			        SELECTEDVALUE(DimLocation[BenchmarkRentTotal]),
+			        SELECTEDVALUE(DimLocation[BenchmarkRentPerSqm])
 			    )
+			)
 			```
 		formatString: #,##0.00
 		displayFolder: 01 Benchmark Location
@@ -29,55 +29,59 @@ table _Measures
 		formatString: @
 		displayFolder: 01 Benchmark Location
 
-	/// Dynamic attribute value lookup for Selected Location side panel
+	/// Dynamic attribute value lookup for Selected Location side panel (includes explicit Rent Basis!)
 	measure 'Selected Location Attribute Value' = ```
 			VAR _Attr = SELECTEDVALUE(DimBenchmarkAttributes[AttributeName])
 			RETURN
-			    SWITCH(
-			        _Attr,
-			        "Location ID", SELECTEDVALUE(DimLocation[LocationIDText], "Multiple Selected"),
-			        "Store Code", SELECTEDVALUE(DimLocation[StoreCode], "-"),
-			        "City", SELECTEDVALUE(DimLocation[City], "Multiple Cities"),
-			        "Street Address", SELECTEDVALUE(DimLocation[StreetAddress], "-"),
-			        "Status", SELECTEDVALUE(DimLocation[StoreStatus], "-"),
-			        "Location Type", SELECTEDVALUE(DimLocation[LocationType], "-"),
-			        "Premises Type", SELECTEDVALUE(DimLocation[PremisesType], "-"),
-			        "Total Area (m²)", FORMAT(AVERAGE(DimLocation[TotalAreaSqm]), "#,##0.0") & " m²",
-			        "Sales Area (m²)", FORMAT(AVERAGE(DimLocation[SalesAreaSqm]), "#,##0.0") & " m²",
-			        "Contract Rent / m²", FORMAT(AVERAGE(DimLocation[ContractRentPerSqm]), "#,##0.00") & " PLN",
-			        "Contract Total Rent", FORMAT(AVERAGE(DimLocation[ContractRentTotal]), "#,##0") & " PLN",
-			        "Expansion Manager", SELECTEDVALUE(DimLocation[ExpansionManager], "-"),
-			        BLANK()
+			    IF(
+			        HASONEVALUE(DimLocation[LocationID]),
+			        SWITCH(
+			            _Attr,
+			            "Location ID", SELECTEDVALUE(DimLocation[LocationIDText]),
+			            "Store Code", SELECTEDVALUE(DimLocation[StoreCode], "-"),
+			            "City", SELECTEDVALUE(DimLocation[City]),
+			            "Street Address", SELECTEDVALUE(DimLocation[StreetAddress], "-"),
+			            "Status", SELECTEDVALUE(DimLocation[StoreStatus], "-"),
+			            "Location Type", SELECTEDVALUE(DimLocation[LocationType], "-"),
+			            "Premises Type", SELECTEDVALUE(DimLocation[PremisesType], "-"),
+			            "Total Area (m²)", FORMAT(SELECTEDVALUE(DimLocation[TotalAreaSqm]), "#,##0.0") & " m²",
+			            "Sales Area (m²)", FORMAT(SELECTEDVALUE(DimLocation[SalesAreaSqm]), "#,##0.0") & " m²",
+			            "Rent Basis", SELECTEDVALUE(DimLocation[BenchmarkRentBasis], "-"),
+			            "Benchmark Rent / m²", FORMAT(SELECTEDVALUE(DimLocation[BenchmarkRentPerSqm]), "#,##0.00") & " PLN",
+			            "Benchmark Total Rent", FORMAT(SELECTEDVALUE(DimLocation[BenchmarkRentTotal]), "#,##0") & " PLN",
+			            "Expansion Manager", SELECTEDVALUE(DimLocation[ExpansionManager], "-"),
+			            BLANK()
+			        )
 			    )
 			```
 		formatString: @
 		displayFolder: 01 Benchmark Location
 
-	/// Conditional background highlight for Contract Rent / m2 & Contract Total Rent rows in Selected Location Profile
+	/// Conditional background highlight for active Benchmark Rent row in Selected Location Profile
 	measure 'Selected Location Profile Bg Color' = ```
 			VAR _Attr = SELECTEDVALUE(DimBenchmarkAttributes[AttributeName])
 			VAR _Variant = [Active Rent Variant]
 			RETURN
 			    SWITCH(
 			        TRUE(),
-			        _Attr = "Contract Rent / m²" && _Variant = "Rent per m²", "#D9822B",
-			        _Attr = "Contract Total Rent" && _Variant = "Total Monthly Rent", "#D9822B",
-			        _Attr = "Contract Rent / m²" || _Attr = "Contract Total Rent", "#FDF1E3",
+			        _Attr = "Benchmark Rent / m²" && _Variant = "Rent per m²", "#D9822B",
+			        _Attr = "Benchmark Total Rent" && _Variant = "Total Monthly Rent", "#D9822B",
+			        _Attr = "Benchmark Rent / m²" || _Attr = "Benchmark Total Rent", "#FDF1E3",
 			        BLANK()
 			    )
 			```
 		displayFolder: 01 Benchmark Location
 
-	/// Conditional font color paired with Selected Location Profile Bg Color
+	/// High-contrast WCAG AA/AAA dark font (#1A1A1A) on #D9822B amber highlight
 	measure 'Selected Location Profile Font Color' = ```
 			VAR _Attr = SELECTEDVALUE(DimBenchmarkAttributes[AttributeName])
 			VAR _Variant = [Active Rent Variant]
 			RETURN
 			    SWITCH(
 			        TRUE(),
-			        _Attr = "Contract Rent / m²" && _Variant = "Rent per m²", "#FFFFFF",
-			        _Attr = "Contract Total Rent" && _Variant = "Total Monthly Rent", "#FFFFFF",
-			        _Attr = "Contract Rent / m²" || _Attr = "Contract Total Rent", "#9A5413",
+			        _Attr = "Benchmark Rent / m²" && _Variant = "Rent per m²", "#1A1A1A",
+			        _Attr = "Benchmark Total Rent" && _Variant = "Total Monthly Rent", "#1A1A1A",
+			        _Attr = "Benchmark Rent / m²" || _Attr = "Benchmark Total Rent", "#9A5413",
 			        BLANK()
 			    )
 			```
@@ -100,8 +104,19 @@ table _Measures
 		formatString: #,##0.00
 		displayFolder: 02 Open Stores
 
-	/// Distinct count of nearby operating stores in active filter context
-	measure 'Open Stores Count' = DISTINCTCOUNT(FactOpenStores[PeerStoreCode])
+	/// Distinct count of nearby operating stores in active filter context (returns 0 on empty sample)
+	measure 'Open Stores Count' = ```
+			VAR _Actual = COALESCE(SELECTEDVALUE(DimRentSource[RentSource]), "Indexed Contract Rent") = "Last 6M Actual Rent"
+			RETURN
+			    COALESCE(
+			        IF(
+			            _Actual,
+			            CALCULATE(DISTINCTCOUNT(FactOpenStores[PeerStoreCode]), KEEPFILTERS(NOT ISBLANK(FactOpenStores[L6MAvgRentTotal]))),
+			            CALCULATE(DISTINCTCOUNT(FactOpenStores[PeerStoreCode]), KEEPFILTERS(NOT ISBLANK(FactOpenStores[ContractRentTotal])))
+			        ),
+			        0
+			    )
+			```
 		formatString: #,##0
 		displayFolder: 02 Open Stores
 
@@ -218,8 +233,19 @@ table _Measures
 		formatString: #,##0.00
 		displayFolder: 03 Similar Stores
 
-	/// Distinct count of similar lookalike stores
-	measure 'Similar Stores Count' = DISTINCTCOUNT(FactSimilarStores[SimilarStoreCode])
+	/// Distinct count of similar lookalike stores (returns 0 on empty sample)
+	measure 'Similar Stores Count' = ```
+			VAR _Actual = COALESCE(SELECTEDVALUE(DimRentSource[RentSource]), "Indexed Contract Rent") = "Last 6M Actual Rent"
+			RETURN
+			    COALESCE(
+			        IF(
+			            _Actual,
+			            CALCULATE(DISTINCTCOUNT(FactSimilarStores[SimilarStoreCode]), KEEPFILTERS(NOT ISBLANK(FactSimilarStores[L6MAvgRentTotal]))),
+			            CALCULATE(DISTINCTCOUNT(FactSimilarStores[SimilarStoreCode]), KEEPFILTERS(NOT ISBLANK(FactSimilarStores[ContractRentTotal])))
+			        ),
+			        0
+			    )
+			```
 		formatString: #,##0
 		displayFolder: 03 Similar Stores
 
@@ -313,16 +339,19 @@ table _Measures
 		formatString: 0
 		displayFolder: 03 Similar Stores
 
-	/// Active rent metric for Approved Projects
+	/// Active rent metric for Approved Projects deduplicated per unique project
 	measure 'Projects Selected Rent' = ```
 			VAR _Variant = [Active Rent Variant]
 			RETURN
-			    IF(_Variant = "Rent per m²", AVERAGE(FactApprovedProjects[ContractRentPerSqm]), AVERAGE(FactApprovedProjects[ContractRentTotal]))
+			    AVERAGEX(
+			        VALUES(FactApprovedProjects[ProjectCode]),
+			        IF(_Variant = "Rent per m²", CALCULATE(AVERAGE(FactApprovedProjects[ContractRentPerSqm])), CALCULATE(AVERAGE(FactApprovedProjects[ContractRentTotal])))
+			    )
 			```
 		formatString: #,##0.00
 		displayFolder: 04 Approved Projects
 
-	measure 'Projects Count' = DISTINCTCOUNT(FactApprovedProjects[ProjectCode])
+	measure 'Projects Count' = COALESCE(DISTINCTCOUNT(FactApprovedProjects[ProjectCode]), 0)
 		formatString: #,##0
 		displayFolder: 04 Approved Projects
 
@@ -333,7 +362,10 @@ table _Measures
 	measure 'Projects Median Rent' = ```
 			VAR _Variant = [Active Rent Variant]
 			RETURN
-			    IF(_Variant = "Rent per m²", MEDIAN(FactApprovedProjects[ContractRentPerSqm]), MEDIAN(FactApprovedProjects[ContractRentTotal]))
+			    MEDIANX(
+			        VALUES(FactApprovedProjects[ProjectCode]),
+			        IF(_Variant = "Rent per m²", CALCULATE(AVERAGE(FactApprovedProjects[ContractRentPerSqm])), CALCULATE(AVERAGE(FactApprovedProjects[ContractRentTotal])))
+			    )
 			```
 		formatString: #,##0.00
 		displayFolder: 04 Approved Projects
@@ -386,16 +418,19 @@ table _Measures
 		formatString: 0
 		displayFolder: 04 Approved Projects
 
-	/// Active asking rent metric for Market Listings
+	/// Active asking rent metric for Market Listings deduplicated per unique listing
 	measure 'Listings Selected Rent' = ```
 			VAR _Variant = [Active Rent Variant]
 			RETURN
-			    IF(_Variant = "Rent per m²", AVERAGE(FactMarketListings[AskingRentPerSqm]), AVERAGE(FactMarketListings[AskingRentTotal]))
+			    AVERAGEX(
+			        VALUES(FactMarketListings[ListingID]),
+			        IF(_Variant = "Rent per m²", CALCULATE(AVERAGE(FactMarketListings[AskingRentPerSqm])), CALCULATE(AVERAGE(FactMarketListings[AskingRentTotal])))
+			    )
 			```
 		formatString: #,##0.00
 		displayFolder: 05 Market Listings
 
-	measure 'Listings Count' = DISTINCTCOUNT(FactMarketListings[ListingID])
+	measure 'Listings Count' = COALESCE(DISTINCTCOUNT(FactMarketListings[ListingID]), 0)
 		formatString: #,##0
 		displayFolder: 05 Market Listings
 
@@ -406,7 +441,10 @@ table _Measures
 	measure 'Listings Median Rent' = ```
 			VAR _Variant = [Active Rent Variant]
 			RETURN
-			    IF(_Variant = "Rent per m²", MEDIAN(FactMarketListings[AskingRentPerSqm]), MEDIAN(FactMarketListings[AskingRentTotal]))
+			    MEDIANX(
+			        VALUES(FactMarketListings[ListingID]),
+			        IF(_Variant = "Rent per m²", CALCULATE(AVERAGE(FactMarketListings[AskingRentPerSqm])), CALCULATE(AVERAGE(FactMarketListings[AskingRentTotal])))
+			    )
 			```
 		formatString: #,##0.00
 		displayFolder: 05 Market Listings
@@ -510,26 +548,32 @@ table _Measures
 		formatString: @
 		displayFolder: 07 Dynamic Labels
 
-	/// Visible active metric & source subtitle for Operating Store pages (Open Stores & Similar Stores)
+	/// Visible active metric & source subtitle for One-Pager and Operating Store views (explicitly scopes L6M to Open & Similar only)
 	measure 'Active Metric Status Operating' = ```
-			VAR _Variant = [Active Rent Variant]
-			VAR _Unit = IF(_Variant = "Rent per m²", "PLN/m²", "PLN/month")
+			VAR _Unit = IF([Active Rent Variant] = "Rent per m²", "Rent per m² (PLN/m²)", "Total Monthly Rent (PLN/month)")
 			VAR _Source = COALESCE(SELECTEDVALUE(DimRentSource[RentSource]), "Indexed Contract Rent")
-			RETURN "Active: " & _Variant & " (" & _Unit & ")  ·  Peer Source: " & _Source
+			RETURN "Active: " & _Unit & "  ·  Open & Similar only: " & _Source
 			```
 		formatString: @
 		displayFolder: 07 Dynamic Labels
 
-	/// Visible active metric subtitle for Contract / Asking pages (Approved Projects & Market Listings)
-	measure 'Active Metric Status Contract' = ```
-			VAR _Variant = [Active Rent Variant]
-			VAR _Unit = IF(_Variant = "Rent per m²", "PLN/m²", "PLN/month")
-			RETURN "Active: " & _Variant & " (" & _Unit & ")  ·  Source: Contract / Asking Rent"
+	/// Visible active metric & basis subtitle for Approved Projects views
+	measure 'Active Metric Status Projects' = ```
+			VAR _Unit = IF([Active Rent Variant] = "Rent per m²", "Rent per m² (PLN/m²)", "Total Monthly Rent (PLN/month)")
+			RETURN "Active: " & _Unit & "  ·  Project Basis: IC application or signed contract"
 			```
 		formatString: @
 		displayFolder: 07 Dynamic Labels
 
-	/// Dynamic button label showing active filter count for Location Filters drawer
+	/// Visible active metric & basis subtitle for Market Listings views
+	measure 'Active Metric Status Listings' = ```
+			VAR _Unit = IF([Active Rent Variant] = "Rent per m²", "Rent per m² (PLN/m²)", "Total Monthly Rent (PLN/month)")
+			RETURN "Active: " & _Unit & "  ·  Market Listings Basis: Landlord asking rent"
+			```
+		formatString: @
+		displayFolder: 07 Dynamic Labels
+
+	/// Count of active slicers in Location Filters drawer (unaffected by table row clicks via NoFilter interaction)
 	measure 'Location Filters Button Label' = ```
 			VAR _Cnt =
 			    INT(ISFILTERED(DimLocation[City])) +
@@ -544,151 +588,163 @@ table _Measures
 		formatString: @
 		displayFolder: 07 Dynamic Labels
 
-	/// Dynamic button label showing active filter count for Peer Cohort Filters drawer
-	measure 'Peer Filters Button Label' = ```
-			VAR _Cnt =
-			    INT(ISFILTERED(DimBuffer[BufferMeters])) +
-			    INT(ISFILTERED(DimStoreAge[StoreAgeMonths])) +
-			    INT(ISFILTERED(DimSalesArea[SalesAreaSqm])) +
-			    INT(ISFILTERED(DimSimilarityBand[SimilarityBand])) +
-			    INT(ISFILTERED(DimLocationType[LocationType])) +
-			    INT(ISFILTERED(DimPremisesType[PremisesType])) +
-			    INT(ISFILTERED(DimLocationFunction[Description]))
-			RETURN "Peer Filters (" & _Cnt & ")"
+	/// Active peer filter count affecting Open Stores
+	measure 'Open Stores Peer Filter Count' = ```
+			INT(ISFILTERED(DimBuffer[BufferMeters])) +
+			INT(ISFILTERED(DimStoreAge[StoreAgeMonths])) +
+			INT(ISFILTERED(DimSalesArea[SalesAreaSqm])) +
+			INT(ISFILTERED(DimLocationType[LocationType])) +
+			INT(ISFILTERED(DimPremisesType[PremisesType])) +
+			INT(ISFILTERED(DimLocationFunction[Description])) +
+			INT(ISFILTERED(FactOpenStores[City])) +
+			INT(ISFILTERED(FactOpenStores[ContractRentPerSqm]))
+			```
+		formatString: 0
+		isHidden
+		displayFolder: 07 Dynamic Labels
+
+	/// Active peer filter count affecting Similar Stores
+	measure 'Similar Stores Peer Filter Count' = ```
+			INT(ISFILTERED(DimStoreAge[StoreAgeMonths])) +
+			INT(ISFILTERED(DimSalesArea[SalesAreaSqm])) +
+			INT(ISFILTERED(DimLocationType[LocationType])) +
+			INT(ISFILTERED(DimPremisesType[PremisesType])) +
+			INT(ISFILTERED(DimLocationFunction[Description])) +
+			INT(ISFILTERED(DimSimilarityBand[SimilarityBand])) +
+			INT(ISFILTERED(DimRegion[Voivodeship])) +
+			INT(ISFILTERED(FactSimilarStores[City])) +
+			INT(ISFILTERED(FactSimilarStores[ContractRentPerSqm]))
+			```
+		formatString: 0
+		isHidden
+		displayFolder: 07 Dynamic Labels
+
+	/// Active peer filter count affecting Approved Projects
+	measure 'Projects Peer Filter Count' = ```
+			INT(ISFILTERED(DimBuffer[BufferMeters])) +
+			INT(ISFILTERED(DimSalesArea[SalesAreaSqm])) +
+			INT(ISFILTERED(DimLocationType[LocationType])) +
+			INT(ISFILTERED(DimPremisesType[PremisesType])) +
+			INT(ISFILTERED(DimLocationFunction[Description])) +
+			INT(ISFILTERED(FactApprovedProjects[City])) +
+			INT(ISFILTERED(FactApprovedProjects[ProjectStatus])) +
+			INT(ISFILTERED(FactApprovedProjects[TotalAreaSqm])) +
+			INT(ISFILTERED(FactApprovedProjects[ContractRentPerSqm]))
+			```
+		formatString: 0
+		isHidden
+		displayFolder: 07 Dynamic Labels
+
+	/// Active peer filter count affecting Market Listings
+	measure 'Listings Peer Filter Count' = ```
+			INT(ISFILTERED(DimBuffer[BufferMeters])) +
+			INT(ISFILTERED(FactMarketListings[City])) +
+			INT(ISFILTERED(FactMarketListings[ListingID])) +
+			INT(ISFILTERED(FactMarketListings[TotalAreaSqm])) +
+			INT(ISFILTERED(FactMarketListings[AskingRentPerSqm])) +
+			INT(ISFILTERED(FactMarketListings[AskingRentTotal]))
+			```
+		formatString: 0
+		isHidden
+		displayFolder: 07 Dynamic Labels
+
+	/// Complete workspace peer filter count across all 9 views on Page 2 (surfaces hidden cohort filters on One-Pager!)
+	measure 'Active Workspace Peer Filter Count' = ```
+			INT(ISFILTERED(DimBuffer[BufferMeters])) +
+			INT(ISFILTERED(DimStoreAge[StoreAgeMonths])) +
+			INT(ISFILTERED(DimSalesArea[SalesAreaSqm])) +
+			INT(ISFILTERED(DimLocationType[LocationType])) +
+			INT(ISFILTERED(DimPremisesType[PremisesType])) +
+			INT(ISFILTERED(DimLocationFunction[Description])) +
+			INT(ISFILTERED(DimSimilarityBand[SimilarityBand])) +
+			INT(ISFILTERED(DimRegion[Voivodeship])) +
+			INT(ISFILTERED(FactOpenStores[City])) +
+			INT(ISFILTERED(FactOpenStores[ContractRentPerSqm])) +
+			INT(ISFILTERED(FactSimilarStores[City])) +
+			INT(ISFILTERED(FactSimilarStores[ContractRentPerSqm])) +
+			INT(ISFILTERED(FactApprovedProjects[City])) +
+			INT(ISFILTERED(FactApprovedProjects[ProjectStatus])) +
+			INT(ISFILTERED(FactApprovedProjects[TotalAreaSqm])) +
+			INT(ISFILTERED(FactApprovedProjects[ContractRentPerSqm])) +
+			INT(ISFILTERED(FactMarketListings[City])) +
+			INT(ISFILTERED(FactMarketListings[ListingID])) +
+			INT(ISFILTERED(FactMarketListings[TotalAreaSqm])) +
+			INT(ISFILTERED(FactMarketListings[AskingRentPerSqm])) +
+			INT(ISFILTERED(FactMarketListings[AskingRentTotal]))
+			```
+		formatString: 0
+		isHidden
+		displayFolder: 07 Dynamic Labels
+
+	/// Human-readable summary of all active peer slicers across the workspace (rendered in Page 2 filter drawers)
+	measure 'Active Peer Filters Summary' = ```
+			VAR _Fields =
+			    UNION(
+			        ROW("Sort", 1, "Caption", IF(ISFILTERED(DimBuffer[BufferMeters]), "Radius (m): " & FORMAT(MIN(DimBuffer[BufferMeters]), "#,##0") & " - " & FORMAT(MAX(DimBuffer[BufferMeters]), "#,##0"))),
+			        ROW("Sort", 2, "Caption", IF(ISFILTERED(DimStoreAge[StoreAgeMonths]), "Operating store age (m): " & FORMAT(MIN(DimStoreAge[StoreAgeMonths]), "#,##0") & " - " & FORMAT(MAX(DimStoreAge[StoreAgeMonths]), "#,##0"))),
+			        ROW("Sort", 3, "Caption", IF(ISFILTERED(DimSalesArea[SalesAreaSqm]), "Sales area (m²): " & FORMAT(MIN(DimSalesArea[SalesAreaSqm]), "#,##0.0") & " - " & FORMAT(MAX(DimSalesArea[SalesAreaSqm]), "#,##0.0"))),
+			        ROW("Sort", 4, "Caption", IF(ISFILTERED(DimLocationType[LocationType]), "Peer location type: " & CONCATENATEX(TOPN(2, FILTERS(DimLocationType[LocationType]), DimLocationType[LocationType], ASC), DimLocationType[LocationType], ", "))),
+			        ROW("Sort", 5, "Caption", IF(ISFILTERED(DimPremisesType[PremisesType]), "Peer premises: " & CONCATENATEX(TOPN(2, FILTERS(DimPremisesType[PremisesType]), DimPremisesType[PremisesType], ASC), DimPremisesType[PremisesType], ", "))),
+			        ROW("Sort", 6, "Caption", IF(ISFILTERED(DimLocationFunction[Description]), "Peer zone: " & CONCATENATEX(TOPN(2, FILTERS(DimLocationFunction[Description]), DimLocationFunction[Description], ASC), DimLocationFunction[Description], ", "))),
+			        ROW("Sort", 7, "Caption", IF(ISFILTERED(DimSimilarityBand[SimilarityBand]), "Similarity band: " & CONCATENATEX(FILTERS(DimSimilarityBand[SimilarityBand]), DimSimilarityBand[SimilarityBand], ", "))),
+			        ROW("Sort", 8, "Caption", IF(ISFILTERED(DimRegion[Voivodeship]), "Similar region: " & CONCATENATEX(TOPN(2, FILTERS(DimRegion[Voivodeship]), DimRegion[Voivodeship], ASC), DimRegion[Voivodeship], ", "))),
+			        ROW("Sort", 9, "Caption", IF(ISFILTERED(FactOpenStores[City]), "Open city: " & CONCATENATEX(TOPN(2, FILTERS(FactOpenStores[City]), FactOpenStores[City], ASC), FactOpenStores[City], ", "))),
+			        ROW("Sort", 10, "Caption", IF(ISFILTERED(FactOpenStores[ContractRentPerSqm]), "Open rent/m²: " & FORMAT(MIN(FactOpenStores[ContractRentPerSqm]), "#,##0.00") & " - " & FORMAT(MAX(FactOpenStores[ContractRentPerSqm]), "#,##0.00"))),
+			        ROW("Sort", 11, "Caption", IF(ISFILTERED(FactSimilarStores[City]), "Similar city: " & CONCATENATEX(TOPN(2, FILTERS(FactSimilarStores[City]), FactSimilarStores[City], ASC), FactSimilarStores[City], ", "))),
+			        ROW("Sort", 12, "Caption", IF(ISFILTERED(FactSimilarStores[ContractRentPerSqm]), "Similar rent/m²: " & FORMAT(MIN(FactSimilarStores[ContractRentPerSqm]), "#,##0.00") & " - " & FORMAT(MAX(FactSimilarStores[ContractRentPerSqm]), "#,##0.00"))),
+			        ROW("Sort", 13, "Caption", IF(ISFILTERED(FactApprovedProjects[City]), "Project city: " & CONCATENATEX(TOPN(2, FILTERS(FactApprovedProjects[City]), FactApprovedProjects[City], ASC), FactApprovedProjects[City], ", "))),
+			        ROW("Sort", 14, "Caption", IF(ISFILTERED(FactApprovedProjects[ProjectStatus]), "Project status: " & CONCATENATEX(FILTERS(FactApprovedProjects[ProjectStatus]), FactApprovedProjects[ProjectStatus], ", "))),
+			        ROW("Sort", 15, "Caption", IF(ISFILTERED(FactApprovedProjects[TotalAreaSqm]), "Project area: " & FORMAT(MIN(FactApprovedProjects[TotalAreaSqm]), "#,##0.0") & " - " & FORMAT(MAX(FactApprovedProjects[TotalAreaSqm]), "#,##0.0"))),
+			        ROW("Sort", 16, "Caption", IF(ISFILTERED(FactApprovedProjects[ContractRentPerSqm]), "Project rent/m²: " & FORMAT(MIN(FactApprovedProjects[ContractRentPerSqm]), "#,##0.00") & " - " & FORMAT(MAX(FactApprovedProjects[ContractRentPerSqm]), "#,##0.00"))),
+			        ROW("Sort", 17, "Caption", IF(ISFILTERED(FactMarketListings[City]), "Listing city: " & CONCATENATEX(TOPN(2, FILTERS(FactMarketListings[City]), FactMarketListings[City], ASC), FactMarketListings[City], ", "))),
+			        ROW("Sort", 18, "Caption", IF(ISFILTERED(FactMarketListings[ListingID]), "Listing ID: " & CONCATENATEX(TOPN(3, FILTERS(FactMarketListings[ListingID]), FactMarketListings[ListingID], ASC), FactMarketListings[ListingID], ", "))),
+			        ROW("Sort", 19, "Caption", IF(ISFILTERED(FactMarketListings[TotalAreaSqm]), "Listing area: " & FORMAT(MIN(FactMarketListings[TotalAreaSqm]), "#,##0.0") & " - " & FORMAT(MAX(FactMarketListings[TotalAreaSqm]), "#,##0.0"))),
+			        ROW("Sort", 20, "Caption", IF(ISFILTERED(FactMarketListings[AskingRentPerSqm]), "Asking rent/m²: " & FORMAT(MIN(FactMarketListings[AskingRentPerSqm]), "#,##0.00") & " - " & FORMAT(MAX(FactMarketListings[AskingRentPerSqm]), "#,##0.00"))),
+			        ROW("Sort", 21, "Caption", IF(ISFILTERED(FactMarketListings[AskingRentTotal]), "Asking total: " & FORMAT(MIN(FactMarketListings[AskingRentTotal]), "#,##0") & " - " & FORMAT(MAX(FactMarketListings[AskingRentTotal]), "#,##0")))
+			    )
+			VAR _Shown = FILTER(_Fields, NOT ISBLANK([Caption]))
+			RETURN IF(ISEMPTY(_Shown), "All peers in scope (no active peer filters)", CONCATENATEX(_Shown, [Caption], "  |  ", [Sort], ASC))
 			```
 		formatString: @
 		displayFolder: 07 Dynamic Labels
 
-	/// Dynamic button label showing active filter count for Executive One-Pager Filters drawer
-	measure 'One Pager Filters Button Label' = ```
-			VAR _Cnt =
-			    INT(ISFILTERED(DimBuffer[BufferMeters])) +
-			    INT(ISFILTERED(DimStoreAge[StoreAgeMonths])) +
-			    INT(ISFILTERED(DimSalesArea[SalesAreaSqm])) +
-			    INT(ISFILTERED(DimSimilarityBand[SimilarityBand])) +
-			    INT(ISFILTERED(DimLocationType[LocationType])) +
-			    INT(ISFILTERED(DimPremisesType[PremisesType])) +
-			    INT(ISFILTERED(DimLocationFunction[Description]))
-			RETURN "Filters (" & _Cnt & ")"
-			```
+	measure 'Peer Filters Button Label' = "Peer Filters (" & [Active Workspace Peer Filter Count] & ")"
 		formatString: @
 		displayFolder: 07 Dynamic Labels
 
-	/// Dynamic button label showing active filter count on Benchmark - Open Stores
-	measure 'Open Bench Filters Button Label' = ```
-			VAR _Cnt =
-			    INT(ISFILTERED(DimBuffer[BufferMeters])) +
-			    INT(ISFILTERED(DimStoreAge[StoreAgeMonths])) +
-			    INT(ISFILTERED(DimSalesArea[SalesAreaSqm])) +
-			    INT(ISFILTERED(DimLocationType[LocationType])) +
-			    INT(ISFILTERED(DimPremisesType[PremisesType])) +
-			    INT(ISFILTERED(DimLocationFunction[Description]))
-			RETURN "Filters (" & _Cnt & ")"
-			```
+	measure 'One Pager Filters Button Label' = "Filters (" & [Active Workspace Peer Filter Count] & ")"
 		formatString: @
 		displayFolder: 07 Dynamic Labels
 
-	/// Dynamic button label showing active filter count on Benchmark - Similar Stores
-	measure 'Similar Bench Filters Button Label' = ```
-			VAR _Cnt =
-			    INT(ISFILTERED(DimSimilarityBand[SimilarityBand])) +
-			    INT(ISFILTERED(DimRegion[Voivodeship])) +
-			    INT(ISFILTERED(DimStoreAge[StoreAgeMonths])) +
-			    INT(ISFILTERED(DimSalesArea[SalesAreaSqm])) +
-			    INT(ISFILTERED(DimLocationType[LocationType])) +
-			    INT(ISFILTERED(DimPremisesType[PremisesType]))
-			RETURN "Filters (" & _Cnt & ")"
-			```
+	measure 'Open Bench Filters Button Label' = "Filters (" & [Open Stores Peer Filter Count] & ")"
 		formatString: @
 		displayFolder: 07 Dynamic Labels
 
-	/// Dynamic button label showing active filter count on Benchmark - Market Listings
-	measure 'Listings Bench Filters Button Label' = ```
-			VAR _Cnt =
-			    INT(ISFILTERED(DimBuffer[BufferMeters])) +
-			    INT(ISFILTERED(FactMarketListings[City])) +
-			    INT(ISFILTERED(FactMarketListings[TotalAreaSqm])) +
-			    INT(ISFILTERED(FactMarketListings[AskingRentPerSqm])) +
-			    INT(ISFILTERED(FactMarketListings[AskingRentTotal])) +
-			    INT(ISFILTERED(FactMarketListings[ListingID]))
-			RETURN "Filters (" & _Cnt & ")"
-			```
+	measure 'Similar Bench Filters Button Label' = "Filters (" & [Similar Stores Peer Filter Count] & ")"
 		formatString: @
 		displayFolder: 07 Dynamic Labels
 
-	/// Dynamic button label showing active filter count on Benchmark - Approved Projects
-	measure 'Projects Bench Filters Button Label' = ```
-			VAR _Cnt =
-			    INT(ISFILTERED(DimBuffer[BufferMeters])) +
-			    INT(ISFILTERED(FactApprovedProjects[City])) +
-			    INT(ISFILTERED(FactApprovedProjects[ProjectStatus])) +
-			    INT(ISFILTERED(DimSalesArea[SalesAreaSqm])) +
-			    INT(ISFILTERED(DimLocationType[LocationType])) +
-			    INT(ISFILTERED(DimPremisesType[PremisesType]))
-			RETURN "Filters (" & _Cnt & ")"
-			```
+	measure 'Listings Bench Filters Button Label' = "Filters (" & [Listings Peer Filter Count] & ")"
 		formatString: @
 		displayFolder: 07 Dynamic Labels
 
-	/// Dynamic button label showing active filter count on Detail Table - Open Stores (excludes Drillthrough LocationID)
-	measure 'Open Table Filters Button Label' = ```
-			VAR _Cnt =
-			    INT(ISFILTERED(DimBuffer[BufferMeters])) +
-			    INT(ISFILTERED(DimStoreAge[StoreAgeMonths])) +
-			    INT(ISFILTERED(DimSalesArea[SalesAreaSqm])) +
-			    INT(ISFILTERED(FactOpenStores[ContractRentPerSqm])) +
-			    INT(ISFILTERED(FactOpenStores[City])) +
-			    INT(ISFILTERED(DimLocationType[LocationType])) +
-			    INT(ISFILTERED(DimPremisesType[PremisesType])) +
-			    INT(ISFILTERED(DimLocationFunction[Description]))
-			RETURN "Filters (" & _Cnt & ")"
-			```
+	measure 'Projects Bench Filters Button Label' = "Filters (" & [Projects Peer Filter Count] & ")"
 		formatString: @
 		displayFolder: 07 Dynamic Labels
 
-	/// Dynamic button label showing active filter count on Detail Table - Similar Stores (excludes Drillthrough LocationID)
-	measure 'Similar Table Filters Button Label' = ```
-			VAR _Cnt =
-			    INT(ISFILTERED(DimSimilarityBand[SimilarityBand])) +
-			    INT(ISFILTERED(DimRegion[Voivodeship])) +
-			    INT(ISFILTERED(FactSimilarStores[City])) +
-			    INT(ISFILTERED(DimStoreAge[StoreAgeMonths])) +
-			    INT(ISFILTERED(DimSalesArea[SalesAreaSqm])) +
-			    INT(ISFILTERED(FactSimilarStores[ContractRentPerSqm])) +
-			    INT(ISFILTERED(DimLocationType[LocationType])) +
-			    INT(ISFILTERED(DimPremisesType[PremisesType]))
-			RETURN "Filters (" & _Cnt & ")"
-			```
+	measure 'Open Table Filters Button Label' = "Filters (" & [Open Stores Peer Filter Count] & ")"
 		formatString: @
 		displayFolder: 07 Dynamic Labels
 
-	/// Dynamic button label showing active filter count on Detail Table - Market Listings (excludes Drillthrough LocationID)
-	measure 'Listings Table Filters Button Label' = ```
-			VAR _Cnt =
-			    INT(ISFILTERED(DimBuffer[BufferMeters])) +
-			    INT(ISFILTERED(FactMarketListings[TotalAreaSqm])) +
-			    INT(ISFILTERED(FactMarketListings[AskingRentPerSqm])) +
-			    INT(ISFILTERED(FactMarketListings[AskingRentTotal])) +
-			    INT(ISFILTERED(FactMarketListings[City])) +
-			    INT(ISFILTERED(FactMarketListings[ListingID]))
-			RETURN "Filters (" & _Cnt & ")"
-			```
+	measure 'Similar Table Filters Button Label' = "Filters (" & [Similar Stores Peer Filter Count] & ")"
 		formatString: @
 		displayFolder: 07 Dynamic Labels
 
-	/// Dynamic button label showing active filter count on Detail Table - Approved Projects (excludes Drillthrough LocationID)
-	measure 'Projects Table Filters Button Label' = ```
-			VAR _Cnt =
-			    INT(ISFILTERED(DimBuffer[BufferMeters])) +
-			    INT(ISFILTERED(DimSalesArea[SalesAreaSqm])) +
-			    INT(ISFILTERED(FactApprovedProjects[TotalAreaSqm])) +
-			    INT(ISFILTERED(FactApprovedProjects[ContractRentPerSqm])) +
-			    INT(ISFILTERED(FactApprovedProjects[City])) +
-			    INT(ISFILTERED(FactApprovedProjects[ProjectStatus])) +
-			    INT(ISFILTERED(DimLocationType[LocationType])) +
-			    INT(ISFILTERED(DimPremisesType[PremisesType]))
-			RETURN "Filters (" & _Cnt & ")"
-			```
+	measure 'Listings Table Filters Button Label' = "Filters (" & [Listings Peer Filter Count] & ")"
+		formatString: @
+		displayFolder: 07 Dynamic Labels
+
+	measure 'Projects Table Filters Button Label' = "Filters (" & [Projects Peer Filter Count] & ")"
 		formatString: @
 		displayFolder: 07 Dynamic Labels
 
@@ -719,13 +775,13 @@ table _Measures
 		formatString: #,##0.0
 		displayFolder: 02 Open Stores
 
-	/// Unified cross-filtering Scatter Y-axis (Monthly Rent PLN) combining peers and Selected Location
+	/// Unified cross-filtering Scatter Y-axis (Monthly Rent PLN) combining peers and stage-specific Selected Location rent
 	measure 'Open Stores Scatter Y Rent' = ```
 			VAR _Pt = SELECTEDVALUE(DimOpenStoresMap[PointLabel])
 			RETURN
 			    IF(
 			        _Pt = "Selected Location",
-			        AVERAGE(DimLocation[ContractRentTotal]),
+			        AVERAGE(DimLocation[BenchmarkRentTotal]),
 			        IF(COALESCE(SELECTEDVALUE(DimRentSource[RentSource]), "Indexed Contract Rent") = "Indexed Contract Rent", AVERAGE(FactOpenStores[ContractRentTotal]), AVERAGE(FactOpenStores[L6MAvgRentTotal]))
 			    )
 			```
@@ -744,44 +800,95 @@ table _Measures
 	/// Synchronized Y-axis upper bound (Total Monthly Rent PLN)
 	measure 'Open Stores Scatter Max Y' = ```
 			VAR _PeerMax = CALCULATE(IF(COALESCE(SELECTEDVALUE(DimRentSource[RentSource]), "Indexed Contract Rent") = "Indexed Contract Rent", MAX(FactOpenStores[ContractRentTotal]), MAX(FactOpenStores[L6MAvgRentTotal])), ALLSELECTED(FactOpenStores))
-			VAR _SiteMax = MAX(DimLocation[ContractRentTotal])
+			VAR _SiteMax = MAX(DimLocation[BenchmarkRentTotal])
 			RETURN MAX(_PeerMax, _SiteMax) + 3500
 			```
 		formatString: 0
 		displayFolder: 02 Open Stores
 
-	/// Dynamic Freedman-Diaconis histogram bin peer count (locked to source histogram metric so toggling Detail page metric preserves drilled-through peers!)
-	measure 'Open Stores Hist Bin Count' = ```
-			VAR _Idx = SELECTEDVALUE(DimOpenHistBin[BinIndex])
+	/// Freedman-Diaconis class count (4..8 equal-width intervals over full [Min, Max]; 1 for constant sample)
+	measure 'Open Stores Histogram Class Count' = ```
 			VAR _Peers =
 			    CALCULATETABLE(
-			        ADDCOLUMNS(VALUES(FactOpenStores[PeerStoreCode]), "@Rent", [Open Stores Selected Rent]),
-			        REMOVEFILTERS(DimOpenHistBin), REMOVEFILTERS(DimRentVariantDetail)
+			        FILTER(ADDCOLUMNS(VALUES(FactOpenStores[PeerStoreCode]), "@Rent", [Open Stores Selected Rent]), NOT ISBLANK([@Rent])),
+			        REMOVEFILTERS(DimOpenHistBin),
+			        REMOVEFILTERS(DimRentVariantDetail)
 			    )
-			VAR _Valid = FILTER(_Peers, NOT ISBLANK([@Rent]))
-			VAR _N = COUNTROWS(_Valid)
-			VAR _MinVal = IF(_N > 0, MINX(_Valid, [@Rent]))
-			VAR _TrueMax = IF(_N > 0, MAXX(_Valid, [@Rent]))
-			VAR _P95 = IF(_N > 0, PERCENTILEX.INC(_Valid, [@Rent], 0.95))
-			VAR _P25 = IF(_N > 0, PERCENTILEX.INC(_Valid, [@Rent], 0.25))
-			VAR _P75 = IF(_N > 0, PERCENTILEX.INC(_Valid, [@Rent], 0.75))
-			VAR _TrimMax = IF(_N > 10 && _P95 > _MinVal, _P95, _TrueMax)
-			VAR _Span = _TrimMax - _MinVal
-			VAR _IQR = MAX(0, _P75 - _P25)
-			VAR _RawW = IF(_N > 1 && _IQR > 0, 2 * _IQR / POWER(_N, 1 / 3), IF(_Span > 0, _Span / 6, 1))
-			VAR _NBins = IF(_Span <= 0, 1, MIN(8, MAX(4, ROUND(DIVIDE(_Span, _RawW), 0))))
-			VAR _Step = IF(_Span > 0, DIVIDE(_Span, _NBins), 1)
+			VAR _N = COUNTROWS(_Peers)
+			VAR _Span = MAXX(_Peers, [@Rent]) - MINX(_Peers, [@Rent])
+			RETURN
+			    SWITCH(
+			        TRUE(),
+			        _N = 0, BLANK(),
+			        _Span = 0, 1,
+			        VAR _IQR = PERCENTILEX.INC(_Peers, [@Rent], 0.75) - PERCENTILEX.INC(_Peers, [@Rent], 0.25)
+			        VAR _Width = IF(_IQR > 0, DIVIDE(2 * _IQR, POWER(_N, 1 / 3)), DIVIDE(_Span, 6))
+			        RETURN MIN(8, MAX(4, ROUND(DIVIDE(_Span, _Width), 0)))
+			    )
+			```
+		formatString: 0
+		isHidden
+		displayFolder: 02 Open Stores
+
+	/// Full-range equal-width histogram bin lower bound (X start)
+	measure 'Open Stores Hist Bin Low' = ```
+			VAR _Classes = [Open Stores Histogram Class Count]
+			VAR _Idx = SELECTEDVALUE(DimOpenHistBin[BinIndex])
+			VAR _Min = CALCULATE([Open Stores Min Rent], REMOVEFILTERS(DimOpenHistBin), REMOVEFILTERS(DimRentVariantDetail))
+			VAR _Max = CALCULATE([Open Stores Max Rent], REMOVEFILTERS(DimOpenHistBin), REMOVEFILTERS(DimRentVariantDetail))
 			RETURN
 			    IF(
-			        ISBLANK(_Idx) || _N = 0 || _Idx < 1 || _Idx > _NBins,
-			        BLANK(),
+			        NOT ISBLANK(_Idx) && NOT ISBLANK(_Classes) && _Idx >= 1 && _Idx <= _Classes,
+			        _Min + (_Max - _Min) * DIVIDE(_Idx - 1, _Classes)
+			    )
+			```
+		formatString: #,##0.00
+		displayFolder: 02 Open Stores
+
+	/// Full-range equal-width histogram bin upper bound (X end; rightmost bar reaches true Max!)
+	measure 'Open Stores Hist Bin High' = ```
+			VAR _Classes = [Open Stores Histogram Class Count]
+			VAR _Idx = SELECTEDVALUE(DimOpenHistBin[BinIndex])
+			VAR _Min = CALCULATE([Open Stores Min Rent], REMOVEFILTERS(DimOpenHistBin), REMOVEFILTERS(DimRentVariantDetail))
+			VAR _Max = CALCULATE([Open Stores Max Rent], REMOVEFILTERS(DimOpenHistBin), REMOVEFILTERS(DimRentVariantDetail))
+			RETURN
+			    IF(
+			        NOT ISBLANK(_Idx) && NOT ISBLANK(_Classes) && _Idx >= 1 && _Idx <= _Classes,
+			        IF(_Idx = _Classes, _Max, _Min + (_Max - _Min) * DIVIDE(_Idx, _Classes))
+			    )
+			```
+		formatString: #,##0.00
+		displayFolder: 02 Open Stores
+
+	/// Full-range equal-width histogram bin label (locked to source histogram metric unit)
+	measure 'Open Stores Hist Bin Label' = ```
+			VAR _Lo = [Open Stores Hist Bin Low]
+			VAR _Hi = [Open Stores Hist Bin High]
+			VAR _IsTotal = COALESCE(SELECTEDVALUE(DimRentVariant[RentVariant]), "Rent per m²") = "Total Monthly Rent"
+			VAR _Fmt = IF(_IsTotal, "#,##0", "#,##0.0")
+			RETURN
+			    IF(
+			        NOT ISBLANK(_Lo),
+			        IF(_Lo = _Hi, FORMAT(_Lo, _Fmt), FORMAT(_Lo, _Fmt) & " - " & FORMAT(_Hi, _Fmt))
+			    )
+			```
+		formatString: @
+		displayFolder: 02 Open Stores
+
+	/// Peer count in half-open interval [Low, High) (last interval closed [Low, Max]; preserves Deneb __identity__)
+	measure 'Open Stores Hist Bin Count' = ```
+			VAR _Lo = [Open Stores Hist Bin Low]
+			VAR _Hi = [Open Stores Hist Bin High]
+			VAR _IsLast = SELECTEDVALUE(DimOpenHistBin[BinIndex]) = [Open Stores Histogram Class Count]
+			RETURN
+			    IF(
+			        NOT ISBLANK(_Lo),
 			        COALESCE(
 			            COUNTROWS(
 			                FILTER(
-			                    _Valid,
-			                    VAR _R = MIN([@Rent], _TrimMax)
-			                    VAR _B = IF(_NBins <= 1, 1, MIN(_NBins, MAX(1, INT(DIVIDE(_R - _MinVal, _Step)) + 1)))
-			                    RETURN _B = _Idx
+			                    CALCULATETABLE(VALUES(FactOpenStores[PeerStoreCode]), REMOVEFILTERS(DimOpenHistBin)),
+			                    VAR _Val = CALCULATE([Open Stores Selected Rent], REMOVEFILTERS(DimRentVariantDetail))
+			                    RETURN NOT ISBLANK(_Val) && _Val >= _Lo && IF(_IsLast, _Val <= _Hi, _Val < _Hi)
 			                )
 			            ),
 			            0
@@ -791,281 +898,145 @@ table _Measures
 		formatString: #,##0
 		displayFolder: 02 Open Stores
 
-	/// Dynamic Freedman-Diaconis histogram bin lower bound (X start)
-	measure 'Open Stores Hist Bin Low' = ```
-			VAR _Idx = SELECTEDVALUE(DimOpenHistBin[BinIndex])
-			VAR _Peers =
-			    CALCULATETABLE(
-			        ADDCOLUMNS(VALUES(FactOpenStores[PeerStoreCode]), "@Rent", [Open Stores Selected Rent]),
-			        REMOVEFILTERS(DimOpenHistBin), REMOVEFILTERS(DimRentVariantDetail)
-			    )
-			VAR _Valid = FILTER(_Peers, NOT ISBLANK([@Rent]))
-			VAR _N = COUNTROWS(_Valid)
-			VAR _MinVal = IF(_N > 0, MINX(_Valid, [@Rent]))
-			VAR _TrueMax = IF(_N > 0, MAXX(_Valid, [@Rent]))
-			VAR _P95 = IF(_N > 0, PERCENTILEX.INC(_Valid, [@Rent], 0.95))
-			VAR _P25 = IF(_N > 0, PERCENTILEX.INC(_Valid, [@Rent], 0.25))
-			VAR _P75 = IF(_N > 0, PERCENTILEX.INC(_Valid, [@Rent], 0.75))
-			VAR _TrimMax = IF(_N > 10 && _P95 > _MinVal, _P95, _TrueMax)
-			VAR _Span = _TrimMax - _MinVal
-			VAR _IQR = MAX(0, _P75 - _P25)
-			VAR _RawW = IF(_N > 1 && _IQR > 0, 2 * _IQR / POWER(_N, 1 / 3), IF(_Span > 0, _Span / 6, 1))
-			VAR _NBins = IF(_Span <= 0, 1, MIN(8, MAX(4, ROUND(DIVIDE(_Span, _RawW), 0))))
-			VAR _Step = IF(_Span > 0, DIVIDE(_Span, _NBins), 1)
-			RETURN IF(ISBLANK(_Idx) || _N = 0 || _Idx < 1 || _Idx > _NBins, BLANK(), _MinVal + (_Idx - 1) * _Step)
-			```
-		formatString: #,##0.00
-		displayFolder: 02 Open Stores
-
-	/// Dynamic Freedman-Diaconis histogram bin upper bound (X end)
-	measure 'Open Stores Hist Bin High' = ```
-			VAR _Idx = SELECTEDVALUE(DimOpenHistBin[BinIndex])
-			VAR _Peers =
-			    CALCULATETABLE(
-			        ADDCOLUMNS(VALUES(FactOpenStores[PeerStoreCode]), "@Rent", [Open Stores Selected Rent]),
-			        REMOVEFILTERS(DimOpenHistBin), REMOVEFILTERS(DimRentVariantDetail)
-			    )
-			VAR _Valid = FILTER(_Peers, NOT ISBLANK([@Rent]))
-			VAR _N = COUNTROWS(_Valid)
-			VAR _MinVal = IF(_N > 0, MINX(_Valid, [@Rent]))
-			VAR _TrueMax = IF(_N > 0, MAXX(_Valid, [@Rent]))
-			VAR _P95 = IF(_N > 0, PERCENTILEX.INC(_Valid, [@Rent], 0.95))
-			VAR _P25 = IF(_N > 0, PERCENTILEX.INC(_Valid, [@Rent], 0.25))
-			VAR _P75 = IF(_N > 0, PERCENTILEX.INC(_Valid, [@Rent], 0.75))
-			VAR _TrimMax = IF(_N > 10 && _P95 > _MinVal, _P95, _TrueMax)
-			VAR _Span = _TrimMax - _MinVal
-			VAR _IQR = MAX(0, _P75 - _P25)
-			VAR _RawW = IF(_N > 1 && _IQR > 0, 2 * _IQR / POWER(_N, 1 / 3), IF(_Span > 0, _Span / 6, 1))
-			VAR _NBins = IF(_Span <= 0, 1, MIN(8, MAX(4, ROUND(DIVIDE(_Span, _RawW), 0))))
-			VAR _Step = IF(_Span > 0, DIVIDE(_Span, _NBins), 1)
-			RETURN IF(ISBLANK(_Idx) || _N = 0 || _Idx < 1 || _Idx > _NBins, BLANK(), _MinVal + _Idx * _Step)
-			```
-		formatString: #,##0.00
-		displayFolder: 02 Open Stores
-
-	/// Dynamic Freedman-Diaconis histogram bin display label (locked to source histogram metric range!)
-	measure 'Open Stores Hist Bin Label' = ```
-			VAR _Idx = SELECTEDVALUE(DimOpenHistBin[BinIndex])
-			VAR _Peers =
-			    CALCULATETABLE(
-			        ADDCOLUMNS(VALUES(FactOpenStores[PeerStoreCode]), "@Rent", [Open Stores Selected Rent]),
-			        REMOVEFILTERS(DimOpenHistBin), REMOVEFILTERS(DimRentVariantDetail)
-			    )
-			VAR _Valid = FILTER(_Peers, NOT ISBLANK([@Rent]))
-			VAR _N = COUNTROWS(_Valid)
-			VAR _MinVal = IF(_N > 0, MINX(_Valid, [@Rent]))
-			VAR _TrueMax = IF(_N > 0, MAXX(_Valid, [@Rent]))
-			VAR _P95 = IF(_N > 0, PERCENTILEX.INC(_Valid, [@Rent], 0.95))
-			VAR _P25 = IF(_N > 0, PERCENTILEX.INC(_Valid, [@Rent], 0.25))
-			VAR _P75 = IF(_N > 0, PERCENTILEX.INC(_Valid, [@Rent], 0.75))
-			VAR _TrimMax = IF(_N > 10 && _P95 > _MinVal, _P95, _TrueMax)
-			VAR _Span = _TrimMax - _MinVal
-			VAR _IQR = MAX(0, _P75 - _P25)
-			VAR _RawW = IF(_N > 1 && _IQR > 0, 2 * _IQR / POWER(_N, 1 / 3), IF(_Span > 0, _Span / 6, 1))
-			VAR _NBins = IF(_Span <= 0, 1, MIN(8, MAX(4, ROUND(DIVIDE(_Span, _RawW), 0))))
-			VAR _Step = IF(_Span > 0, DIVIDE(_Span, _NBins), 1)
-			VAR _Lo = _MinVal + (_Idx - 1) * _Step
-			VAR _Hi = IF(_Idx = _NBins, _TrueMax, _MinVal + _Idx * _Step)
-			VAR _IsTotal = COALESCE(SELECTEDVALUE(DimRentVariant[RentVariant]), "Rent per m²") = "Total Monthly Rent"
-			VAR _Fmt = IF(_IsTotal, "#,##0", "#,##0.0")
-			RETURN
-			    IF(
-			        ISBLANK(_Idx) || _N = 0 || _Idx < 1 || _Idx > _NBins,
-			        BLANK(),
-			        IF(_NBins <= 1, FORMAT(_MinVal, _Fmt), FORMAT(_Lo, _Fmt) & " - " & FORMAT(_Hi, _Fmt))
-			    )
-			```
-		formatString: @
-		displayFolder: 02 Open Stores
-
-	/// Dynamic Freedman-Diaconis histogram bin average peer rent for hover tooltips
+	/// Average peer rent inside histogram bin for Deneb tooltips
 	measure 'Open Stores Hist Bin Mean' = ```
-			VAR _Idx = SELECTEDVALUE(DimOpenHistBin[BinIndex])
-			VAR _Peers =
-			    CALCULATETABLE(
-			        ADDCOLUMNS(VALUES(FactOpenStores[PeerStoreCode]), "@Rent", [Open Stores Selected Rent]),
-			        REMOVEFILTERS(DimOpenHistBin), REMOVEFILTERS(DimRentVariantDetail)
-			    )
-			VAR _Valid = FILTER(_Peers, NOT ISBLANK([@Rent]))
-			VAR _N = COUNTROWS(_Valid)
-			VAR _MinVal = IF(_N > 0, MINX(_Valid, [@Rent]))
-			VAR _TrueMax = IF(_N > 0, MAXX(_Valid, [@Rent]))
-			VAR _P95 = IF(_N > 0, PERCENTILEX.INC(_Valid, [@Rent], 0.95))
-			VAR _P25 = IF(_N > 0, PERCENTILEX.INC(_Valid, [@Rent], 0.25))
-			VAR _P75 = IF(_N > 0, PERCENTILEX.INC(_Valid, [@Rent], 0.75))
-			VAR _TrimMax = IF(_N > 10 && _P95 > _MinVal, _P95, _TrueMax)
-			VAR _Span = _TrimMax - _MinVal
-			VAR _IQR = MAX(0, _P75 - _P25)
-			VAR _RawW = IF(_N > 1 && _IQR > 0, 2 * _IQR / POWER(_N, 1 / 3), IF(_Span > 0, _Span / 6, 1))
-			VAR _NBins = IF(_Span <= 0, 1, MIN(8, MAX(4, ROUND(DIVIDE(_Span, _RawW), 0))))
-			VAR _Step = IF(_Span > 0, DIVIDE(_Span, _NBins), 1)
-			RETURN
-			    IF(
-			        ISBLANK(_Idx) || _N = 0 || _Idx < 1 || _Idx > _NBins,
-			        BLANK(),
-			        AVERAGEX(
-			            FILTER(
-			                _Valid,
-			                VAR _R = MIN([@Rent], _TrimMax)
-			                VAR _B = IF(_NBins <= 1, 1, MIN(_NBins, MAX(1, INT(DIVIDE(_R - _MinVal, _Step)) + 1)))
-			                RETURN _B = _Idx
-			            ),
-			            [@Rent]
-			        )
-			    )
+			CALCULATE([Open Stores Detail Avg Rent], REMOVEFILTERS(DimRentVariantDetail))
 			```
 		formatString: #,##0.00
 		displayFolder: 02 Open Stores
 
-	/// Visual-level filter (1 = row belongs to drilled-through histogram bin; locked to source histogram metric even when toggling Detail page Rent Metric!)
+	/// Row membership filter (1 = row belongs to selected/drilled histogram bin; works for both Benchmark left-click and Detail Table drillthrough!)
 	measure 'Open Stores In Selected Hist Bin' = ```
 			IF(
 			    NOT ISFILTERED(DimOpenHistBin[BinIndex]),
 			    1,
-			    VAR _RowRent = CALCULATE([Open Stores Selected Rent], REMOVEFILTERS(DimRentVariantDetail))
-			    VAR _Peers =
-			        CALCULATETABLE(
-			            ADDCOLUMNS(VALUES(FactOpenStores[PeerStoreCode]), "@Rent", [Open Stores Selected Rent]),
-			            ALLSELECTED(FactOpenStores),
-			        ALLSELECTED(DimLocationFunction),
-			            REMOVEFILTERS(DimOpenHistBin), REMOVEFILTERS(DimRentVariantDetail)
+			    VAR _Value = CALCULATE([Open Stores Selected Rent], REMOVEFILTERS(DimRentVariantDetail))
+			    VAR _SelectedBins = VALUES(DimOpenHistBin[BinIndex])
+			    VAR _Classes = CALCULATE([Open Stores Histogram Class Count], ALLSELECTED(), REMOVEFILTERS(DimOpenHistBin), REMOVEFILTERS(DimRentVariantDetail))
+			    VAR _Min = CALCULATE(CALCULATE([Open Stores Min Rent], REMOVEFILTERS(DimOpenHistBin), REMOVEFILTERS(DimRentVariantDetail)), ALLSELECTED(), REMOVEFILTERS(DimOpenHistBin), REMOVEFILTERS(DimRentVariantDetail))
+			    VAR _Max = CALCULATE(CALCULATE([Open Stores Max Rent], REMOVEFILTERS(DimOpenHistBin), REMOVEFILTERS(DimRentVariantDetail)), ALLSELECTED(), REMOVEFILTERS(DimOpenHistBin), REMOVEFILTERS(DimRentVariantDetail))
+			    RETURN
+			        IF(
+			            NOT ISBLANK(_Value) && _Classes >= 1 &&
+			            COUNTROWS(
+			                FILTER(
+			                    _SelectedBins,
+			                    VAR _Idx = DimOpenHistBin[BinIndex]
+			                    VAR _Lo = _Min + (_Max - _Min) * DIVIDE(_Idx - 1, _Classes)
+			                    VAR _Hi = IF(_Idx = _Classes, _Max, _Min + (_Max - _Min) * DIVIDE(_Idx, _Classes))
+			                    RETURN _Idx <= _Classes && _Value >= _Lo && IF(_Idx = _Classes, _Value <= _Hi, _Value < _Hi)
+			                )
+			            ) > 0,
+			            1,
+			            0
 			        )
-			    VAR _Valid = FILTER(_Peers, NOT ISBLANK([@Rent]))
-			    VAR _N = COUNTROWS(_Valid)
-			    VAR _MinVal = IF(_N > 0, MINX(_Valid, [@Rent]))
-			    VAR _TrueMax = IF(_N > 0, MAXX(_Valid, [@Rent]))
-			    VAR _P95 = IF(_N > 0, PERCENTILEX.INC(_Valid, [@Rent], 0.95))
-			    VAR _P25 = IF(_N > 0, PERCENTILEX.INC(_Valid, [@Rent], 0.25))
-			    VAR _P75 = IF(_N > 0, PERCENTILEX.INC(_Valid, [@Rent], 0.75))
-			    VAR _TrimMax = IF(_N > 10 && _P95 > _MinVal, _P95, _TrueMax)
-			    VAR _Span = _TrimMax - _MinVal
-			    VAR _IQR = MAX(0, _P75 - _P25)
-			    VAR _RawW = IF(_N > 1 && _IQR > 0, 2 * _IQR / POWER(_N, 1 / 3), IF(_Span > 0, _Span / 6, 1))
-			    VAR _NBins = IF(_Span <= 0, 1, MIN(8, MAX(4, ROUND(DIVIDE(_Span, _RawW), 0))))
-			    VAR _Step = IF(_Span > 0, DIVIDE(_Span, _NBins), 1)
-			    VAR _TrimRow = MIN(_RowRent, _TrimMax)
-			    VAR _RowBin = IF(_NBins <= 1, 1, MIN(_NBins, MAX(1, INT(DIVIDE(_TrimRow - _MinVal, _Step)) + 1)))
-			    RETURN IF(NOT ISBLANK(_RowRent) && _N > 0 && _RowBin IN VALUES(DimOpenHistBin[BinIndex]), 1, 0)
 			)
 			```
 		formatString: 0
 		displayFolder: 02 Open Stores
 
-	/// Dynamic Detail Table header subtitle showing active histogram drillthrough bin + metric/source status
+	/// Dynamic Detail Table header subtitle showing source histogram bin & unit + active display unit
 	measure 'Open Stores Detail Status Subtitle' = ```
+			VAR _SrcUnit = IF(COALESCE(SELECTEDVALUE(DimRentVariant[RentVariant]), "Rent per m²") = "Rent per m²", "PLN/m²", "PLN/month")
 			VAR _Base = [Active Metric Status Operating]
+			VAR _Bin = [Open Stores Hist Bin Label]
 			RETURN
 			    IF(
-			        ISFILTERED(DimOpenHistBin[BinIndex]) && NOT ISBLANK([Open Stores Hist Bin Label]),
-			        "Histogram Bin: " & [Open Stores Hist Bin Label] & " (" & FORMAT([Open Stores Hist Bin Count], "#,##0") & " peers)  ·  " & _Base,
+			        ISFILTERED(DimOpenHistBin[BinIndex]),
+			        "Source Bin: " & COALESCE(_Bin, "selected") & " " & _SrcUnit & " (" & FORMAT([Open Stores Detail Count], "#,##0") & " peers)  ·  " & _Base,
 			        _Base
 			    )
 			```
 		formatString: @
 		displayFolder: 02 Open Stores
 
-	/// Bin-aware peer count for Detail Table KPI card (locked to drilled-through histogram bin peers even when toggling Rent Metric)
+	/// Bin-aware peer count for Detail Table & left-clicked Benchmark state
 	measure 'Open Stores Detail Count' = ```
-			IF(ISFILTERED(DimOpenHistBin[BinIndex]), [Open Stores Hist Bin Count], [Open Stores Count])
+			IF(
+			    ISFILTERED(DimOpenHistBin[BinIndex]),
+			    COALESCE(SUMX(VALUES(DimOpenHistBin[BinIndex]), [Open Stores Hist Bin Count]), 0),
+			    [Open Stores Count]
+			)
 			```
 		formatString: #,##0
 		displayFolder: 02 Open Stores
 
-	/// Bin-aware mean rent for Detail Table KPI card (keeps exact drilled-through peers, displays in active Rent per m2 / Total Monthly Rent view!)
+	/// Bin-aware mean rent (preserves exact source bin peers while displaying in active Rent Metric!)
 	measure 'Open Stores Detail Avg Rent' = ```
 			IF(
 			    NOT ISFILTERED(DimOpenHistBin[BinIndex]),
 			    [Open Stores Avg Rent],
-			    VAR _Idx = SELECTEDVALUE(DimOpenHistBin[BinIndex])
+			    VAR _SelectedBins = VALUES(DimOpenHistBin[BinIndex])
+			    VAR _Classes = [Open Stores Histogram Class Count]
+			    VAR _Min = CALCULATE([Open Stores Min Rent], REMOVEFILTERS(DimOpenHistBin), REMOVEFILTERS(DimRentVariantDetail))
+			    VAR _Max = CALCULATE([Open Stores Max Rent], REMOVEFILTERS(DimOpenHistBin), REMOVEFILTERS(DimRentVariantDetail))
 			    VAR _Peers =
 			        CALCULATETABLE(
-			            ADDCOLUMNS(
-			                VALUES(FactOpenStores[PeerStoreCode]),
-			                "@BinRent", CALCULATE([Open Stores Selected Rent], REMOVEFILTERS(DimRentVariantDetail)),
-			                "@DisplayRent", [Open Stores Selected Rent]
-			            ),
+			            ADDCOLUMNS(VALUES(FactOpenStores[PeerStoreCode]), "@Src", CALCULATE([Open Stores Selected Rent], REMOVEFILTERS(DimRentVariantDetail)), "@Disp", [Open Stores Selected Rent]),
 			            REMOVEFILTERS(DimOpenHistBin)
 			        )
-			    VAR _Valid = FILTER(_Peers, NOT ISBLANK([@BinRent]))
-			    VAR _N = COUNTROWS(_Valid)
-			    VAR _MinVal = IF(_N > 0, MINX(_Valid, [@BinRent]))
-			    VAR _TrueMax = IF(_N > 0, MAXX(_Valid, [@BinRent]))
-			    VAR _P95 = IF(_N > 0, PERCENTILEX.INC(_Valid, [@BinRent], 0.95))
-			    VAR _P25 = IF(_N > 0, PERCENTILEX.INC(_Valid, [@BinRent], 0.25))
-			    VAR _P75 = IF(_N > 0, PERCENTILEX.INC(_Valid, [@BinRent], 0.75))
-			    VAR _TrimMax = IF(_N > 10 && _P95 > _MinVal, _P95, _TrueMax)
-			    VAR _Span = _TrimMax - _MinVal
-			    VAR _IQR = MAX(0, _P75 - _P25)
-			    VAR _RawW = IF(_N > 1 && _IQR > 0, 2 * _IQR / POWER(_N, 1 / 3), IF(_Span > 0, _Span / 6, 1))
-			    VAR _NBins = IF(_Span <= 0, 1, MIN(8, MAX(4, ROUND(DIVIDE(_Span, _RawW), 0))))
-			    VAR _Step = IF(_Span > 0, DIVIDE(_Span, _NBins), 1)
 			    RETURN
-			        IF(
-			            ISBLANK(_Idx) || _N = 0 || _Idx < 1 || _Idx > _NBins,
-			            BLANK(),
-			            AVERAGEX(
-			                FILTER(
-			                    _Valid,
-			                    VAR _R = MIN([@BinRent], _TrimMax)
-			                    VAR _B = IF(_NBins <= 1, 1, MIN(_NBins, MAX(1, INT(DIVIDE(_R - _MinVal, _Step)) + 1)))
-			                    RETURN _B = _Idx
-			                ),
-			                [@DisplayRent]
-			            )
+			        AVERAGEX(
+			            FILTER(
+			                _Peers,
+			                VAR _Val = [@Src]
+			                RETURN
+			                    NOT ISBLANK(_Val) && _Classes >= 1 &&
+			                    COUNTROWS(
+			                        FILTER(
+			                            _SelectedBins,
+			                            VAR _Idx = DimOpenHistBin[BinIndex]
+			                            VAR _Lo = _Min + (_Max - _Min) * DIVIDE(_Idx - 1, _Classes)
+			                            VAR _Hi = IF(_Idx = _Classes, _Max, _Min + (_Max - _Min) * DIVIDE(_Idx, _Classes))
+			                            RETURN _Idx <= _Classes && _Val >= _Lo && IF(_Idx = _Classes, _Val <= _Hi, _Val < _Hi)
+			                        )
+			                    ) > 0
+			            ),
+			            [@Disp]
 			        )
 			)
 			```
 		formatString: #,##0.00
 		displayFolder: 02 Open Stores
 
-	/// Bin-aware median rent for Detail Table KPI card (keeps exact drilled-through peers, displays in active Rent per m2 / Total Monthly Rent view!)
+	/// Bin-aware median rent (preserves exact source bin peers while displaying in active Rent Metric!)
 	measure 'Open Stores Detail Median Rent' = ```
 			IF(
 			    NOT ISFILTERED(DimOpenHistBin[BinIndex]),
 			    [Open Stores Median Rent],
-			    VAR _Idx = SELECTEDVALUE(DimOpenHistBin[BinIndex])
+			    VAR _SelectedBins = VALUES(DimOpenHistBin[BinIndex])
+			    VAR _Classes = [Open Stores Histogram Class Count]
+			    VAR _Min = CALCULATE([Open Stores Min Rent], REMOVEFILTERS(DimOpenHistBin), REMOVEFILTERS(DimRentVariantDetail))
+			    VAR _Max = CALCULATE([Open Stores Max Rent], REMOVEFILTERS(DimOpenHistBin), REMOVEFILTERS(DimRentVariantDetail))
 			    VAR _Peers =
 			        CALCULATETABLE(
-			            ADDCOLUMNS(
-			                VALUES(FactOpenStores[PeerStoreCode]),
-			                "@BinRent", CALCULATE([Open Stores Selected Rent], REMOVEFILTERS(DimRentVariantDetail)),
-			                "@DisplayRent", [Open Stores Selected Rent]
-			            ),
+			            ADDCOLUMNS(VALUES(FactOpenStores[PeerStoreCode]), "@Src", CALCULATE([Open Stores Selected Rent], REMOVEFILTERS(DimRentVariantDetail)), "@Disp", [Open Stores Selected Rent]),
 			            REMOVEFILTERS(DimOpenHistBin)
 			        )
-			    VAR _Valid = FILTER(_Peers, NOT ISBLANK([@BinRent]))
-			    VAR _N = COUNTROWS(_Valid)
-			    VAR _MinVal = IF(_N > 0, MINX(_Valid, [@BinRent]))
-			    VAR _TrueMax = IF(_N > 0, MAXX(_Valid, [@BinRent]))
-			    VAR _P95 = IF(_N > 0, PERCENTILEX.INC(_Valid, [@BinRent], 0.95))
-			    VAR _P25 = IF(_N > 0, PERCENTILEX.INC(_Valid, [@BinRent], 0.25))
-			    VAR _P75 = IF(_N > 0, PERCENTILEX.INC(_Valid, [@BinRent], 0.75))
-			    VAR _TrimMax = IF(_N > 10 && _P95 > _MinVal, _P95, _TrueMax)
-			    VAR _Span = _TrimMax - _MinVal
-			    VAR _IQR = MAX(0, _P75 - _P25)
-			    VAR _RawW = IF(_N > 1 && _IQR > 0, 2 * _IQR / POWER(_N, 1 / 3), IF(_Span > 0, _Span / 6, 1))
-			    VAR _NBins = IF(_Span <= 0, 1, MIN(8, MAX(4, ROUND(DIVIDE(_Span, _RawW), 0))))
-			    VAR _Step = IF(_Span > 0, DIVIDE(_Span, _NBins), 1)
 			    RETURN
-			        IF(
-			            ISBLANK(_Idx) || _N = 0 || _Idx < 1 || _Idx > _NBins,
-			            BLANK(),
-			            MEDIANX(
-			                FILTER(
-			                    _Valid,
-			                    VAR _R = MIN([@BinRent], _TrimMax)
-			                    VAR _B = IF(_NBins <= 1, 1, MIN(_NBins, MAX(1, INT(DIVIDE(_R - _MinVal, _Step)) + 1)))
-			                    RETURN _B = _Idx
-			                ),
-			                [@DisplayRent]
-			            )
+			        MEDIANX(
+			            FILTER(
+			                _Peers,
+			                VAR _Val = [@Src]
+			                RETURN
+			                    NOT ISBLANK(_Val) && _Classes >= 1 &&
+			                    COUNTROWS(
+			                        FILTER(
+			                            _SelectedBins,
+			                            VAR _Idx = DimOpenHistBin[BinIndex]
+			                            VAR _Lo = _Min + (_Max - _Min) * DIVIDE(_Idx - 1, _Classes)
+			                            VAR _Hi = IF(_Idx = _Classes, _Max, _Min + (_Max - _Min) * DIVIDE(_Idx, _Classes))
+			                            RETURN _Idx <= _Classes && _Val >= _Lo && IF(_Idx = _Classes, _Val <= _Hi, _Val < _Hi)
+			                        )
+			                    ) > 0
+			            ),
+			            [@Disp]
 			        )
 			)
 			```
 		formatString: #,##0.00
 		displayFolder: 02 Open Stores
 
-	/// Bin-aware signed mean rent difference vs Selected Site for Detail Table KPI card
 	measure 'Open Stores Detail Avg Diff' = ```
 			VAR _Peer = [Open Stores Detail Avg Rent]
 			VAR _Bench = [Benchmark Location Rent]
@@ -1074,7 +1045,6 @@ table _Measures
 		formatString: +#,##0.00;-#,##0.00;0.00
 		displayFolder: 02 Open Stores
 
-	/// Bin-aware mean rent variance pill label for Detail Table KPI card
 	measure 'Open Stores Detail Avg Ref Label' = ```
 			VAR _Diff = [Open Stores Detail Avg Diff]
 			VAR _Bench = [Benchmark Location Rent]
@@ -1089,7 +1059,6 @@ table _Measures
 		formatString: @
 		displayFolder: 02 Open Stores
 
-	/// Bin-aware signed median rent difference vs Selected Site for Detail Table KPI card
 	measure 'Open Stores Detail Median Diff' = ```
 			VAR _Peer = [Open Stores Detail Median Rent]
 			VAR _Bench = [Benchmark Location Rent]
@@ -1098,7 +1067,6 @@ table _Measures
 		formatString: +#,##0.00;-#,##0.00;0.00
 		displayFolder: 02 Open Stores
 
-	/// Bin-aware median rent variance pill label for Detail Table KPI card
 	measure 'Open Stores Detail Median Ref Label' = ```
 			VAR _Diff = [Open Stores Detail Median Diff]
 			VAR _Bench = [Benchmark Location Rent]
@@ -1111,6 +1079,36 @@ table _Measures
 			    )
 			```
 		formatString: @
+		displayFolder: 02 Open Stores
+
+	/// Peer Comparison Ranking table rent (row rent on detail rows; bin-aware cohort mean in Total footer!)
+	measure 'Open Stores Ranking Peer Rent' = ```
+			IF(HASONEVALUE(FactOpenStores[CityStoreLabel]), [Open Stores Selected Rent], [Open Stores Detail Avg Rent])
+			```
+		formatString: #,##0.00
+		displayFolder: 02 Open Stores
+
+	/// Peer Comparison Ranking table signed diff (bin-aware in Total footer!)
+	measure 'Open Stores Ranking Diff' = ```
+			IF(HASONEVALUE(FactOpenStores[CityStoreLabel]), [Open Stores Diff vs Benchmark], [Open Stores Detail Avg Diff])
+			```
+		formatString: +#,##0.00;-#,##0.00;0.00
+		displayFolder: 02 Open Stores
+
+	/// Peer Comparison Ranking table percentage variance (bin-aware in Total footer!)
+	measure 'Open Stores Ranking Var Pct' = ```
+			VAR _Diff = [Open Stores Ranking Diff]
+			VAR _Bench = [Benchmark Location Rent]
+			RETURN IF(ISBLANK(_Diff) || ISBLANK(_Bench), BLANK(), DIVIDE(_Diff, _Bench))
+			```
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 02 Open Stores
+
+	/// Peer Comparison Ranking distance / similarity rank (sorts ascending on rows; clean BLANK in Total footer!)
+	measure 'Open Stores Ranking Order Value' = ```
+			IF(HASONEVALUE(FactOpenStores[CityStoreLabel]), MIN(FactOpenStores[DistanceMeters]), BLANK())
+			```
+		formatString: #,##0
 		displayFolder: 02 Open Stores
 
 	/// Signed rent difference (Avg minus Selected Site) for conditional formatting pills
@@ -1236,13 +1234,13 @@ table _Measures
 		formatString: #,##0.0
 		displayFolder: 03 Similar Stores
 
-	/// Unified cross-filtering Scatter Y-axis (Monthly Rent PLN) combining peers and Selected Location
+	/// Unified cross-filtering Scatter Y-axis (Monthly Rent PLN) combining peers and stage-specific Selected Location rent
 	measure 'Similar Stores Scatter Y Rent' = ```
 			VAR _Pt = SELECTEDVALUE(DimSimilarStoresMap[PointLabel])
 			RETURN
 			    IF(
 			        _Pt = "Selected Location",
-			        AVERAGE(DimLocation[ContractRentTotal]),
+			        AVERAGE(DimLocation[BenchmarkRentTotal]),
 			        IF(COALESCE(SELECTEDVALUE(DimRentSource[RentSource]), "Indexed Contract Rent") = "Indexed Contract Rent", AVERAGE(FactSimilarStores[ContractRentTotal]), AVERAGE(FactSimilarStores[L6MAvgRentTotal]))
 			    )
 			```
@@ -1261,44 +1259,95 @@ table _Measures
 	/// Synchronized Y-axis upper bound (Total Monthly Rent PLN)
 	measure 'Similar Stores Scatter Max Y' = ```
 			VAR _PeerMax = CALCULATE(IF(COALESCE(SELECTEDVALUE(DimRentSource[RentSource]), "Indexed Contract Rent") = "Indexed Contract Rent", MAX(FactSimilarStores[ContractRentTotal]), MAX(FactSimilarStores[L6MAvgRentTotal])), ALLSELECTED(FactSimilarStores))
-			VAR _SiteMax = MAX(DimLocation[ContractRentTotal])
+			VAR _SiteMax = MAX(DimLocation[BenchmarkRentTotal])
 			RETURN MAX(_PeerMax, _SiteMax) + 3500
 			```
 		formatString: 0
 		displayFolder: 03 Similar Stores
 
-	/// Dynamic Freedman-Diaconis histogram bin peer count (locked to source histogram metric so toggling Detail page metric preserves drilled-through peers!)
-	measure 'Similar Stores Hist Bin Count' = ```
-			VAR _Idx = SELECTEDVALUE(DimSimilarHistBin[BinIndex])
+	/// Freedman-Diaconis class count (4..8 equal-width intervals over full [Min, Max]; 1 for constant sample)
+	measure 'Similar Stores Histogram Class Count' = ```
 			VAR _Peers =
 			    CALCULATETABLE(
-			        ADDCOLUMNS(VALUES(FactSimilarStores[SimilarStoreCode]), "@Rent", [Similar Stores Selected Rent]),
-			        REMOVEFILTERS(DimSimilarHistBin), REMOVEFILTERS(DimRentVariantDetail)
+			        FILTER(ADDCOLUMNS(VALUES(FactSimilarStores[SimilarStoreCode]), "@Rent", [Similar Stores Selected Rent]), NOT ISBLANK([@Rent])),
+			        REMOVEFILTERS(DimSimilarHistBin),
+			        REMOVEFILTERS(DimRentVariantDetail)
 			    )
-			VAR _Valid = FILTER(_Peers, NOT ISBLANK([@Rent]))
-			VAR _N = COUNTROWS(_Valid)
-			VAR _MinVal = IF(_N > 0, MINX(_Valid, [@Rent]))
-			VAR _TrueMax = IF(_N > 0, MAXX(_Valid, [@Rent]))
-			VAR _P95 = IF(_N > 0, PERCENTILEX.INC(_Valid, [@Rent], 0.95))
-			VAR _P25 = IF(_N > 0, PERCENTILEX.INC(_Valid, [@Rent], 0.25))
-			VAR _P75 = IF(_N > 0, PERCENTILEX.INC(_Valid, [@Rent], 0.75))
-			VAR _TrimMax = IF(_N > 10 && _P95 > _MinVal, _P95, _TrueMax)
-			VAR _Span = _TrimMax - _MinVal
-			VAR _IQR = MAX(0, _P75 - _P25)
-			VAR _RawW = IF(_N > 1 && _IQR > 0, 2 * _IQR / POWER(_N, 1 / 3), IF(_Span > 0, _Span / 6, 1))
-			VAR _NBins = IF(_Span <= 0, 1, MIN(8, MAX(4, ROUND(DIVIDE(_Span, _RawW), 0))))
-			VAR _Step = IF(_Span > 0, DIVIDE(_Span, _NBins), 1)
+			VAR _N = COUNTROWS(_Peers)
+			VAR _Span = MAXX(_Peers, [@Rent]) - MINX(_Peers, [@Rent])
+			RETURN
+			    SWITCH(
+			        TRUE(),
+			        _N = 0, BLANK(),
+			        _Span = 0, 1,
+			        VAR _IQR = PERCENTILEX.INC(_Peers, [@Rent], 0.75) - PERCENTILEX.INC(_Peers, [@Rent], 0.25)
+			        VAR _Width = IF(_IQR > 0, DIVIDE(2 * _IQR, POWER(_N, 1 / 3)), DIVIDE(_Span, 6))
+			        RETURN MIN(8, MAX(4, ROUND(DIVIDE(_Span, _Width), 0)))
+			    )
+			```
+		formatString: 0
+		isHidden
+		displayFolder: 03 Similar Stores
+
+	/// Full-range equal-width histogram bin lower bound (X start)
+	measure 'Similar Stores Hist Bin Low' = ```
+			VAR _Classes = [Similar Stores Histogram Class Count]
+			VAR _Idx = SELECTEDVALUE(DimSimilarHistBin[BinIndex])
+			VAR _Min = CALCULATE([Similar Stores Min Rent], REMOVEFILTERS(DimSimilarHistBin), REMOVEFILTERS(DimRentVariantDetail))
+			VAR _Max = CALCULATE([Similar Stores Max Rent], REMOVEFILTERS(DimSimilarHistBin), REMOVEFILTERS(DimRentVariantDetail))
 			RETURN
 			    IF(
-			        ISBLANK(_Idx) || _N = 0 || _Idx < 1 || _Idx > _NBins,
-			        BLANK(),
+			        NOT ISBLANK(_Idx) && NOT ISBLANK(_Classes) && _Idx >= 1 && _Idx <= _Classes,
+			        _Min + (_Max - _Min) * DIVIDE(_Idx - 1, _Classes)
+			    )
+			```
+		formatString: #,##0.00
+		displayFolder: 03 Similar Stores
+
+	/// Full-range equal-width histogram bin upper bound (X end; rightmost bar reaches true Max!)
+	measure 'Similar Stores Hist Bin High' = ```
+			VAR _Classes = [Similar Stores Histogram Class Count]
+			VAR _Idx = SELECTEDVALUE(DimSimilarHistBin[BinIndex])
+			VAR _Min = CALCULATE([Similar Stores Min Rent], REMOVEFILTERS(DimSimilarHistBin), REMOVEFILTERS(DimRentVariantDetail))
+			VAR _Max = CALCULATE([Similar Stores Max Rent], REMOVEFILTERS(DimSimilarHistBin), REMOVEFILTERS(DimRentVariantDetail))
+			RETURN
+			    IF(
+			        NOT ISBLANK(_Idx) && NOT ISBLANK(_Classes) && _Idx >= 1 && _Idx <= _Classes,
+			        IF(_Idx = _Classes, _Max, _Min + (_Max - _Min) * DIVIDE(_Idx, _Classes))
+			    )
+			```
+		formatString: #,##0.00
+		displayFolder: 03 Similar Stores
+
+	/// Full-range equal-width histogram bin label (locked to source histogram metric unit)
+	measure 'Similar Stores Hist Bin Label' = ```
+			VAR _Lo = [Similar Stores Hist Bin Low]
+			VAR _Hi = [Similar Stores Hist Bin High]
+			VAR _IsTotal = COALESCE(SELECTEDVALUE(DimRentVariant[RentVariant]), "Rent per m²") = "Total Monthly Rent"
+			VAR _Fmt = IF(_IsTotal, "#,##0", "#,##0.0")
+			RETURN
+			    IF(
+			        NOT ISBLANK(_Lo),
+			        IF(_Lo = _Hi, FORMAT(_Lo, _Fmt), FORMAT(_Lo, _Fmt) & " - " & FORMAT(_Hi, _Fmt))
+			    )
+			```
+		formatString: @
+		displayFolder: 03 Similar Stores
+
+	/// Peer count in half-open interval [Low, High) (last interval closed [Low, Max]; preserves Deneb __identity__)
+	measure 'Similar Stores Hist Bin Count' = ```
+			VAR _Lo = [Similar Stores Hist Bin Low]
+			VAR _Hi = [Similar Stores Hist Bin High]
+			VAR _IsLast = SELECTEDVALUE(DimSimilarHistBin[BinIndex]) = [Similar Stores Histogram Class Count]
+			RETURN
+			    IF(
+			        NOT ISBLANK(_Lo),
 			        COALESCE(
 			            COUNTROWS(
 			                FILTER(
-			                    _Valid,
-			                    VAR _R = MIN([@Rent], _TrimMax)
-			                    VAR _B = IF(_NBins <= 1, 1, MIN(_NBins, MAX(1, INT(DIVIDE(_R - _MinVal, _Step)) + 1)))
-			                    RETURN _B = _Idx
+			                    CALCULATETABLE(VALUES(FactSimilarStores[SimilarStoreCode]), REMOVEFILTERS(DimSimilarHistBin)),
+			                    VAR _Val = CALCULATE([Similar Stores Selected Rent], REMOVEFILTERS(DimRentVariantDetail))
+			                    RETURN NOT ISBLANK(_Val) && _Val >= _Lo && IF(_IsLast, _Val <= _Hi, _Val < _Hi)
 			                )
 			            ),
 			            0
@@ -1308,281 +1357,145 @@ table _Measures
 		formatString: #,##0
 		displayFolder: 03 Similar Stores
 
-	/// Dynamic Freedman-Diaconis histogram bin lower bound (X start)
-	measure 'Similar Stores Hist Bin Low' = ```
-			VAR _Idx = SELECTEDVALUE(DimSimilarHistBin[BinIndex])
-			VAR _Peers =
-			    CALCULATETABLE(
-			        ADDCOLUMNS(VALUES(FactSimilarStores[SimilarStoreCode]), "@Rent", [Similar Stores Selected Rent]),
-			        REMOVEFILTERS(DimSimilarHistBin), REMOVEFILTERS(DimRentVariantDetail)
-			    )
-			VAR _Valid = FILTER(_Peers, NOT ISBLANK([@Rent]))
-			VAR _N = COUNTROWS(_Valid)
-			VAR _MinVal = IF(_N > 0, MINX(_Valid, [@Rent]))
-			VAR _TrueMax = IF(_N > 0, MAXX(_Valid, [@Rent]))
-			VAR _P95 = IF(_N > 0, PERCENTILEX.INC(_Valid, [@Rent], 0.95))
-			VAR _P25 = IF(_N > 0, PERCENTILEX.INC(_Valid, [@Rent], 0.25))
-			VAR _P75 = IF(_N > 0, PERCENTILEX.INC(_Valid, [@Rent], 0.75))
-			VAR _TrimMax = IF(_N > 10 && _P95 > _MinVal, _P95, _TrueMax)
-			VAR _Span = _TrimMax - _MinVal
-			VAR _IQR = MAX(0, _P75 - _P25)
-			VAR _RawW = IF(_N > 1 && _IQR > 0, 2 * _IQR / POWER(_N, 1 / 3), IF(_Span > 0, _Span / 6, 1))
-			VAR _NBins = IF(_Span <= 0, 1, MIN(8, MAX(4, ROUND(DIVIDE(_Span, _RawW), 0))))
-			VAR _Step = IF(_Span > 0, DIVIDE(_Span, _NBins), 1)
-			RETURN IF(ISBLANK(_Idx) || _N = 0 || _Idx < 1 || _Idx > _NBins, BLANK(), _MinVal + (_Idx - 1) * _Step)
-			```
-		formatString: #,##0.00
-		displayFolder: 03 Similar Stores
-
-	/// Dynamic Freedman-Diaconis histogram bin upper bound (X end)
-	measure 'Similar Stores Hist Bin High' = ```
-			VAR _Idx = SELECTEDVALUE(DimSimilarHistBin[BinIndex])
-			VAR _Peers =
-			    CALCULATETABLE(
-			        ADDCOLUMNS(VALUES(FactSimilarStores[SimilarStoreCode]), "@Rent", [Similar Stores Selected Rent]),
-			        REMOVEFILTERS(DimSimilarHistBin), REMOVEFILTERS(DimRentVariantDetail)
-			    )
-			VAR _Valid = FILTER(_Peers, NOT ISBLANK([@Rent]))
-			VAR _N = COUNTROWS(_Valid)
-			VAR _MinVal = IF(_N > 0, MINX(_Valid, [@Rent]))
-			VAR _TrueMax = IF(_N > 0, MAXX(_Valid, [@Rent]))
-			VAR _P95 = IF(_N > 0, PERCENTILEX.INC(_Valid, [@Rent], 0.95))
-			VAR _P25 = IF(_N > 0, PERCENTILEX.INC(_Valid, [@Rent], 0.25))
-			VAR _P75 = IF(_N > 0, PERCENTILEX.INC(_Valid, [@Rent], 0.75))
-			VAR _TrimMax = IF(_N > 10 && _P95 > _MinVal, _P95, _TrueMax)
-			VAR _Span = _TrimMax - _MinVal
-			VAR _IQR = MAX(0, _P75 - _P25)
-			VAR _RawW = IF(_N > 1 && _IQR > 0, 2 * _IQR / POWER(_N, 1 / 3), IF(_Span > 0, _Span / 6, 1))
-			VAR _NBins = IF(_Span <= 0, 1, MIN(8, MAX(4, ROUND(DIVIDE(_Span, _RawW), 0))))
-			VAR _Step = IF(_Span > 0, DIVIDE(_Span, _NBins), 1)
-			RETURN IF(ISBLANK(_Idx) || _N = 0 || _Idx < 1 || _Idx > _NBins, BLANK(), _MinVal + _Idx * _Step)
-			```
-		formatString: #,##0.00
-		displayFolder: 03 Similar Stores
-
-	/// Dynamic Freedman-Diaconis histogram bin display label (locked to source histogram metric range!)
-	measure 'Similar Stores Hist Bin Label' = ```
-			VAR _Idx = SELECTEDVALUE(DimSimilarHistBin[BinIndex])
-			VAR _Peers =
-			    CALCULATETABLE(
-			        ADDCOLUMNS(VALUES(FactSimilarStores[SimilarStoreCode]), "@Rent", [Similar Stores Selected Rent]),
-			        REMOVEFILTERS(DimSimilarHistBin), REMOVEFILTERS(DimRentVariantDetail)
-			    )
-			VAR _Valid = FILTER(_Peers, NOT ISBLANK([@Rent]))
-			VAR _N = COUNTROWS(_Valid)
-			VAR _MinVal = IF(_N > 0, MINX(_Valid, [@Rent]))
-			VAR _TrueMax = IF(_N > 0, MAXX(_Valid, [@Rent]))
-			VAR _P95 = IF(_N > 0, PERCENTILEX.INC(_Valid, [@Rent], 0.95))
-			VAR _P25 = IF(_N > 0, PERCENTILEX.INC(_Valid, [@Rent], 0.25))
-			VAR _P75 = IF(_N > 0, PERCENTILEX.INC(_Valid, [@Rent], 0.75))
-			VAR _TrimMax = IF(_N > 10 && _P95 > _MinVal, _P95, _TrueMax)
-			VAR _Span = _TrimMax - _MinVal
-			VAR _IQR = MAX(0, _P75 - _P25)
-			VAR _RawW = IF(_N > 1 && _IQR > 0, 2 * _IQR / POWER(_N, 1 / 3), IF(_Span > 0, _Span / 6, 1))
-			VAR _NBins = IF(_Span <= 0, 1, MIN(8, MAX(4, ROUND(DIVIDE(_Span, _RawW), 0))))
-			VAR _Step = IF(_Span > 0, DIVIDE(_Span, _NBins), 1)
-			VAR _Lo = _MinVal + (_Idx - 1) * _Step
-			VAR _Hi = IF(_Idx = _NBins, _TrueMax, _MinVal + _Idx * _Step)
-			VAR _IsTotal = COALESCE(SELECTEDVALUE(DimRentVariant[RentVariant]), "Rent per m²") = "Total Monthly Rent"
-			VAR _Fmt = IF(_IsTotal, "#,##0", "#,##0.0")
-			RETURN
-			    IF(
-			        ISBLANK(_Idx) || _N = 0 || _Idx < 1 || _Idx > _NBins,
-			        BLANK(),
-			        IF(_NBins <= 1, FORMAT(_MinVal, _Fmt), FORMAT(_Lo, _Fmt) & " - " & FORMAT(_Hi, _Fmt))
-			    )
-			```
-		formatString: @
-		displayFolder: 03 Similar Stores
-
-	/// Dynamic Freedman-Diaconis histogram bin average peer rent for hover tooltips
+	/// Average peer rent inside histogram bin for Deneb tooltips
 	measure 'Similar Stores Hist Bin Mean' = ```
-			VAR _Idx = SELECTEDVALUE(DimSimilarHistBin[BinIndex])
-			VAR _Peers =
-			    CALCULATETABLE(
-			        ADDCOLUMNS(VALUES(FactSimilarStores[SimilarStoreCode]), "@Rent", [Similar Stores Selected Rent]),
-			        REMOVEFILTERS(DimSimilarHistBin), REMOVEFILTERS(DimRentVariantDetail)
-			    )
-			VAR _Valid = FILTER(_Peers, NOT ISBLANK([@Rent]))
-			VAR _N = COUNTROWS(_Valid)
-			VAR _MinVal = IF(_N > 0, MINX(_Valid, [@Rent]))
-			VAR _TrueMax = IF(_N > 0, MAXX(_Valid, [@Rent]))
-			VAR _P95 = IF(_N > 0, PERCENTILEX.INC(_Valid, [@Rent], 0.95))
-			VAR _P25 = IF(_N > 0, PERCENTILEX.INC(_Valid, [@Rent], 0.25))
-			VAR _P75 = IF(_N > 0, PERCENTILEX.INC(_Valid, [@Rent], 0.75))
-			VAR _TrimMax = IF(_N > 10 && _P95 > _MinVal, _P95, _TrueMax)
-			VAR _Span = _TrimMax - _MinVal
-			VAR _IQR = MAX(0, _P75 - _P25)
-			VAR _RawW = IF(_N > 1 && _IQR > 0, 2 * _IQR / POWER(_N, 1 / 3), IF(_Span > 0, _Span / 6, 1))
-			VAR _NBins = IF(_Span <= 0, 1, MIN(8, MAX(4, ROUND(DIVIDE(_Span, _RawW), 0))))
-			VAR _Step = IF(_Span > 0, DIVIDE(_Span, _NBins), 1)
-			RETURN
-			    IF(
-			        ISBLANK(_Idx) || _N = 0 || _Idx < 1 || _Idx > _NBins,
-			        BLANK(),
-			        AVERAGEX(
-			            FILTER(
-			                _Valid,
-			                VAR _R = MIN([@Rent], _TrimMax)
-			                VAR _B = IF(_NBins <= 1, 1, MIN(_NBins, MAX(1, INT(DIVIDE(_R - _MinVal, _Step)) + 1)))
-			                RETURN _B = _Idx
-			            ),
-			            [@Rent]
-			        )
-			    )
+			CALCULATE([Similar Stores Detail Avg Rent], REMOVEFILTERS(DimRentVariantDetail))
 			```
 		formatString: #,##0.00
 		displayFolder: 03 Similar Stores
 
-	/// Visual-level filter (1 = row belongs to drilled-through histogram bin; locked to source histogram metric even when toggling Detail page Rent Metric!)
+	/// Row membership filter (1 = row belongs to selected/drilled histogram bin; works for both Benchmark left-click and Detail Table drillthrough!)
 	measure 'Similar Stores In Selected Hist Bin' = ```
 			IF(
 			    NOT ISFILTERED(DimSimilarHistBin[BinIndex]),
 			    1,
-			    VAR _RowRent = CALCULATE([Similar Stores Selected Rent], REMOVEFILTERS(DimRentVariantDetail))
-			    VAR _Peers =
-			        CALCULATETABLE(
-			            ADDCOLUMNS(VALUES(FactSimilarStores[SimilarStoreCode]), "@Rent", [Similar Stores Selected Rent]),
-			            ALLSELECTED(FactSimilarStores),
-			        ALLSELECTED(DimRegion),
-			            REMOVEFILTERS(DimSimilarHistBin), REMOVEFILTERS(DimRentVariantDetail)
+			    VAR _Value = CALCULATE([Similar Stores Selected Rent], REMOVEFILTERS(DimRentVariantDetail))
+			    VAR _SelectedBins = VALUES(DimSimilarHistBin[BinIndex])
+			    VAR _Classes = CALCULATE([Similar Stores Histogram Class Count], ALLSELECTED(), REMOVEFILTERS(DimSimilarHistBin), REMOVEFILTERS(DimRentVariantDetail))
+			    VAR _Min = CALCULATE(CALCULATE([Similar Stores Min Rent], REMOVEFILTERS(DimSimilarHistBin), REMOVEFILTERS(DimRentVariantDetail)), ALLSELECTED(), REMOVEFILTERS(DimSimilarHistBin), REMOVEFILTERS(DimRentVariantDetail))
+			    VAR _Max = CALCULATE(CALCULATE([Similar Stores Max Rent], REMOVEFILTERS(DimSimilarHistBin), REMOVEFILTERS(DimRentVariantDetail)), ALLSELECTED(), REMOVEFILTERS(DimSimilarHistBin), REMOVEFILTERS(DimRentVariantDetail))
+			    RETURN
+			        IF(
+			            NOT ISBLANK(_Value) && _Classes >= 1 &&
+			            COUNTROWS(
+			                FILTER(
+			                    _SelectedBins,
+			                    VAR _Idx = DimSimilarHistBin[BinIndex]
+			                    VAR _Lo = _Min + (_Max - _Min) * DIVIDE(_Idx - 1, _Classes)
+			                    VAR _Hi = IF(_Idx = _Classes, _Max, _Min + (_Max - _Min) * DIVIDE(_Idx, _Classes))
+			                    RETURN _Idx <= _Classes && _Value >= _Lo && IF(_Idx = _Classes, _Value <= _Hi, _Value < _Hi)
+			                )
+			            ) > 0,
+			            1,
+			            0
 			        )
-			    VAR _Valid = FILTER(_Peers, NOT ISBLANK([@Rent]))
-			    VAR _N = COUNTROWS(_Valid)
-			    VAR _MinVal = IF(_N > 0, MINX(_Valid, [@Rent]))
-			    VAR _TrueMax = IF(_N > 0, MAXX(_Valid, [@Rent]))
-			    VAR _P95 = IF(_N > 0, PERCENTILEX.INC(_Valid, [@Rent], 0.95))
-			    VAR _P25 = IF(_N > 0, PERCENTILEX.INC(_Valid, [@Rent], 0.25))
-			    VAR _P75 = IF(_N > 0, PERCENTILEX.INC(_Valid, [@Rent], 0.75))
-			    VAR _TrimMax = IF(_N > 10 && _P95 > _MinVal, _P95, _TrueMax)
-			    VAR _Span = _TrimMax - _MinVal
-			    VAR _IQR = MAX(0, _P75 - _P25)
-			    VAR _RawW = IF(_N > 1 && _IQR > 0, 2 * _IQR / POWER(_N, 1 / 3), IF(_Span > 0, _Span / 6, 1))
-			    VAR _NBins = IF(_Span <= 0, 1, MIN(8, MAX(4, ROUND(DIVIDE(_Span, _RawW), 0))))
-			    VAR _Step = IF(_Span > 0, DIVIDE(_Span, _NBins), 1)
-			    VAR _TrimRow = MIN(_RowRent, _TrimMax)
-			    VAR _RowBin = IF(_NBins <= 1, 1, MIN(_NBins, MAX(1, INT(DIVIDE(_TrimRow - _MinVal, _Step)) + 1)))
-			    RETURN IF(NOT ISBLANK(_RowRent) && _N > 0 && _RowBin IN VALUES(DimSimilarHistBin[BinIndex]), 1, 0)
 			)
 			```
 		formatString: 0
 		displayFolder: 03 Similar Stores
 
-	/// Dynamic Detail Table header subtitle showing active histogram drillthrough bin + metric/source status
+	/// Dynamic Detail Table header subtitle showing source histogram bin & unit + active display unit
 	measure 'Similar Stores Detail Status Subtitle' = ```
+			VAR _SrcUnit = IF(COALESCE(SELECTEDVALUE(DimRentVariant[RentVariant]), "Rent per m²") = "Rent per m²", "PLN/m²", "PLN/month")
 			VAR _Base = [Active Metric Status Operating]
+			VAR _Bin = [Similar Stores Hist Bin Label]
 			RETURN
 			    IF(
-			        ISFILTERED(DimSimilarHistBin[BinIndex]) && NOT ISBLANK([Similar Stores Hist Bin Label]),
-			        "Histogram Bin: " & [Similar Stores Hist Bin Label] & " (" & FORMAT([Similar Stores Hist Bin Count], "#,##0") & " peers)  ·  " & _Base,
+			        ISFILTERED(DimSimilarHistBin[BinIndex]),
+			        "Source Bin: " & COALESCE(_Bin, "selected") & " " & _SrcUnit & " (" & FORMAT([Similar Stores Detail Count], "#,##0") & " peers)  ·  " & _Base,
 			        _Base
 			    )
 			```
 		formatString: @
 		displayFolder: 03 Similar Stores
 
-	/// Bin-aware peer count for Detail Table KPI card (locked to drilled-through histogram bin peers even when toggling Rent Metric)
+	/// Bin-aware peer count for Detail Table & left-clicked Benchmark state
 	measure 'Similar Stores Detail Count' = ```
-			IF(ISFILTERED(DimSimilarHistBin[BinIndex]), [Similar Stores Hist Bin Count], [Similar Stores Count])
+			IF(
+			    ISFILTERED(DimSimilarHistBin[BinIndex]),
+			    COALESCE(SUMX(VALUES(DimSimilarHistBin[BinIndex]), [Similar Stores Hist Bin Count]), 0),
+			    [Similar Stores Count]
+			)
 			```
 		formatString: #,##0
 		displayFolder: 03 Similar Stores
 
-	/// Bin-aware mean rent for Detail Table KPI card (keeps exact drilled-through peers, displays in active Rent per m2 / Total Monthly Rent view!)
+	/// Bin-aware mean rent (preserves exact source bin peers while displaying in active Rent Metric!)
 	measure 'Similar Stores Detail Avg Rent' = ```
 			IF(
 			    NOT ISFILTERED(DimSimilarHistBin[BinIndex]),
 			    [Similar Stores Avg Rent],
-			    VAR _Idx = SELECTEDVALUE(DimSimilarHistBin[BinIndex])
+			    VAR _SelectedBins = VALUES(DimSimilarHistBin[BinIndex])
+			    VAR _Classes = [Similar Stores Histogram Class Count]
+			    VAR _Min = CALCULATE([Similar Stores Min Rent], REMOVEFILTERS(DimSimilarHistBin), REMOVEFILTERS(DimRentVariantDetail))
+			    VAR _Max = CALCULATE([Similar Stores Max Rent], REMOVEFILTERS(DimSimilarHistBin), REMOVEFILTERS(DimRentVariantDetail))
 			    VAR _Peers =
 			        CALCULATETABLE(
-			            ADDCOLUMNS(
-			                VALUES(FactSimilarStores[SimilarStoreCode]),
-			                "@BinRent", CALCULATE([Similar Stores Selected Rent], REMOVEFILTERS(DimRentVariantDetail)),
-			                "@DisplayRent", [Similar Stores Selected Rent]
-			            ),
+			            ADDCOLUMNS(VALUES(FactSimilarStores[SimilarStoreCode]), "@Src", CALCULATE([Similar Stores Selected Rent], REMOVEFILTERS(DimRentVariantDetail)), "@Disp", [Similar Stores Selected Rent]),
 			            REMOVEFILTERS(DimSimilarHistBin)
 			        )
-			    VAR _Valid = FILTER(_Peers, NOT ISBLANK([@BinRent]))
-			    VAR _N = COUNTROWS(_Valid)
-			    VAR _MinVal = IF(_N > 0, MINX(_Valid, [@BinRent]))
-			    VAR _TrueMax = IF(_N > 0, MAXX(_Valid, [@BinRent]))
-			    VAR _P95 = IF(_N > 0, PERCENTILEX.INC(_Valid, [@BinRent], 0.95))
-			    VAR _P25 = IF(_N > 0, PERCENTILEX.INC(_Valid, [@BinRent], 0.25))
-			    VAR _P75 = IF(_N > 0, PERCENTILEX.INC(_Valid, [@BinRent], 0.75))
-			    VAR _TrimMax = IF(_N > 10 && _P95 > _MinVal, _P95, _TrueMax)
-			    VAR _Span = _TrimMax - _MinVal
-			    VAR _IQR = MAX(0, _P75 - _P25)
-			    VAR _RawW = IF(_N > 1 && _IQR > 0, 2 * _IQR / POWER(_N, 1 / 3), IF(_Span > 0, _Span / 6, 1))
-			    VAR _NBins = IF(_Span <= 0, 1, MIN(8, MAX(4, ROUND(DIVIDE(_Span, _RawW), 0))))
-			    VAR _Step = IF(_Span > 0, DIVIDE(_Span, _NBins), 1)
 			    RETURN
-			        IF(
-			            ISBLANK(_Idx) || _N = 0 || _Idx < 1 || _Idx > _NBins,
-			            BLANK(),
-			            AVERAGEX(
-			                FILTER(
-			                    _Valid,
-			                    VAR _R = MIN([@BinRent], _TrimMax)
-			                    VAR _B = IF(_NBins <= 1, 1, MIN(_NBins, MAX(1, INT(DIVIDE(_R - _MinVal, _Step)) + 1)))
-			                    RETURN _B = _Idx
-			                ),
-			                [@DisplayRent]
-			            )
+			        AVERAGEX(
+			            FILTER(
+			                _Peers,
+			                VAR _Val = [@Src]
+			                RETURN
+			                    NOT ISBLANK(_Val) && _Classes >= 1 &&
+			                    COUNTROWS(
+			                        FILTER(
+			                            _SelectedBins,
+			                            VAR _Idx = DimSimilarHistBin[BinIndex]
+			                            VAR _Lo = _Min + (_Max - _Min) * DIVIDE(_Idx - 1, _Classes)
+			                            VAR _Hi = IF(_Idx = _Classes, _Max, _Min + (_Max - _Min) * DIVIDE(_Idx, _Classes))
+			                            RETURN _Idx <= _Classes && _Val >= _Lo && IF(_Idx = _Classes, _Val <= _Hi, _Val < _Hi)
+			                        )
+			                    ) > 0
+			            ),
+			            [@Disp]
 			        )
 			)
 			```
 		formatString: #,##0.00
 		displayFolder: 03 Similar Stores
 
-	/// Bin-aware median rent for Detail Table KPI card (keeps exact drilled-through peers, displays in active Rent per m2 / Total Monthly Rent view!)
+	/// Bin-aware median rent (preserves exact source bin peers while displaying in active Rent Metric!)
 	measure 'Similar Stores Detail Median Rent' = ```
 			IF(
 			    NOT ISFILTERED(DimSimilarHistBin[BinIndex]),
 			    [Similar Stores Median Rent],
-			    VAR _Idx = SELECTEDVALUE(DimSimilarHistBin[BinIndex])
+			    VAR _SelectedBins = VALUES(DimSimilarHistBin[BinIndex])
+			    VAR _Classes = [Similar Stores Histogram Class Count]
+			    VAR _Min = CALCULATE([Similar Stores Min Rent], REMOVEFILTERS(DimSimilarHistBin), REMOVEFILTERS(DimRentVariantDetail))
+			    VAR _Max = CALCULATE([Similar Stores Max Rent], REMOVEFILTERS(DimSimilarHistBin), REMOVEFILTERS(DimRentVariantDetail))
 			    VAR _Peers =
 			        CALCULATETABLE(
-			            ADDCOLUMNS(
-			                VALUES(FactSimilarStores[SimilarStoreCode]),
-			                "@BinRent", CALCULATE([Similar Stores Selected Rent], REMOVEFILTERS(DimRentVariantDetail)),
-			                "@DisplayRent", [Similar Stores Selected Rent]
-			            ),
+			            ADDCOLUMNS(VALUES(FactSimilarStores[SimilarStoreCode]), "@Src", CALCULATE([Similar Stores Selected Rent], REMOVEFILTERS(DimRentVariantDetail)), "@Disp", [Similar Stores Selected Rent]),
 			            REMOVEFILTERS(DimSimilarHistBin)
 			        )
-			    VAR _Valid = FILTER(_Peers, NOT ISBLANK([@BinRent]))
-			    VAR _N = COUNTROWS(_Valid)
-			    VAR _MinVal = IF(_N > 0, MINX(_Valid, [@BinRent]))
-			    VAR _TrueMax = IF(_N > 0, MAXX(_Valid, [@BinRent]))
-			    VAR _P95 = IF(_N > 0, PERCENTILEX.INC(_Valid, [@BinRent], 0.95))
-			    VAR _P25 = IF(_N > 0, PERCENTILEX.INC(_Valid, [@BinRent], 0.25))
-			    VAR _P75 = IF(_N > 0, PERCENTILEX.INC(_Valid, [@BinRent], 0.75))
-			    VAR _TrimMax = IF(_N > 10 && _P95 > _MinVal, _P95, _TrueMax)
-			    VAR _Span = _TrimMax - _MinVal
-			    VAR _IQR = MAX(0, _P75 - _P25)
-			    VAR _RawW = IF(_N > 1 && _IQR > 0, 2 * _IQR / POWER(_N, 1 / 3), IF(_Span > 0, _Span / 6, 1))
-			    VAR _NBins = IF(_Span <= 0, 1, MIN(8, MAX(4, ROUND(DIVIDE(_Span, _RawW), 0))))
-			    VAR _Step = IF(_Span > 0, DIVIDE(_Span, _NBins), 1)
 			    RETURN
-			        IF(
-			            ISBLANK(_Idx) || _N = 0 || _Idx < 1 || _Idx > _NBins,
-			            BLANK(),
-			            MEDIANX(
-			                FILTER(
-			                    _Valid,
-			                    VAR _R = MIN([@BinRent], _TrimMax)
-			                    VAR _B = IF(_NBins <= 1, 1, MIN(_NBins, MAX(1, INT(DIVIDE(_R - _MinVal, _Step)) + 1)))
-			                    RETURN _B = _Idx
-			                ),
-			                [@DisplayRent]
-			            )
+			        MEDIANX(
+			            FILTER(
+			                _Peers,
+			                VAR _Val = [@Src]
+			                RETURN
+			                    NOT ISBLANK(_Val) && _Classes >= 1 &&
+			                    COUNTROWS(
+			                        FILTER(
+			                            _SelectedBins,
+			                            VAR _Idx = DimSimilarHistBin[BinIndex]
+			                            VAR _Lo = _Min + (_Max - _Min) * DIVIDE(_Idx - 1, _Classes)
+			                            VAR _Hi = IF(_Idx = _Classes, _Max, _Min + (_Max - _Min) * DIVIDE(_Idx, _Classes))
+			                            RETURN _Idx <= _Classes && _Val >= _Lo && IF(_Idx = _Classes, _Val <= _Hi, _Val < _Hi)
+			                        )
+			                    ) > 0
+			            ),
+			            [@Disp]
 			        )
 			)
 			```
 		formatString: #,##0.00
 		displayFolder: 03 Similar Stores
 
-	/// Bin-aware signed mean rent difference vs Selected Site for Detail Table KPI card
 	measure 'Similar Stores Detail Avg Diff' = ```
 			VAR _Peer = [Similar Stores Detail Avg Rent]
 			VAR _Bench = [Benchmark Location Rent]
@@ -1591,7 +1504,6 @@ table _Measures
 		formatString: +#,##0.00;-#,##0.00;0.00
 		displayFolder: 03 Similar Stores
 
-	/// Bin-aware mean rent variance pill label for Detail Table KPI card
 	measure 'Similar Stores Detail Avg Ref Label' = ```
 			VAR _Diff = [Similar Stores Detail Avg Diff]
 			VAR _Bench = [Benchmark Location Rent]
@@ -1606,7 +1518,6 @@ table _Measures
 		formatString: @
 		displayFolder: 03 Similar Stores
 
-	/// Bin-aware signed median rent difference vs Selected Site for Detail Table KPI card
 	measure 'Similar Stores Detail Median Diff' = ```
 			VAR _Peer = [Similar Stores Detail Median Rent]
 			VAR _Bench = [Benchmark Location Rent]
@@ -1615,7 +1526,6 @@ table _Measures
 		formatString: +#,##0.00;-#,##0.00;0.00
 		displayFolder: 03 Similar Stores
 
-	/// Bin-aware median rent variance pill label for Detail Table KPI card
 	measure 'Similar Stores Detail Median Ref Label' = ```
 			VAR _Diff = [Similar Stores Detail Median Diff]
 			VAR _Bench = [Benchmark Location Rent]
@@ -1628,6 +1538,36 @@ table _Measures
 			    )
 			```
 		formatString: @
+		displayFolder: 03 Similar Stores
+
+	/// Peer Comparison Ranking table rent (row rent on detail rows; bin-aware cohort mean in Total footer!)
+	measure 'Similar Stores Ranking Peer Rent' = ```
+			IF(HASONEVALUE(FactSimilarStores[CityStoreLabel]), [Similar Stores Selected Rent], [Similar Stores Detail Avg Rent])
+			```
+		formatString: #,##0.00
+		displayFolder: 03 Similar Stores
+
+	/// Peer Comparison Ranking table signed diff (bin-aware in Total footer!)
+	measure 'Similar Stores Ranking Diff' = ```
+			IF(HASONEVALUE(FactSimilarStores[CityStoreLabel]), [Similar Stores Diff vs Benchmark], [Similar Stores Detail Avg Diff])
+			```
+		formatString: +#,##0.00;-#,##0.00;0.00
+		displayFolder: 03 Similar Stores
+
+	/// Peer Comparison Ranking table percentage variance (bin-aware in Total footer!)
+	measure 'Similar Stores Ranking Var Pct' = ```
+			VAR _Diff = [Similar Stores Ranking Diff]
+			VAR _Bench = [Benchmark Location Rent]
+			RETURN IF(ISBLANK(_Diff) || ISBLANK(_Bench), BLANK(), DIVIDE(_Diff, _Bench))
+			```
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 03 Similar Stores
+
+	/// Peer Comparison Ranking distance / similarity rank (sorts ascending on rows; clean BLANK in Total footer!)
+	measure 'Similar Stores Ranking Order Value' = ```
+			IF(HASONEVALUE(FactSimilarStores[CityStoreLabel]), MIN(FactSimilarStores[SimilarityRank]), BLANK())
+			```
+		formatString: 0
 		displayFolder: 03 Similar Stores
 
 	/// Signed rent difference (Avg minus Selected Site) for conditional formatting pills
@@ -1753,13 +1693,13 @@ table _Measures
 		formatString: #,##0.0
 		displayFolder: 04 Approved Projects
 
-	/// Unified cross-filtering Scatter Y-axis (Monthly Rent PLN) combining peers and Selected Location
+	/// Unified cross-filtering Scatter Y-axis (Monthly Rent PLN) combining peers and stage-specific Selected Location rent
 	measure 'Projects Scatter Y Rent' = ```
 			VAR _Pt = SELECTEDVALUE(DimProjectsMap[PointLabel])
 			RETURN
 			    IF(
 			        _Pt = "Selected Location",
-			        AVERAGE(DimLocation[ContractRentTotal]),
+			        AVERAGE(DimLocation[BenchmarkRentTotal]),
 			        AVERAGE(FactApprovedProjects[ContractRentTotal])
 			    )
 			```
@@ -1778,44 +1718,95 @@ table _Measures
 	/// Synchronized Y-axis upper bound (Total Monthly Rent PLN)
 	measure 'Projects Scatter Max Y' = ```
 			VAR _PeerMax = CALCULATE(MAX(FactApprovedProjects[ContractRentTotal]), ALLSELECTED(FactApprovedProjects))
-			VAR _SiteMax = MAX(DimLocation[ContractRentTotal])
+			VAR _SiteMax = MAX(DimLocation[BenchmarkRentTotal])
 			RETURN MAX(_PeerMax, _SiteMax) + 3500
 			```
 		formatString: 0
 		displayFolder: 04 Approved Projects
 
-	/// Dynamic Freedman-Diaconis histogram bin peer count (locked to source histogram metric so toggling Detail page metric preserves drilled-through peers!)
-	measure 'Projects Hist Bin Count' = ```
-			VAR _Idx = SELECTEDVALUE(DimProjectsHistBin[BinIndex])
+	/// Freedman-Diaconis class count (4..8 equal-width intervals over full [Min, Max]; 1 for constant sample)
+	measure 'Projects Histogram Class Count' = ```
 			VAR _Peers =
 			    CALCULATETABLE(
-			        ADDCOLUMNS(VALUES(FactApprovedProjects[ProjectCode]), "@Rent", [Projects Selected Rent]),
-			        REMOVEFILTERS(DimProjectsHistBin), REMOVEFILTERS(DimRentVariantDetail)
+			        FILTER(ADDCOLUMNS(VALUES(FactApprovedProjects[ProjectCode]), "@Rent", [Projects Selected Rent]), NOT ISBLANK([@Rent])),
+			        REMOVEFILTERS(DimProjectsHistBin),
+			        REMOVEFILTERS(DimRentVariantDetail)
 			    )
-			VAR _Valid = FILTER(_Peers, NOT ISBLANK([@Rent]))
-			VAR _N = COUNTROWS(_Valid)
-			VAR _MinVal = IF(_N > 0, MINX(_Valid, [@Rent]))
-			VAR _TrueMax = IF(_N > 0, MAXX(_Valid, [@Rent]))
-			VAR _P95 = IF(_N > 0, PERCENTILEX.INC(_Valid, [@Rent], 0.95))
-			VAR _P25 = IF(_N > 0, PERCENTILEX.INC(_Valid, [@Rent], 0.25))
-			VAR _P75 = IF(_N > 0, PERCENTILEX.INC(_Valid, [@Rent], 0.75))
-			VAR _TrimMax = IF(_N > 10 && _P95 > _MinVal, _P95, _TrueMax)
-			VAR _Span = _TrimMax - _MinVal
-			VAR _IQR = MAX(0, _P75 - _P25)
-			VAR _RawW = IF(_N > 1 && _IQR > 0, 2 * _IQR / POWER(_N, 1 / 3), IF(_Span > 0, _Span / 6, 1))
-			VAR _NBins = IF(_Span <= 0, 1, MIN(8, MAX(4, ROUND(DIVIDE(_Span, _RawW), 0))))
-			VAR _Step = IF(_Span > 0, DIVIDE(_Span, _NBins), 1)
+			VAR _N = COUNTROWS(_Peers)
+			VAR _Span = MAXX(_Peers, [@Rent]) - MINX(_Peers, [@Rent])
+			RETURN
+			    SWITCH(
+			        TRUE(),
+			        _N = 0, BLANK(),
+			        _Span = 0, 1,
+			        VAR _IQR = PERCENTILEX.INC(_Peers, [@Rent], 0.75) - PERCENTILEX.INC(_Peers, [@Rent], 0.25)
+			        VAR _Width = IF(_IQR > 0, DIVIDE(2 * _IQR, POWER(_N, 1 / 3)), DIVIDE(_Span, 6))
+			        RETURN MIN(8, MAX(4, ROUND(DIVIDE(_Span, _Width), 0)))
+			    )
+			```
+		formatString: 0
+		isHidden
+		displayFolder: 04 Approved Projects
+
+	/// Full-range equal-width histogram bin lower bound (X start)
+	measure 'Projects Hist Bin Low' = ```
+			VAR _Classes = [Projects Histogram Class Count]
+			VAR _Idx = SELECTEDVALUE(DimProjectsHistBin[BinIndex])
+			VAR _Min = CALCULATE([Projects Min Rent], REMOVEFILTERS(DimProjectsHistBin), REMOVEFILTERS(DimRentVariantDetail))
+			VAR _Max = CALCULATE([Projects Max Rent], REMOVEFILTERS(DimProjectsHistBin), REMOVEFILTERS(DimRentVariantDetail))
 			RETURN
 			    IF(
-			        ISBLANK(_Idx) || _N = 0 || _Idx < 1 || _Idx > _NBins,
-			        BLANK(),
+			        NOT ISBLANK(_Idx) && NOT ISBLANK(_Classes) && _Idx >= 1 && _Idx <= _Classes,
+			        _Min + (_Max - _Min) * DIVIDE(_Idx - 1, _Classes)
+			    )
+			```
+		formatString: #,##0.00
+		displayFolder: 04 Approved Projects
+
+	/// Full-range equal-width histogram bin upper bound (X end; rightmost bar reaches true Max!)
+	measure 'Projects Hist Bin High' = ```
+			VAR _Classes = [Projects Histogram Class Count]
+			VAR _Idx = SELECTEDVALUE(DimProjectsHistBin[BinIndex])
+			VAR _Min = CALCULATE([Projects Min Rent], REMOVEFILTERS(DimProjectsHistBin), REMOVEFILTERS(DimRentVariantDetail))
+			VAR _Max = CALCULATE([Projects Max Rent], REMOVEFILTERS(DimProjectsHistBin), REMOVEFILTERS(DimRentVariantDetail))
+			RETURN
+			    IF(
+			        NOT ISBLANK(_Idx) && NOT ISBLANK(_Classes) && _Idx >= 1 && _Idx <= _Classes,
+			        IF(_Idx = _Classes, _Max, _Min + (_Max - _Min) * DIVIDE(_Idx, _Classes))
+			    )
+			```
+		formatString: #,##0.00
+		displayFolder: 04 Approved Projects
+
+	/// Full-range equal-width histogram bin label (locked to source histogram metric unit)
+	measure 'Projects Hist Bin Label' = ```
+			VAR _Lo = [Projects Hist Bin Low]
+			VAR _Hi = [Projects Hist Bin High]
+			VAR _IsTotal = COALESCE(SELECTEDVALUE(DimRentVariant[RentVariant]), "Rent per m²") = "Total Monthly Rent"
+			VAR _Fmt = IF(_IsTotal, "#,##0", "#,##0.0")
+			RETURN
+			    IF(
+			        NOT ISBLANK(_Lo),
+			        IF(_Lo = _Hi, FORMAT(_Lo, _Fmt), FORMAT(_Lo, _Fmt) & " - " & FORMAT(_Hi, _Fmt))
+			    )
+			```
+		formatString: @
+		displayFolder: 04 Approved Projects
+
+	/// Peer count in half-open interval [Low, High) (last interval closed [Low, Max]; preserves Deneb __identity__)
+	measure 'Projects Hist Bin Count' = ```
+			VAR _Lo = [Projects Hist Bin Low]
+			VAR _Hi = [Projects Hist Bin High]
+			VAR _IsLast = SELECTEDVALUE(DimProjectsHistBin[BinIndex]) = [Projects Histogram Class Count]
+			RETURN
+			    IF(
+			        NOT ISBLANK(_Lo),
 			        COALESCE(
 			            COUNTROWS(
 			                FILTER(
-			                    _Valid,
-			                    VAR _R = MIN([@Rent], _TrimMax)
-			                    VAR _B = IF(_NBins <= 1, 1, MIN(_NBins, MAX(1, INT(DIVIDE(_R - _MinVal, _Step)) + 1)))
-			                    RETURN _B = _Idx
+			                    CALCULATETABLE(VALUES(FactApprovedProjects[ProjectCode]), REMOVEFILTERS(DimProjectsHistBin)),
+			                    VAR _Val = CALCULATE([Projects Selected Rent], REMOVEFILTERS(DimRentVariantDetail))
+			                    RETURN NOT ISBLANK(_Val) && _Val >= _Lo && IF(_IsLast, _Val <= _Hi, _Val < _Hi)
 			                )
 			            ),
 			            0
@@ -1825,280 +1816,145 @@ table _Measures
 		formatString: #,##0
 		displayFolder: 04 Approved Projects
 
-	/// Dynamic Freedman-Diaconis histogram bin lower bound (X start)
-	measure 'Projects Hist Bin Low' = ```
-			VAR _Idx = SELECTEDVALUE(DimProjectsHistBin[BinIndex])
-			VAR _Peers =
-			    CALCULATETABLE(
-			        ADDCOLUMNS(VALUES(FactApprovedProjects[ProjectCode]), "@Rent", [Projects Selected Rent]),
-			        REMOVEFILTERS(DimProjectsHistBin), REMOVEFILTERS(DimRentVariantDetail)
-			    )
-			VAR _Valid = FILTER(_Peers, NOT ISBLANK([@Rent]))
-			VAR _N = COUNTROWS(_Valid)
-			VAR _MinVal = IF(_N > 0, MINX(_Valid, [@Rent]))
-			VAR _TrueMax = IF(_N > 0, MAXX(_Valid, [@Rent]))
-			VAR _P95 = IF(_N > 0, PERCENTILEX.INC(_Valid, [@Rent], 0.95))
-			VAR _P25 = IF(_N > 0, PERCENTILEX.INC(_Valid, [@Rent], 0.25))
-			VAR _P75 = IF(_N > 0, PERCENTILEX.INC(_Valid, [@Rent], 0.75))
-			VAR _TrimMax = IF(_N > 10 && _P95 > _MinVal, _P95, _TrueMax)
-			VAR _Span = _TrimMax - _MinVal
-			VAR _IQR = MAX(0, _P75 - _P25)
-			VAR _RawW = IF(_N > 1 && _IQR > 0, 2 * _IQR / POWER(_N, 1 / 3), IF(_Span > 0, _Span / 6, 1))
-			VAR _NBins = IF(_Span <= 0, 1, MIN(8, MAX(4, ROUND(DIVIDE(_Span, _RawW), 0))))
-			VAR _Step = IF(_Span > 0, DIVIDE(_Span, _NBins), 1)
-			RETURN IF(ISBLANK(_Idx) || _N = 0 || _Idx < 1 || _Idx > _NBins, BLANK(), _MinVal + (_Idx - 1) * _Step)
-			```
-		formatString: #,##0.00
-		displayFolder: 04 Approved Projects
-
-	/// Dynamic Freedman-Diaconis histogram bin upper bound (X end)
-	measure 'Projects Hist Bin High' = ```
-			VAR _Idx = SELECTEDVALUE(DimProjectsHistBin[BinIndex])
-			VAR _Peers =
-			    CALCULATETABLE(
-			        ADDCOLUMNS(VALUES(FactApprovedProjects[ProjectCode]), "@Rent", [Projects Selected Rent]),
-			        REMOVEFILTERS(DimProjectsHistBin), REMOVEFILTERS(DimRentVariantDetail)
-			    )
-			VAR _Valid = FILTER(_Peers, NOT ISBLANK([@Rent]))
-			VAR _N = COUNTROWS(_Valid)
-			VAR _MinVal = IF(_N > 0, MINX(_Valid, [@Rent]))
-			VAR _TrueMax = IF(_N > 0, MAXX(_Valid, [@Rent]))
-			VAR _P95 = IF(_N > 0, PERCENTILEX.INC(_Valid, [@Rent], 0.95))
-			VAR _P25 = IF(_N > 0, PERCENTILEX.INC(_Valid, [@Rent], 0.25))
-			VAR _P75 = IF(_N > 0, PERCENTILEX.INC(_Valid, [@Rent], 0.75))
-			VAR _TrimMax = IF(_N > 10 && _P95 > _MinVal, _P95, _TrueMax)
-			VAR _Span = _TrimMax - _MinVal
-			VAR _IQR = MAX(0, _P75 - _P25)
-			VAR _RawW = IF(_N > 1 && _IQR > 0, 2 * _IQR / POWER(_N, 1 / 3), IF(_Span > 0, _Span / 6, 1))
-			VAR _NBins = IF(_Span <= 0, 1, MIN(8, MAX(4, ROUND(DIVIDE(_Span, _RawW), 0))))
-			VAR _Step = IF(_Span > 0, DIVIDE(_Span, _NBins), 1)
-			RETURN IF(ISBLANK(_Idx) || _N = 0 || _Idx < 1 || _Idx > _NBins, BLANK(), _MinVal + _Idx * _Step)
-			```
-		formatString: #,##0.00
-		displayFolder: 04 Approved Projects
-
-	/// Dynamic Freedman-Diaconis histogram bin display label (locked to source histogram metric range!)
-	measure 'Projects Hist Bin Label' = ```
-			VAR _Idx = SELECTEDVALUE(DimProjectsHistBin[BinIndex])
-			VAR _Peers =
-			    CALCULATETABLE(
-			        ADDCOLUMNS(VALUES(FactApprovedProjects[ProjectCode]), "@Rent", [Projects Selected Rent]),
-			        REMOVEFILTERS(DimProjectsHistBin), REMOVEFILTERS(DimRentVariantDetail)
-			    )
-			VAR _Valid = FILTER(_Peers, NOT ISBLANK([@Rent]))
-			VAR _N = COUNTROWS(_Valid)
-			VAR _MinVal = IF(_N > 0, MINX(_Valid, [@Rent]))
-			VAR _TrueMax = IF(_N > 0, MAXX(_Valid, [@Rent]))
-			VAR _P95 = IF(_N > 0, PERCENTILEX.INC(_Valid, [@Rent], 0.95))
-			VAR _P25 = IF(_N > 0, PERCENTILEX.INC(_Valid, [@Rent], 0.25))
-			VAR _P75 = IF(_N > 0, PERCENTILEX.INC(_Valid, [@Rent], 0.75))
-			VAR _TrimMax = IF(_N > 10 && _P95 > _MinVal, _P95, _TrueMax)
-			VAR _Span = _TrimMax - _MinVal
-			VAR _IQR = MAX(0, _P75 - _P25)
-			VAR _RawW = IF(_N > 1 && _IQR > 0, 2 * _IQR / POWER(_N, 1 / 3), IF(_Span > 0, _Span / 6, 1))
-			VAR _NBins = IF(_Span <= 0, 1, MIN(8, MAX(4, ROUND(DIVIDE(_Span, _RawW), 0))))
-			VAR _Step = IF(_Span > 0, DIVIDE(_Span, _NBins), 1)
-			VAR _Lo = _MinVal + (_Idx - 1) * _Step
-			VAR _Hi = IF(_Idx = _NBins, _TrueMax, _MinVal + _Idx * _Step)
-			VAR _IsTotal = COALESCE(SELECTEDVALUE(DimRentVariant[RentVariant]), "Rent per m²") = "Total Monthly Rent"
-			VAR _Fmt = IF(_IsTotal, "#,##0", "#,##0.0")
-			RETURN
-			    IF(
-			        ISBLANK(_Idx) || _N = 0 || _Idx < 1 || _Idx > _NBins,
-			        BLANK(),
-			        IF(_NBins <= 1, FORMAT(_MinVal, _Fmt), FORMAT(_Lo, _Fmt) & " - " & FORMAT(_Hi, _Fmt))
-			    )
-			```
-		formatString: @
-		displayFolder: 04 Approved Projects
-
-	/// Dynamic Freedman-Diaconis histogram bin average peer rent for hover tooltips
+	/// Average peer rent inside histogram bin for Deneb tooltips
 	measure 'Projects Hist Bin Mean' = ```
-			VAR _Idx = SELECTEDVALUE(DimProjectsHistBin[BinIndex])
-			VAR _Peers =
-			    CALCULATETABLE(
-			        ADDCOLUMNS(VALUES(FactApprovedProjects[ProjectCode]), "@Rent", [Projects Selected Rent]),
-			        REMOVEFILTERS(DimProjectsHistBin), REMOVEFILTERS(DimRentVariantDetail)
-			    )
-			VAR _Valid = FILTER(_Peers, NOT ISBLANK([@Rent]))
-			VAR _N = COUNTROWS(_Valid)
-			VAR _MinVal = IF(_N > 0, MINX(_Valid, [@Rent]))
-			VAR _TrueMax = IF(_N > 0, MAXX(_Valid, [@Rent]))
-			VAR _P95 = IF(_N > 0, PERCENTILEX.INC(_Valid, [@Rent], 0.95))
-			VAR _P25 = IF(_N > 0, PERCENTILEX.INC(_Valid, [@Rent], 0.25))
-			VAR _P75 = IF(_N > 0, PERCENTILEX.INC(_Valid, [@Rent], 0.75))
-			VAR _TrimMax = IF(_N > 10 && _P95 > _MinVal, _P95, _TrueMax)
-			VAR _Span = _TrimMax - _MinVal
-			VAR _IQR = MAX(0, _P75 - _P25)
-			VAR _RawW = IF(_N > 1 && _IQR > 0, 2 * _IQR / POWER(_N, 1 / 3), IF(_Span > 0, _Span / 6, 1))
-			VAR _NBins = IF(_Span <= 0, 1, MIN(8, MAX(4, ROUND(DIVIDE(_Span, _RawW), 0))))
-			VAR _Step = IF(_Span > 0, DIVIDE(_Span, _NBins), 1)
-			RETURN
-			    IF(
-			        ISBLANK(_Idx) || _N = 0 || _Idx < 1 || _Idx > _NBins,
-			        BLANK(),
-			        AVERAGEX(
-			            FILTER(
-			                _Valid,
-			                VAR _R = MIN([@Rent], _TrimMax)
-			                VAR _B = IF(_NBins <= 1, 1, MIN(_NBins, MAX(1, INT(DIVIDE(_R - _MinVal, _Step)) + 1)))
-			                RETURN _B = _Idx
-			            ),
-			            [@Rent]
-			        )
-			    )
+			CALCULATE([Projects Detail Avg Rent], REMOVEFILTERS(DimRentVariantDetail))
 			```
 		formatString: #,##0.00
 		displayFolder: 04 Approved Projects
 
-	/// Visual-level filter (1 = row belongs to drilled-through histogram bin; locked to source histogram metric even when toggling Detail page Rent Metric!)
+	/// Row membership filter (1 = row belongs to selected/drilled histogram bin; works for both Benchmark left-click and Detail Table drillthrough!)
 	measure 'Projects In Selected Hist Bin' = ```
 			IF(
 			    NOT ISFILTERED(DimProjectsHistBin[BinIndex]),
 			    1,
-			    VAR _RowRent = CALCULATE([Projects Selected Rent], REMOVEFILTERS(DimRentVariantDetail))
-			    VAR _Peers =
-			        CALCULATETABLE(
-			            ADDCOLUMNS(VALUES(FactApprovedProjects[ProjectCode]), "@Rent", [Projects Selected Rent]),
-			            ALLSELECTED(FactApprovedProjects),
-			            REMOVEFILTERS(DimProjectsHistBin), REMOVEFILTERS(DimRentVariantDetail)
+			    VAR _Value = CALCULATE([Projects Selected Rent], REMOVEFILTERS(DimRentVariantDetail))
+			    VAR _SelectedBins = VALUES(DimProjectsHistBin[BinIndex])
+			    VAR _Classes = CALCULATE([Projects Histogram Class Count], ALLSELECTED(), REMOVEFILTERS(DimProjectsHistBin), REMOVEFILTERS(DimRentVariantDetail))
+			    VAR _Min = CALCULATE(CALCULATE([Projects Min Rent], REMOVEFILTERS(DimProjectsHistBin), REMOVEFILTERS(DimRentVariantDetail)), ALLSELECTED(), REMOVEFILTERS(DimProjectsHistBin), REMOVEFILTERS(DimRentVariantDetail))
+			    VAR _Max = CALCULATE(CALCULATE([Projects Max Rent], REMOVEFILTERS(DimProjectsHistBin), REMOVEFILTERS(DimRentVariantDetail)), ALLSELECTED(), REMOVEFILTERS(DimProjectsHistBin), REMOVEFILTERS(DimRentVariantDetail))
+			    RETURN
+			        IF(
+			            NOT ISBLANK(_Value) && _Classes >= 1 &&
+			            COUNTROWS(
+			                FILTER(
+			                    _SelectedBins,
+			                    VAR _Idx = DimProjectsHistBin[BinIndex]
+			                    VAR _Lo = _Min + (_Max - _Min) * DIVIDE(_Idx - 1, _Classes)
+			                    VAR _Hi = IF(_Idx = _Classes, _Max, _Min + (_Max - _Min) * DIVIDE(_Idx, _Classes))
+			                    RETURN _Idx <= _Classes && _Value >= _Lo && IF(_Idx = _Classes, _Value <= _Hi, _Value < _Hi)
+			                )
+			            ) > 0,
+			            1,
+			            0
 			        )
-			    VAR _Valid = FILTER(_Peers, NOT ISBLANK([@Rent]))
-			    VAR _N = COUNTROWS(_Valid)
-			    VAR _MinVal = IF(_N > 0, MINX(_Valid, [@Rent]))
-			    VAR _TrueMax = IF(_N > 0, MAXX(_Valid, [@Rent]))
-			    VAR _P95 = IF(_N > 0, PERCENTILEX.INC(_Valid, [@Rent], 0.95))
-			    VAR _P25 = IF(_N > 0, PERCENTILEX.INC(_Valid, [@Rent], 0.25))
-			    VAR _P75 = IF(_N > 0, PERCENTILEX.INC(_Valid, [@Rent], 0.75))
-			    VAR _TrimMax = IF(_N > 10 && _P95 > _MinVal, _P95, _TrueMax)
-			    VAR _Span = _TrimMax - _MinVal
-			    VAR _IQR = MAX(0, _P75 - _P25)
-			    VAR _RawW = IF(_N > 1 && _IQR > 0, 2 * _IQR / POWER(_N, 1 / 3), IF(_Span > 0, _Span / 6, 1))
-			    VAR _NBins = IF(_Span <= 0, 1, MIN(8, MAX(4, ROUND(DIVIDE(_Span, _RawW), 0))))
-			    VAR _Step = IF(_Span > 0, DIVIDE(_Span, _NBins), 1)
-			    VAR _TrimRow = MIN(_RowRent, _TrimMax)
-			    VAR _RowBin = IF(_NBins <= 1, 1, MIN(_NBins, MAX(1, INT(DIVIDE(_TrimRow - _MinVal, _Step)) + 1)))
-			    RETURN IF(NOT ISBLANK(_RowRent) && _N > 0 && _RowBin IN VALUES(DimProjectsHistBin[BinIndex]), 1, 0)
 			)
 			```
 		formatString: 0
 		displayFolder: 04 Approved Projects
 
-	/// Dynamic Detail Table header subtitle showing active histogram drillthrough bin + metric/source status
+	/// Dynamic Detail Table header subtitle showing source histogram bin & unit + active display unit
 	measure 'Projects Detail Status Subtitle' = ```
-			VAR _Base = [Active Metric Status Contract]
+			VAR _SrcUnit = IF(COALESCE(SELECTEDVALUE(DimRentVariant[RentVariant]), "Rent per m²") = "Rent per m²", "PLN/m²", "PLN/month")
+			VAR _Base = [Active Metric Status Projects]
+			VAR _Bin = [Projects Hist Bin Label]
 			RETURN
 			    IF(
-			        ISFILTERED(DimProjectsHistBin[BinIndex]) && NOT ISBLANK([Projects Hist Bin Label]),
-			        "Histogram Bin: " & [Projects Hist Bin Label] & " (" & FORMAT([Projects Hist Bin Count], "#,##0") & " peers)  ·  " & _Base,
+			        ISFILTERED(DimProjectsHistBin[BinIndex]),
+			        "Source Bin: " & COALESCE(_Bin, "selected") & " " & _SrcUnit & " (" & FORMAT([Projects Detail Count], "#,##0") & " peers)  ·  " & _Base,
 			        _Base
 			    )
 			```
 		formatString: @
 		displayFolder: 04 Approved Projects
 
-	/// Bin-aware peer count for Detail Table KPI card (locked to drilled-through histogram bin peers even when toggling Rent Metric)
+	/// Bin-aware peer count for Detail Table & left-clicked Benchmark state
 	measure 'Projects Detail Count' = ```
-			IF(ISFILTERED(DimProjectsHistBin[BinIndex]), [Projects Hist Bin Count], [Projects Count])
+			IF(
+			    ISFILTERED(DimProjectsHistBin[BinIndex]),
+			    COALESCE(SUMX(VALUES(DimProjectsHistBin[BinIndex]), [Projects Hist Bin Count]), 0),
+			    [Projects Count]
+			)
 			```
 		formatString: #,##0
 		displayFolder: 04 Approved Projects
 
-	/// Bin-aware mean rent for Detail Table KPI card (keeps exact drilled-through peers, displays in active Rent per m2 / Total Monthly Rent view!)
+	/// Bin-aware mean rent (preserves exact source bin peers while displaying in active Rent Metric!)
 	measure 'Projects Detail Avg Rent' = ```
 			IF(
 			    NOT ISFILTERED(DimProjectsHistBin[BinIndex]),
 			    [Projects Avg Rent],
-			    VAR _Idx = SELECTEDVALUE(DimProjectsHistBin[BinIndex])
+			    VAR _SelectedBins = VALUES(DimProjectsHistBin[BinIndex])
+			    VAR _Classes = [Projects Histogram Class Count]
+			    VAR _Min = CALCULATE([Projects Min Rent], REMOVEFILTERS(DimProjectsHistBin), REMOVEFILTERS(DimRentVariantDetail))
+			    VAR _Max = CALCULATE([Projects Max Rent], REMOVEFILTERS(DimProjectsHistBin), REMOVEFILTERS(DimRentVariantDetail))
 			    VAR _Peers =
 			        CALCULATETABLE(
-			            ADDCOLUMNS(
-			                VALUES(FactApprovedProjects[ProjectCode]),
-			                "@BinRent", CALCULATE([Projects Selected Rent], REMOVEFILTERS(DimRentVariantDetail)),
-			                "@DisplayRent", [Projects Selected Rent]
-			            ),
+			            ADDCOLUMNS(VALUES(FactApprovedProjects[ProjectCode]), "@Src", CALCULATE([Projects Selected Rent], REMOVEFILTERS(DimRentVariantDetail)), "@Disp", [Projects Selected Rent]),
 			            REMOVEFILTERS(DimProjectsHistBin)
 			        )
-			    VAR _Valid = FILTER(_Peers, NOT ISBLANK([@BinRent]))
-			    VAR _N = COUNTROWS(_Valid)
-			    VAR _MinVal = IF(_N > 0, MINX(_Valid, [@BinRent]))
-			    VAR _TrueMax = IF(_N > 0, MAXX(_Valid, [@BinRent]))
-			    VAR _P95 = IF(_N > 0, PERCENTILEX.INC(_Valid, [@BinRent], 0.95))
-			    VAR _P25 = IF(_N > 0, PERCENTILEX.INC(_Valid, [@BinRent], 0.25))
-			    VAR _P75 = IF(_N > 0, PERCENTILEX.INC(_Valid, [@BinRent], 0.75))
-			    VAR _TrimMax = IF(_N > 10 && _P95 > _MinVal, _P95, _TrueMax)
-			    VAR _Span = _TrimMax - _MinVal
-			    VAR _IQR = MAX(0, _P75 - _P25)
-			    VAR _RawW = IF(_N > 1 && _IQR > 0, 2 * _IQR / POWER(_N, 1 / 3), IF(_Span > 0, _Span / 6, 1))
-			    VAR _NBins = IF(_Span <= 0, 1, MIN(8, MAX(4, ROUND(DIVIDE(_Span, _RawW), 0))))
-			    VAR _Step = IF(_Span > 0, DIVIDE(_Span, _NBins), 1)
 			    RETURN
-			        IF(
-			            ISBLANK(_Idx) || _N = 0 || _Idx < 1 || _Idx > _NBins,
-			            BLANK(),
-			            AVERAGEX(
-			                FILTER(
-			                    _Valid,
-			                    VAR _R = MIN([@BinRent], _TrimMax)
-			                    VAR _B = IF(_NBins <= 1, 1, MIN(_NBins, MAX(1, INT(DIVIDE(_R - _MinVal, _Step)) + 1)))
-			                    RETURN _B = _Idx
-			                ),
-			                [@DisplayRent]
-			            )
+			        AVERAGEX(
+			            FILTER(
+			                _Peers,
+			                VAR _Val = [@Src]
+			                RETURN
+			                    NOT ISBLANK(_Val) && _Classes >= 1 &&
+			                    COUNTROWS(
+			                        FILTER(
+			                            _SelectedBins,
+			                            VAR _Idx = DimProjectsHistBin[BinIndex]
+			                            VAR _Lo = _Min + (_Max - _Min) * DIVIDE(_Idx - 1, _Classes)
+			                            VAR _Hi = IF(_Idx = _Classes, _Max, _Min + (_Max - _Min) * DIVIDE(_Idx, _Classes))
+			                            RETURN _Idx <= _Classes && _Val >= _Lo && IF(_Idx = _Classes, _Val <= _Hi, _Val < _Hi)
+			                        )
+			                    ) > 0
+			            ),
+			            [@Disp]
 			        )
 			)
 			```
 		formatString: #,##0.00
 		displayFolder: 04 Approved Projects
 
-	/// Bin-aware median rent for Detail Table KPI card (keeps exact drilled-through peers, displays in active Rent per m2 / Total Monthly Rent view!)
+	/// Bin-aware median rent (preserves exact source bin peers while displaying in active Rent Metric!)
 	measure 'Projects Detail Median Rent' = ```
 			IF(
 			    NOT ISFILTERED(DimProjectsHistBin[BinIndex]),
 			    [Projects Median Rent],
-			    VAR _Idx = SELECTEDVALUE(DimProjectsHistBin[BinIndex])
+			    VAR _SelectedBins = VALUES(DimProjectsHistBin[BinIndex])
+			    VAR _Classes = [Projects Histogram Class Count]
+			    VAR _Min = CALCULATE([Projects Min Rent], REMOVEFILTERS(DimProjectsHistBin), REMOVEFILTERS(DimRentVariantDetail))
+			    VAR _Max = CALCULATE([Projects Max Rent], REMOVEFILTERS(DimProjectsHistBin), REMOVEFILTERS(DimRentVariantDetail))
 			    VAR _Peers =
 			        CALCULATETABLE(
-			            ADDCOLUMNS(
-			                VALUES(FactApprovedProjects[ProjectCode]),
-			                "@BinRent", CALCULATE([Projects Selected Rent], REMOVEFILTERS(DimRentVariantDetail)),
-			                "@DisplayRent", [Projects Selected Rent]
-			            ),
+			            ADDCOLUMNS(VALUES(FactApprovedProjects[ProjectCode]), "@Src", CALCULATE([Projects Selected Rent], REMOVEFILTERS(DimRentVariantDetail)), "@Disp", [Projects Selected Rent]),
 			            REMOVEFILTERS(DimProjectsHistBin)
 			        )
-			    VAR _Valid = FILTER(_Peers, NOT ISBLANK([@BinRent]))
-			    VAR _N = COUNTROWS(_Valid)
-			    VAR _MinVal = IF(_N > 0, MINX(_Valid, [@BinRent]))
-			    VAR _TrueMax = IF(_N > 0, MAXX(_Valid, [@BinRent]))
-			    VAR _P95 = IF(_N > 0, PERCENTILEX.INC(_Valid, [@BinRent], 0.95))
-			    VAR _P25 = IF(_N > 0, PERCENTILEX.INC(_Valid, [@BinRent], 0.25))
-			    VAR _P75 = IF(_N > 0, PERCENTILEX.INC(_Valid, [@BinRent], 0.75))
-			    VAR _TrimMax = IF(_N > 10 && _P95 > _MinVal, _P95, _TrueMax)
-			    VAR _Span = _TrimMax - _MinVal
-			    VAR _IQR = MAX(0, _P75 - _P25)
-			    VAR _RawW = IF(_N > 1 && _IQR > 0, 2 * _IQR / POWER(_N, 1 / 3), IF(_Span > 0, _Span / 6, 1))
-			    VAR _NBins = IF(_Span <= 0, 1, MIN(8, MAX(4, ROUND(DIVIDE(_Span, _RawW), 0))))
-			    VAR _Step = IF(_Span > 0, DIVIDE(_Span, _NBins), 1)
 			    RETURN
-			        IF(
-			            ISBLANK(_Idx) || _N = 0 || _Idx < 1 || _Idx > _NBins,
-			            BLANK(),
-			            MEDIANX(
-			                FILTER(
-			                    _Valid,
-			                    VAR _R = MIN([@BinRent], _TrimMax)
-			                    VAR _B = IF(_NBins <= 1, 1, MIN(_NBins, MAX(1, INT(DIVIDE(_R - _MinVal, _Step)) + 1)))
-			                    RETURN _B = _Idx
-			                ),
-			                [@DisplayRent]
-			            )
+			        MEDIANX(
+			            FILTER(
+			                _Peers,
+			                VAR _Val = [@Src]
+			                RETURN
+			                    NOT ISBLANK(_Val) && _Classes >= 1 &&
+			                    COUNTROWS(
+			                        FILTER(
+			                            _SelectedBins,
+			                            VAR _Idx = DimProjectsHistBin[BinIndex]
+			                            VAR _Lo = _Min + (_Max - _Min) * DIVIDE(_Idx - 1, _Classes)
+			                            VAR _Hi = IF(_Idx = _Classes, _Max, _Min + (_Max - _Min) * DIVIDE(_Idx, _Classes))
+			                            RETURN _Idx <= _Classes && _Val >= _Lo && IF(_Idx = _Classes, _Val <= _Hi, _Val < _Hi)
+			                        )
+			                    ) > 0
+			            ),
+			            [@Disp]
 			        )
 			)
 			```
 		formatString: #,##0.00
 		displayFolder: 04 Approved Projects
 
-	/// Bin-aware signed mean rent difference vs Selected Site for Detail Table KPI card
 	measure 'Projects Detail Avg Diff' = ```
 			VAR _Peer = [Projects Detail Avg Rent]
 			VAR _Bench = [Benchmark Location Rent]
@@ -2107,7 +1963,6 @@ table _Measures
 		formatString: +#,##0.00;-#,##0.00;0.00
 		displayFolder: 04 Approved Projects
 
-	/// Bin-aware mean rent variance pill label for Detail Table KPI card
 	measure 'Projects Detail Avg Ref Label' = ```
 			VAR _Diff = [Projects Detail Avg Diff]
 			VAR _Bench = [Benchmark Location Rent]
@@ -2122,7 +1977,6 @@ table _Measures
 		formatString: @
 		displayFolder: 04 Approved Projects
 
-	/// Bin-aware signed median rent difference vs Selected Site for Detail Table KPI card
 	measure 'Projects Detail Median Diff' = ```
 			VAR _Peer = [Projects Detail Median Rent]
 			VAR _Bench = [Benchmark Location Rent]
@@ -2131,7 +1985,6 @@ table _Measures
 		formatString: +#,##0.00;-#,##0.00;0.00
 		displayFolder: 04 Approved Projects
 
-	/// Bin-aware median rent variance pill label for Detail Table KPI card
 	measure 'Projects Detail Median Ref Label' = ```
 			VAR _Diff = [Projects Detail Median Diff]
 			VAR _Bench = [Benchmark Location Rent]
@@ -2144,6 +1997,36 @@ table _Measures
 			    )
 			```
 		formatString: @
+		displayFolder: 04 Approved Projects
+
+	/// Peer Comparison Ranking table rent (row rent on detail rows; bin-aware cohort mean in Total footer!)
+	measure 'Projects Ranking Peer Rent' = ```
+			IF(HASONEVALUE(FactApprovedProjects[CityProjectLabel]), [Projects Selected Rent], [Projects Detail Avg Rent])
+			```
+		formatString: #,##0.00
+		displayFolder: 04 Approved Projects
+
+	/// Peer Comparison Ranking table signed diff (bin-aware in Total footer!)
+	measure 'Projects Ranking Diff' = ```
+			IF(HASONEVALUE(FactApprovedProjects[CityProjectLabel]), [Projects Diff vs Benchmark], [Projects Detail Avg Diff])
+			```
+		formatString: +#,##0.00;-#,##0.00;0.00
+		displayFolder: 04 Approved Projects
+
+	/// Peer Comparison Ranking table percentage variance (bin-aware in Total footer!)
+	measure 'Projects Ranking Var Pct' = ```
+			VAR _Diff = [Projects Ranking Diff]
+			VAR _Bench = [Benchmark Location Rent]
+			RETURN IF(ISBLANK(_Diff) || ISBLANK(_Bench), BLANK(), DIVIDE(_Diff, _Bench))
+			```
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 04 Approved Projects
+
+	/// Peer Comparison Ranking distance / similarity rank (sorts ascending on rows; clean BLANK in Total footer!)
+	measure 'Projects Ranking Order Value' = ```
+			IF(HASONEVALUE(FactApprovedProjects[CityProjectLabel]), MIN(FactApprovedProjects[DistanceMeters]), BLANK())
+			```
+		formatString: #,##0
 		displayFolder: 04 Approved Projects
 
 	/// Signed rent difference (Avg minus Selected Site) for conditional formatting pills
@@ -2269,13 +2152,13 @@ table _Measures
 		formatString: #,##0.0
 		displayFolder: 05 Market Listings
 
-	/// Unified cross-filtering Scatter Y-axis (Monthly Rent PLN) combining peers and Selected Location
+	/// Unified cross-filtering Scatter Y-axis (Monthly Rent PLN) combining peers and stage-specific Selected Location rent
 	measure 'Listings Scatter Y Rent' = ```
 			VAR _Pt = SELECTEDVALUE(DimListingsMap[PointLabel])
 			RETURN
 			    IF(
 			        _Pt = "Selected Location",
-			        AVERAGE(DimLocation[ContractRentTotal]),
+			        AVERAGE(DimLocation[BenchmarkRentTotal]),
 			        AVERAGE(FactMarketListings[AskingRentTotal])
 			    )
 			```
@@ -2294,44 +2177,95 @@ table _Measures
 	/// Synchronized Y-axis upper bound (Total Monthly Rent PLN)
 	measure 'Listings Scatter Max Y' = ```
 			VAR _PeerMax = CALCULATE(MAX(FactMarketListings[AskingRentTotal]), ALLSELECTED(FactMarketListings))
-			VAR _SiteMax = MAX(DimLocation[ContractRentTotal])
+			VAR _SiteMax = MAX(DimLocation[BenchmarkRentTotal])
 			RETURN MAX(_PeerMax, _SiteMax) + 3500
 			```
 		formatString: 0
 		displayFolder: 05 Market Listings
 
-	/// Dynamic Freedman-Diaconis histogram bin peer count (locked to source histogram metric so toggling Detail page metric preserves drilled-through peers!)
-	measure 'Listings Hist Bin Count' = ```
-			VAR _Idx = SELECTEDVALUE(DimListingsHistBin[BinIndex])
+	/// Freedman-Diaconis class count (4..8 equal-width intervals over full [Min, Max]; 1 for constant sample)
+	measure 'Listings Histogram Class Count' = ```
 			VAR _Peers =
 			    CALCULATETABLE(
-			        ADDCOLUMNS(VALUES(FactMarketListings[ListingID]), "@Rent", [Listings Selected Rent]),
-			        REMOVEFILTERS(DimListingsHistBin), REMOVEFILTERS(DimRentVariantDetail)
+			        FILTER(ADDCOLUMNS(VALUES(FactMarketListings[ListingID]), "@Rent", [Listings Selected Rent]), NOT ISBLANK([@Rent])),
+			        REMOVEFILTERS(DimListingsHistBin),
+			        REMOVEFILTERS(DimRentVariantDetail)
 			    )
-			VAR _Valid = FILTER(_Peers, NOT ISBLANK([@Rent]))
-			VAR _N = COUNTROWS(_Valid)
-			VAR _MinVal = IF(_N > 0, MINX(_Valid, [@Rent]))
-			VAR _TrueMax = IF(_N > 0, MAXX(_Valid, [@Rent]))
-			VAR _P95 = IF(_N > 0, PERCENTILEX.INC(_Valid, [@Rent], 0.95))
-			VAR _P25 = IF(_N > 0, PERCENTILEX.INC(_Valid, [@Rent], 0.25))
-			VAR _P75 = IF(_N > 0, PERCENTILEX.INC(_Valid, [@Rent], 0.75))
-			VAR _TrimMax = IF(_N > 10 && _P95 > _MinVal, _P95, _TrueMax)
-			VAR _Span = _TrimMax - _MinVal
-			VAR _IQR = MAX(0, _P75 - _P25)
-			VAR _RawW = IF(_N > 1 && _IQR > 0, 2 * _IQR / POWER(_N, 1 / 3), IF(_Span > 0, _Span / 6, 1))
-			VAR _NBins = IF(_Span <= 0, 1, MIN(8, MAX(4, ROUND(DIVIDE(_Span, _RawW), 0))))
-			VAR _Step = IF(_Span > 0, DIVIDE(_Span, _NBins), 1)
+			VAR _N = COUNTROWS(_Peers)
+			VAR _Span = MAXX(_Peers, [@Rent]) - MINX(_Peers, [@Rent])
+			RETURN
+			    SWITCH(
+			        TRUE(),
+			        _N = 0, BLANK(),
+			        _Span = 0, 1,
+			        VAR _IQR = PERCENTILEX.INC(_Peers, [@Rent], 0.75) - PERCENTILEX.INC(_Peers, [@Rent], 0.25)
+			        VAR _Width = IF(_IQR > 0, DIVIDE(2 * _IQR, POWER(_N, 1 / 3)), DIVIDE(_Span, 6))
+			        RETURN MIN(8, MAX(4, ROUND(DIVIDE(_Span, _Width), 0)))
+			    )
+			```
+		formatString: 0
+		isHidden
+		displayFolder: 05 Market Listings
+
+	/// Full-range equal-width histogram bin lower bound (X start)
+	measure 'Listings Hist Bin Low' = ```
+			VAR _Classes = [Listings Histogram Class Count]
+			VAR _Idx = SELECTEDVALUE(DimListingsHistBin[BinIndex])
+			VAR _Min = CALCULATE([Listings Min Rent], REMOVEFILTERS(DimListingsHistBin), REMOVEFILTERS(DimRentVariantDetail))
+			VAR _Max = CALCULATE([Listings Max Rent], REMOVEFILTERS(DimListingsHistBin), REMOVEFILTERS(DimRentVariantDetail))
 			RETURN
 			    IF(
-			        ISBLANK(_Idx) || _N = 0 || _Idx < 1 || _Idx > _NBins,
-			        BLANK(),
+			        NOT ISBLANK(_Idx) && NOT ISBLANK(_Classes) && _Idx >= 1 && _Idx <= _Classes,
+			        _Min + (_Max - _Min) * DIVIDE(_Idx - 1, _Classes)
+			    )
+			```
+		formatString: #,##0.00
+		displayFolder: 05 Market Listings
+
+	/// Full-range equal-width histogram bin upper bound (X end; rightmost bar reaches true Max!)
+	measure 'Listings Hist Bin High' = ```
+			VAR _Classes = [Listings Histogram Class Count]
+			VAR _Idx = SELECTEDVALUE(DimListingsHistBin[BinIndex])
+			VAR _Min = CALCULATE([Listings Min Rent], REMOVEFILTERS(DimListingsHistBin), REMOVEFILTERS(DimRentVariantDetail))
+			VAR _Max = CALCULATE([Listings Max Rent], REMOVEFILTERS(DimListingsHistBin), REMOVEFILTERS(DimRentVariantDetail))
+			RETURN
+			    IF(
+			        NOT ISBLANK(_Idx) && NOT ISBLANK(_Classes) && _Idx >= 1 && _Idx <= _Classes,
+			        IF(_Idx = _Classes, _Max, _Min + (_Max - _Min) * DIVIDE(_Idx, _Classes))
+			    )
+			```
+		formatString: #,##0.00
+		displayFolder: 05 Market Listings
+
+	/// Full-range equal-width histogram bin label (locked to source histogram metric unit)
+	measure 'Listings Hist Bin Label' = ```
+			VAR _Lo = [Listings Hist Bin Low]
+			VAR _Hi = [Listings Hist Bin High]
+			VAR _IsTotal = COALESCE(SELECTEDVALUE(DimRentVariant[RentVariant]), "Rent per m²") = "Total Monthly Rent"
+			VAR _Fmt = IF(_IsTotal, "#,##0", "#,##0.0")
+			RETURN
+			    IF(
+			        NOT ISBLANK(_Lo),
+			        IF(_Lo = _Hi, FORMAT(_Lo, _Fmt), FORMAT(_Lo, _Fmt) & " - " & FORMAT(_Hi, _Fmt))
+			    )
+			```
+		formatString: @
+		displayFolder: 05 Market Listings
+
+	/// Peer count in half-open interval [Low, High) (last interval closed [Low, Max]; preserves Deneb __identity__)
+	measure 'Listings Hist Bin Count' = ```
+			VAR _Lo = [Listings Hist Bin Low]
+			VAR _Hi = [Listings Hist Bin High]
+			VAR _IsLast = SELECTEDVALUE(DimListingsHistBin[BinIndex]) = [Listings Histogram Class Count]
+			RETURN
+			    IF(
+			        NOT ISBLANK(_Lo),
 			        COALESCE(
 			            COUNTROWS(
 			                FILTER(
-			                    _Valid,
-			                    VAR _R = MIN([@Rent], _TrimMax)
-			                    VAR _B = IF(_NBins <= 1, 1, MIN(_NBins, MAX(1, INT(DIVIDE(_R - _MinVal, _Step)) + 1)))
-			                    RETURN _B = _Idx
+			                    CALCULATETABLE(VALUES(FactMarketListings[ListingID]), REMOVEFILTERS(DimListingsHistBin)),
+			                    VAR _Val = CALCULATE([Listings Selected Rent], REMOVEFILTERS(DimRentVariantDetail))
+			                    RETURN NOT ISBLANK(_Val) && _Val >= _Lo && IF(_IsLast, _Val <= _Hi, _Val < _Hi)
 			                )
 			            ),
 			            0
@@ -2341,280 +2275,145 @@ table _Measures
 		formatString: #,##0
 		displayFolder: 05 Market Listings
 
-	/// Dynamic Freedman-Diaconis histogram bin lower bound (X start)
-	measure 'Listings Hist Bin Low' = ```
-			VAR _Idx = SELECTEDVALUE(DimListingsHistBin[BinIndex])
-			VAR _Peers =
-			    CALCULATETABLE(
-			        ADDCOLUMNS(VALUES(FactMarketListings[ListingID]), "@Rent", [Listings Selected Rent]),
-			        REMOVEFILTERS(DimListingsHistBin), REMOVEFILTERS(DimRentVariantDetail)
-			    )
-			VAR _Valid = FILTER(_Peers, NOT ISBLANK([@Rent]))
-			VAR _N = COUNTROWS(_Valid)
-			VAR _MinVal = IF(_N > 0, MINX(_Valid, [@Rent]))
-			VAR _TrueMax = IF(_N > 0, MAXX(_Valid, [@Rent]))
-			VAR _P95 = IF(_N > 0, PERCENTILEX.INC(_Valid, [@Rent], 0.95))
-			VAR _P25 = IF(_N > 0, PERCENTILEX.INC(_Valid, [@Rent], 0.25))
-			VAR _P75 = IF(_N > 0, PERCENTILEX.INC(_Valid, [@Rent], 0.75))
-			VAR _TrimMax = IF(_N > 10 && _P95 > _MinVal, _P95, _TrueMax)
-			VAR _Span = _TrimMax - _MinVal
-			VAR _IQR = MAX(0, _P75 - _P25)
-			VAR _RawW = IF(_N > 1 && _IQR > 0, 2 * _IQR / POWER(_N, 1 / 3), IF(_Span > 0, _Span / 6, 1))
-			VAR _NBins = IF(_Span <= 0, 1, MIN(8, MAX(4, ROUND(DIVIDE(_Span, _RawW), 0))))
-			VAR _Step = IF(_Span > 0, DIVIDE(_Span, _NBins), 1)
-			RETURN IF(ISBLANK(_Idx) || _N = 0 || _Idx < 1 || _Idx > _NBins, BLANK(), _MinVal + (_Idx - 1) * _Step)
-			```
-		formatString: #,##0.00
-		displayFolder: 05 Market Listings
-
-	/// Dynamic Freedman-Diaconis histogram bin upper bound (X end)
-	measure 'Listings Hist Bin High' = ```
-			VAR _Idx = SELECTEDVALUE(DimListingsHistBin[BinIndex])
-			VAR _Peers =
-			    CALCULATETABLE(
-			        ADDCOLUMNS(VALUES(FactMarketListings[ListingID]), "@Rent", [Listings Selected Rent]),
-			        REMOVEFILTERS(DimListingsHistBin), REMOVEFILTERS(DimRentVariantDetail)
-			    )
-			VAR _Valid = FILTER(_Peers, NOT ISBLANK([@Rent]))
-			VAR _N = COUNTROWS(_Valid)
-			VAR _MinVal = IF(_N > 0, MINX(_Valid, [@Rent]))
-			VAR _TrueMax = IF(_N > 0, MAXX(_Valid, [@Rent]))
-			VAR _P95 = IF(_N > 0, PERCENTILEX.INC(_Valid, [@Rent], 0.95))
-			VAR _P25 = IF(_N > 0, PERCENTILEX.INC(_Valid, [@Rent], 0.25))
-			VAR _P75 = IF(_N > 0, PERCENTILEX.INC(_Valid, [@Rent], 0.75))
-			VAR _TrimMax = IF(_N > 10 && _P95 > _MinVal, _P95, _TrueMax)
-			VAR _Span = _TrimMax - _MinVal
-			VAR _IQR = MAX(0, _P75 - _P25)
-			VAR _RawW = IF(_N > 1 && _IQR > 0, 2 * _IQR / POWER(_N, 1 / 3), IF(_Span > 0, _Span / 6, 1))
-			VAR _NBins = IF(_Span <= 0, 1, MIN(8, MAX(4, ROUND(DIVIDE(_Span, _RawW), 0))))
-			VAR _Step = IF(_Span > 0, DIVIDE(_Span, _NBins), 1)
-			RETURN IF(ISBLANK(_Idx) || _N = 0 || _Idx < 1 || _Idx > _NBins, BLANK(), _MinVal + _Idx * _Step)
-			```
-		formatString: #,##0.00
-		displayFolder: 05 Market Listings
-
-	/// Dynamic Freedman-Diaconis histogram bin display label (locked to source histogram metric range!)
-	measure 'Listings Hist Bin Label' = ```
-			VAR _Idx = SELECTEDVALUE(DimListingsHistBin[BinIndex])
-			VAR _Peers =
-			    CALCULATETABLE(
-			        ADDCOLUMNS(VALUES(FactMarketListings[ListingID]), "@Rent", [Listings Selected Rent]),
-			        REMOVEFILTERS(DimListingsHistBin), REMOVEFILTERS(DimRentVariantDetail)
-			    )
-			VAR _Valid = FILTER(_Peers, NOT ISBLANK([@Rent]))
-			VAR _N = COUNTROWS(_Valid)
-			VAR _MinVal = IF(_N > 0, MINX(_Valid, [@Rent]))
-			VAR _TrueMax = IF(_N > 0, MAXX(_Valid, [@Rent]))
-			VAR _P95 = IF(_N > 0, PERCENTILEX.INC(_Valid, [@Rent], 0.95))
-			VAR _P25 = IF(_N > 0, PERCENTILEX.INC(_Valid, [@Rent], 0.25))
-			VAR _P75 = IF(_N > 0, PERCENTILEX.INC(_Valid, [@Rent], 0.75))
-			VAR _TrimMax = IF(_N > 10 && _P95 > _MinVal, _P95, _TrueMax)
-			VAR _Span = _TrimMax - _MinVal
-			VAR _IQR = MAX(0, _P75 - _P25)
-			VAR _RawW = IF(_N > 1 && _IQR > 0, 2 * _IQR / POWER(_N, 1 / 3), IF(_Span > 0, _Span / 6, 1))
-			VAR _NBins = IF(_Span <= 0, 1, MIN(8, MAX(4, ROUND(DIVIDE(_Span, _RawW), 0))))
-			VAR _Step = IF(_Span > 0, DIVIDE(_Span, _NBins), 1)
-			VAR _Lo = _MinVal + (_Idx - 1) * _Step
-			VAR _Hi = IF(_Idx = _NBins, _TrueMax, _MinVal + _Idx * _Step)
-			VAR _IsTotal = COALESCE(SELECTEDVALUE(DimRentVariant[RentVariant]), "Rent per m²") = "Total Monthly Rent"
-			VAR _Fmt = IF(_IsTotal, "#,##0", "#,##0.0")
-			RETURN
-			    IF(
-			        ISBLANK(_Idx) || _N = 0 || _Idx < 1 || _Idx > _NBins,
-			        BLANK(),
-			        IF(_NBins <= 1, FORMAT(_MinVal, _Fmt), FORMAT(_Lo, _Fmt) & " - " & FORMAT(_Hi, _Fmt))
-			    )
-			```
-		formatString: @
-		displayFolder: 05 Market Listings
-
-	/// Dynamic Freedman-Diaconis histogram bin average peer rent for hover tooltips
+	/// Average peer rent inside histogram bin for Deneb tooltips
 	measure 'Listings Hist Bin Mean' = ```
-			VAR _Idx = SELECTEDVALUE(DimListingsHistBin[BinIndex])
-			VAR _Peers =
-			    CALCULATETABLE(
-			        ADDCOLUMNS(VALUES(FactMarketListings[ListingID]), "@Rent", [Listings Selected Rent]),
-			        REMOVEFILTERS(DimListingsHistBin), REMOVEFILTERS(DimRentVariantDetail)
-			    )
-			VAR _Valid = FILTER(_Peers, NOT ISBLANK([@Rent]))
-			VAR _N = COUNTROWS(_Valid)
-			VAR _MinVal = IF(_N > 0, MINX(_Valid, [@Rent]))
-			VAR _TrueMax = IF(_N > 0, MAXX(_Valid, [@Rent]))
-			VAR _P95 = IF(_N > 0, PERCENTILEX.INC(_Valid, [@Rent], 0.95))
-			VAR _P25 = IF(_N > 0, PERCENTILEX.INC(_Valid, [@Rent], 0.25))
-			VAR _P75 = IF(_N > 0, PERCENTILEX.INC(_Valid, [@Rent], 0.75))
-			VAR _TrimMax = IF(_N > 10 && _P95 > _MinVal, _P95, _TrueMax)
-			VAR _Span = _TrimMax - _MinVal
-			VAR _IQR = MAX(0, _P75 - _P25)
-			VAR _RawW = IF(_N > 1 && _IQR > 0, 2 * _IQR / POWER(_N, 1 / 3), IF(_Span > 0, _Span / 6, 1))
-			VAR _NBins = IF(_Span <= 0, 1, MIN(8, MAX(4, ROUND(DIVIDE(_Span, _RawW), 0))))
-			VAR _Step = IF(_Span > 0, DIVIDE(_Span, _NBins), 1)
-			RETURN
-			    IF(
-			        ISBLANK(_Idx) || _N = 0 || _Idx < 1 || _Idx > _NBins,
-			        BLANK(),
-			        AVERAGEX(
-			            FILTER(
-			                _Valid,
-			                VAR _R = MIN([@Rent], _TrimMax)
-			                VAR _B = IF(_NBins <= 1, 1, MIN(_NBins, MAX(1, INT(DIVIDE(_R - _MinVal, _Step)) + 1)))
-			                RETURN _B = _Idx
-			            ),
-			            [@Rent]
-			        )
-			    )
+			CALCULATE([Listings Detail Avg Rent], REMOVEFILTERS(DimRentVariantDetail))
 			```
 		formatString: #,##0.00
 		displayFolder: 05 Market Listings
 
-	/// Visual-level filter (1 = row belongs to drilled-through histogram bin; locked to source histogram metric even when toggling Detail page Rent Metric!)
+	/// Row membership filter (1 = row belongs to selected/drilled histogram bin; works for both Benchmark left-click and Detail Table drillthrough!)
 	measure 'Listings In Selected Hist Bin' = ```
 			IF(
 			    NOT ISFILTERED(DimListingsHistBin[BinIndex]),
 			    1,
-			    VAR _RowRent = CALCULATE([Listings Selected Rent], REMOVEFILTERS(DimRentVariantDetail))
-			    VAR _Peers =
-			        CALCULATETABLE(
-			            ADDCOLUMNS(VALUES(FactMarketListings[ListingID]), "@Rent", [Listings Selected Rent]),
-			            ALLSELECTED(FactMarketListings),
-			            REMOVEFILTERS(DimListingsHistBin), REMOVEFILTERS(DimRentVariantDetail)
+			    VAR _Value = CALCULATE([Listings Selected Rent], REMOVEFILTERS(DimRentVariantDetail))
+			    VAR _SelectedBins = VALUES(DimListingsHistBin[BinIndex])
+			    VAR _Classes = CALCULATE([Listings Histogram Class Count], ALLSELECTED(), REMOVEFILTERS(DimListingsHistBin), REMOVEFILTERS(DimRentVariantDetail))
+			    VAR _Min = CALCULATE(CALCULATE([Listings Min Rent], REMOVEFILTERS(DimListingsHistBin), REMOVEFILTERS(DimRentVariantDetail)), ALLSELECTED(), REMOVEFILTERS(DimListingsHistBin), REMOVEFILTERS(DimRentVariantDetail))
+			    VAR _Max = CALCULATE(CALCULATE([Listings Max Rent], REMOVEFILTERS(DimListingsHistBin), REMOVEFILTERS(DimRentVariantDetail)), ALLSELECTED(), REMOVEFILTERS(DimListingsHistBin), REMOVEFILTERS(DimRentVariantDetail))
+			    RETURN
+			        IF(
+			            NOT ISBLANK(_Value) && _Classes >= 1 &&
+			            COUNTROWS(
+			                FILTER(
+			                    _SelectedBins,
+			                    VAR _Idx = DimListingsHistBin[BinIndex]
+			                    VAR _Lo = _Min + (_Max - _Min) * DIVIDE(_Idx - 1, _Classes)
+			                    VAR _Hi = IF(_Idx = _Classes, _Max, _Min + (_Max - _Min) * DIVIDE(_Idx, _Classes))
+			                    RETURN _Idx <= _Classes && _Value >= _Lo && IF(_Idx = _Classes, _Value <= _Hi, _Value < _Hi)
+			                )
+			            ) > 0,
+			            1,
+			            0
 			        )
-			    VAR _Valid = FILTER(_Peers, NOT ISBLANK([@Rent]))
-			    VAR _N = COUNTROWS(_Valid)
-			    VAR _MinVal = IF(_N > 0, MINX(_Valid, [@Rent]))
-			    VAR _TrueMax = IF(_N > 0, MAXX(_Valid, [@Rent]))
-			    VAR _P95 = IF(_N > 0, PERCENTILEX.INC(_Valid, [@Rent], 0.95))
-			    VAR _P25 = IF(_N > 0, PERCENTILEX.INC(_Valid, [@Rent], 0.25))
-			    VAR _P75 = IF(_N > 0, PERCENTILEX.INC(_Valid, [@Rent], 0.75))
-			    VAR _TrimMax = IF(_N > 10 && _P95 > _MinVal, _P95, _TrueMax)
-			    VAR _Span = _TrimMax - _MinVal
-			    VAR _IQR = MAX(0, _P75 - _P25)
-			    VAR _RawW = IF(_N > 1 && _IQR > 0, 2 * _IQR / POWER(_N, 1 / 3), IF(_Span > 0, _Span / 6, 1))
-			    VAR _NBins = IF(_Span <= 0, 1, MIN(8, MAX(4, ROUND(DIVIDE(_Span, _RawW), 0))))
-			    VAR _Step = IF(_Span > 0, DIVIDE(_Span, _NBins), 1)
-			    VAR _TrimRow = MIN(_RowRent, _TrimMax)
-			    VAR _RowBin = IF(_NBins <= 1, 1, MIN(_NBins, MAX(1, INT(DIVIDE(_TrimRow - _MinVal, _Step)) + 1)))
-			    RETURN IF(NOT ISBLANK(_RowRent) && _N > 0 && _RowBin IN VALUES(DimListingsHistBin[BinIndex]), 1, 0)
 			)
 			```
 		formatString: 0
 		displayFolder: 05 Market Listings
 
-	/// Dynamic Detail Table header subtitle showing active histogram drillthrough bin + metric/source status
+	/// Dynamic Detail Table header subtitle showing source histogram bin & unit + active display unit
 	measure 'Listings Detail Status Subtitle' = ```
-			VAR _Base = [Active Metric Status Contract]
+			VAR _SrcUnit = IF(COALESCE(SELECTEDVALUE(DimRentVariant[RentVariant]), "Rent per m²") = "Rent per m²", "PLN/m²", "PLN/month")
+			VAR _Base = [Active Metric Status Listings]
+			VAR _Bin = [Listings Hist Bin Label]
 			RETURN
 			    IF(
-			        ISFILTERED(DimListingsHistBin[BinIndex]) && NOT ISBLANK([Listings Hist Bin Label]),
-			        "Histogram Bin: " & [Listings Hist Bin Label] & " (" & FORMAT([Listings Hist Bin Count], "#,##0") & " peers)  ·  " & _Base,
+			        ISFILTERED(DimListingsHistBin[BinIndex]),
+			        "Source Bin: " & COALESCE(_Bin, "selected") & " " & _SrcUnit & " (" & FORMAT([Listings Detail Count], "#,##0") & " peers)  ·  " & _Base,
 			        _Base
 			    )
 			```
 		formatString: @
 		displayFolder: 05 Market Listings
 
-	/// Bin-aware peer count for Detail Table KPI card (locked to drilled-through histogram bin peers even when toggling Rent Metric)
+	/// Bin-aware peer count for Detail Table & left-clicked Benchmark state
 	measure 'Listings Detail Count' = ```
-			IF(ISFILTERED(DimListingsHistBin[BinIndex]), [Listings Hist Bin Count], [Listings Count])
+			IF(
+			    ISFILTERED(DimListingsHistBin[BinIndex]),
+			    COALESCE(SUMX(VALUES(DimListingsHistBin[BinIndex]), [Listings Hist Bin Count]), 0),
+			    [Listings Count]
+			)
 			```
 		formatString: #,##0
 		displayFolder: 05 Market Listings
 
-	/// Bin-aware mean rent for Detail Table KPI card (keeps exact drilled-through peers, displays in active Rent per m2 / Total Monthly Rent view!)
+	/// Bin-aware mean rent (preserves exact source bin peers while displaying in active Rent Metric!)
 	measure 'Listings Detail Avg Rent' = ```
 			IF(
 			    NOT ISFILTERED(DimListingsHistBin[BinIndex]),
 			    [Listings Avg Rent],
-			    VAR _Idx = SELECTEDVALUE(DimListingsHistBin[BinIndex])
+			    VAR _SelectedBins = VALUES(DimListingsHistBin[BinIndex])
+			    VAR _Classes = [Listings Histogram Class Count]
+			    VAR _Min = CALCULATE([Listings Min Rent], REMOVEFILTERS(DimListingsHistBin), REMOVEFILTERS(DimRentVariantDetail))
+			    VAR _Max = CALCULATE([Listings Max Rent], REMOVEFILTERS(DimListingsHistBin), REMOVEFILTERS(DimRentVariantDetail))
 			    VAR _Peers =
 			        CALCULATETABLE(
-			            ADDCOLUMNS(
-			                VALUES(FactMarketListings[ListingID]),
-			                "@BinRent", CALCULATE([Listings Selected Rent], REMOVEFILTERS(DimRentVariantDetail)),
-			                "@DisplayRent", [Listings Selected Rent]
-			            ),
+			            ADDCOLUMNS(VALUES(FactMarketListings[ListingID]), "@Src", CALCULATE([Listings Selected Rent], REMOVEFILTERS(DimRentVariantDetail)), "@Disp", [Listings Selected Rent]),
 			            REMOVEFILTERS(DimListingsHistBin)
 			        )
-			    VAR _Valid = FILTER(_Peers, NOT ISBLANK([@BinRent]))
-			    VAR _N = COUNTROWS(_Valid)
-			    VAR _MinVal = IF(_N > 0, MINX(_Valid, [@BinRent]))
-			    VAR _TrueMax = IF(_N > 0, MAXX(_Valid, [@BinRent]))
-			    VAR _P95 = IF(_N > 0, PERCENTILEX.INC(_Valid, [@BinRent], 0.95))
-			    VAR _P25 = IF(_N > 0, PERCENTILEX.INC(_Valid, [@BinRent], 0.25))
-			    VAR _P75 = IF(_N > 0, PERCENTILEX.INC(_Valid, [@BinRent], 0.75))
-			    VAR _TrimMax = IF(_N > 10 && _P95 > _MinVal, _P95, _TrueMax)
-			    VAR _Span = _TrimMax - _MinVal
-			    VAR _IQR = MAX(0, _P75 - _P25)
-			    VAR _RawW = IF(_N > 1 && _IQR > 0, 2 * _IQR / POWER(_N, 1 / 3), IF(_Span > 0, _Span / 6, 1))
-			    VAR _NBins = IF(_Span <= 0, 1, MIN(8, MAX(4, ROUND(DIVIDE(_Span, _RawW), 0))))
-			    VAR _Step = IF(_Span > 0, DIVIDE(_Span, _NBins), 1)
 			    RETURN
-			        IF(
-			            ISBLANK(_Idx) || _N = 0 || _Idx < 1 || _Idx > _NBins,
-			            BLANK(),
-			            AVERAGEX(
-			                FILTER(
-			                    _Valid,
-			                    VAR _R = MIN([@BinRent], _TrimMax)
-			                    VAR _B = IF(_NBins <= 1, 1, MIN(_NBins, MAX(1, INT(DIVIDE(_R - _MinVal, _Step)) + 1)))
-			                    RETURN _B = _Idx
-			                ),
-			                [@DisplayRent]
-			            )
+			        AVERAGEX(
+			            FILTER(
+			                _Peers,
+			                VAR _Val = [@Src]
+			                RETURN
+			                    NOT ISBLANK(_Val) && _Classes >= 1 &&
+			                    COUNTROWS(
+			                        FILTER(
+			                            _SelectedBins,
+			                            VAR _Idx = DimListingsHistBin[BinIndex]
+			                            VAR _Lo = _Min + (_Max - _Min) * DIVIDE(_Idx - 1, _Classes)
+			                            VAR _Hi = IF(_Idx = _Classes, _Max, _Min + (_Max - _Min) * DIVIDE(_Idx, _Classes))
+			                            RETURN _Idx <= _Classes && _Val >= _Lo && IF(_Idx = _Classes, _Val <= _Hi, _Val < _Hi)
+			                        )
+			                    ) > 0
+			            ),
+			            [@Disp]
 			        )
 			)
 			```
 		formatString: #,##0.00
 		displayFolder: 05 Market Listings
 
-	/// Bin-aware median rent for Detail Table KPI card (keeps exact drilled-through peers, displays in active Rent per m2 / Total Monthly Rent view!)
+	/// Bin-aware median rent (preserves exact source bin peers while displaying in active Rent Metric!)
 	measure 'Listings Detail Median Rent' = ```
 			IF(
 			    NOT ISFILTERED(DimListingsHistBin[BinIndex]),
 			    [Listings Median Rent],
-			    VAR _Idx = SELECTEDVALUE(DimListingsHistBin[BinIndex])
+			    VAR _SelectedBins = VALUES(DimListingsHistBin[BinIndex])
+			    VAR _Classes = [Listings Histogram Class Count]
+			    VAR _Min = CALCULATE([Listings Min Rent], REMOVEFILTERS(DimListingsHistBin), REMOVEFILTERS(DimRentVariantDetail))
+			    VAR _Max = CALCULATE([Listings Max Rent], REMOVEFILTERS(DimListingsHistBin), REMOVEFILTERS(DimRentVariantDetail))
 			    VAR _Peers =
 			        CALCULATETABLE(
-			            ADDCOLUMNS(
-			                VALUES(FactMarketListings[ListingID]),
-			                "@BinRent", CALCULATE([Listings Selected Rent], REMOVEFILTERS(DimRentVariantDetail)),
-			                "@DisplayRent", [Listings Selected Rent]
-			            ),
+			            ADDCOLUMNS(VALUES(FactMarketListings[ListingID]), "@Src", CALCULATE([Listings Selected Rent], REMOVEFILTERS(DimRentVariantDetail)), "@Disp", [Listings Selected Rent]),
 			            REMOVEFILTERS(DimListingsHistBin)
 			        )
-			    VAR _Valid = FILTER(_Peers, NOT ISBLANK([@BinRent]))
-			    VAR _N = COUNTROWS(_Valid)
-			    VAR _MinVal = IF(_N > 0, MINX(_Valid, [@BinRent]))
-			    VAR _TrueMax = IF(_N > 0, MAXX(_Valid, [@BinRent]))
-			    VAR _P95 = IF(_N > 0, PERCENTILEX.INC(_Valid, [@BinRent], 0.95))
-			    VAR _P25 = IF(_N > 0, PERCENTILEX.INC(_Valid, [@BinRent], 0.25))
-			    VAR _P75 = IF(_N > 0, PERCENTILEX.INC(_Valid, [@BinRent], 0.75))
-			    VAR _TrimMax = IF(_N > 10 && _P95 > _MinVal, _P95, _TrueMax)
-			    VAR _Span = _TrimMax - _MinVal
-			    VAR _IQR = MAX(0, _P75 - _P25)
-			    VAR _RawW = IF(_N > 1 && _IQR > 0, 2 * _IQR / POWER(_N, 1 / 3), IF(_Span > 0, _Span / 6, 1))
-			    VAR _NBins = IF(_Span <= 0, 1, MIN(8, MAX(4, ROUND(DIVIDE(_Span, _RawW), 0))))
-			    VAR _Step = IF(_Span > 0, DIVIDE(_Span, _NBins), 1)
 			    RETURN
-			        IF(
-			            ISBLANK(_Idx) || _N = 0 || _Idx < 1 || _Idx > _NBins,
-			            BLANK(),
-			            MEDIANX(
-			                FILTER(
-			                    _Valid,
-			                    VAR _R = MIN([@BinRent], _TrimMax)
-			                    VAR _B = IF(_NBins <= 1, 1, MIN(_NBins, MAX(1, INT(DIVIDE(_R - _MinVal, _Step)) + 1)))
-			                    RETURN _B = _Idx
-			                ),
-			                [@DisplayRent]
-			            )
+			        MEDIANX(
+			            FILTER(
+			                _Peers,
+			                VAR _Val = [@Src]
+			                RETURN
+			                    NOT ISBLANK(_Val) && _Classes >= 1 &&
+			                    COUNTROWS(
+			                        FILTER(
+			                            _SelectedBins,
+			                            VAR _Idx = DimListingsHistBin[BinIndex]
+			                            VAR _Lo = _Min + (_Max - _Min) * DIVIDE(_Idx - 1, _Classes)
+			                            VAR _Hi = IF(_Idx = _Classes, _Max, _Min + (_Max - _Min) * DIVIDE(_Idx, _Classes))
+			                            RETURN _Idx <= _Classes && _Val >= _Lo && IF(_Idx = _Classes, _Val <= _Hi, _Val < _Hi)
+			                        )
+			                    ) > 0
+			            ),
+			            [@Disp]
 			        )
 			)
 			```
 		formatString: #,##0.00
 		displayFolder: 05 Market Listings
 
-	/// Bin-aware signed mean rent difference vs Selected Site for Detail Table KPI card
 	measure 'Listings Detail Avg Diff' = ```
 			VAR _Peer = [Listings Detail Avg Rent]
 			VAR _Bench = [Benchmark Location Rent]
@@ -2623,7 +2422,6 @@ table _Measures
 		formatString: +#,##0.00;-#,##0.00;0.00
 		displayFolder: 05 Market Listings
 
-	/// Bin-aware mean rent variance pill label for Detail Table KPI card
 	measure 'Listings Detail Avg Ref Label' = ```
 			VAR _Diff = [Listings Detail Avg Diff]
 			VAR _Bench = [Benchmark Location Rent]
@@ -2638,7 +2436,6 @@ table _Measures
 		formatString: @
 		displayFolder: 05 Market Listings
 
-	/// Bin-aware signed median rent difference vs Selected Site for Detail Table KPI card
 	measure 'Listings Detail Median Diff' = ```
 			VAR _Peer = [Listings Detail Median Rent]
 			VAR _Bench = [Benchmark Location Rent]
@@ -2647,7 +2444,6 @@ table _Measures
 		formatString: +#,##0.00;-#,##0.00;0.00
 		displayFolder: 05 Market Listings
 
-	/// Bin-aware median rent variance pill label for Detail Table KPI card
 	measure 'Listings Detail Median Ref Label' = ```
 			VAR _Diff = [Listings Detail Median Diff]
 			VAR _Bench = [Benchmark Location Rent]
@@ -2660,6 +2456,36 @@ table _Measures
 			    )
 			```
 		formatString: @
+		displayFolder: 05 Market Listings
+
+	/// Peer Comparison Ranking table rent (row rent on detail rows; bin-aware cohort mean in Total footer!)
+	measure 'Listings Ranking Peer Rent' = ```
+			IF(HASONEVALUE(FactMarketListings[CityListingLabel]), [Listings Selected Rent], [Listings Detail Avg Rent])
+			```
+		formatString: #,##0.00
+		displayFolder: 05 Market Listings
+
+	/// Peer Comparison Ranking table signed diff (bin-aware in Total footer!)
+	measure 'Listings Ranking Diff' = ```
+			IF(HASONEVALUE(FactMarketListings[CityListingLabel]), [Listings Diff vs Benchmark], [Listings Detail Avg Diff])
+			```
+		formatString: +#,##0.00;-#,##0.00;0.00
+		displayFolder: 05 Market Listings
+
+	/// Peer Comparison Ranking table percentage variance (bin-aware in Total footer!)
+	measure 'Listings Ranking Var Pct' = ```
+			VAR _Diff = [Listings Ranking Diff]
+			VAR _Bench = [Benchmark Location Rent]
+			RETURN IF(ISBLANK(_Diff) || ISBLANK(_Bench), BLANK(), DIVIDE(_Diff, _Bench))
+			```
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 05 Market Listings
+
+	/// Peer Comparison Ranking distance / similarity rank (sorts ascending on rows; clean BLANK in Total footer!)
+	measure 'Listings Ranking Order Value' = ```
+			IF(HASONEVALUE(FactMarketListings[CityListingLabel]), MIN(FactMarketListings[DistanceMeters]), BLANK())
+			```
+		formatString: #,##0
 		displayFolder: 05 Market Listings
 
 	/// Signed rent difference (Avg minus Selected Site) for conditional formatting pills

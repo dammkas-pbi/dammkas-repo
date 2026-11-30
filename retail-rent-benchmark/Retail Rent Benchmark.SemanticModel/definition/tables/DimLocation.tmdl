@@ -191,13 +191,53 @@ table DimLocation
 		summarizeBy: none
 		sourceColumn: MapUrl
 
+	/// Stage-specific candidate rent basis (Landlord offer / IC application / Signed contract)
+	column BenchmarkRentBasis =
+			SWITCH(
+			    DimLocation[StoreStatus],
+			    "Under Evaluation", "Landlord offer",
+			    "IC Approved", "IC application",
+			    "Lease Negotiation", "IC application",
+			    "Open Store", "Signed contract",
+			    BLANK()
+			)
+		dataType: string
+		summarizeBy: none
+
+	/// Stage-specific candidate benchmark monthly rent per m2 (PLN/m2)
+	column BenchmarkRentPerSqm =
+			SWITCH(
+			    DimLocation[BenchmarkRentBasis],
+			    "Landlord offer", DimLocation[OfferRentPerSqm],
+			    "IC application", DimLocation[ApplicationRentPerSqm],
+			    "Signed contract", DimLocation[ContractRentPerSqm],
+			    BLANK()
+			)
+		dataType: decimal
+		formatString: #,##0.00
+		summarizeBy: average
+
+	/// Stage-specific candidate benchmark total monthly rent (PLN)
+	column BenchmarkRentTotal =
+			SWITCH(
+			    DimLocation[BenchmarkRentBasis],
+			    "Landlord offer", DimLocation[OfferRentTotal],
+			    "IC application", DimLocation[ApplicationRentTotal],
+			    "Signed contract", DimLocation[ContractRentTotal],
+			    BLANK()
+			)
+		dataType: decimal
+		formatString: #,##0.00
+		summarizeBy: average
+
 	partition DimLocation = m
 		mode: import
 		source =
 			let
-				Source = Csv.Document(File.Contents(#"DataFolderPath" & "\dim_location.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				Source = Csv.Document(ReadBenchmarkCsv("dim_location.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
 				#"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
-				#"Changed Types" = Table.TransformColumnTypes(#"Promoted Headers", {{"LocationID", Int64.Type}, {"LocationIDText", type text}, {"StoreCode", type text}, {"City", type text}, {"StreetAddress", type text}, {"Voivodeship", type text}, {"TerytCode", type text}, {"Latitude", type number}, {"Longitude", type number}, {"CreatedDate", type date}, {"ApprovalDate", type date}, {"StoreStatus", type text}, {"LocationType", type text}, {"PremisesType", type text}, {"LocationFunctionCode", type text}, {"ExpansionManager", type text}, {"LeasingManager", type text}, {"TotalAreaSqm", Currency.Type}, {"SalesAreaSqm", Currency.Type}, {"ContractRentPerSqm", Currency.Type}, {"ContractRentTotal", Currency.Type}, {"ApplicationRentPerSqm", Currency.Type}, {"ApplicationRentTotal", Currency.Type}, {"OfferRentPerSqm", Currency.Type}, {"OfferRentTotal", Currency.Type}, {"AvgRentTotal", Currency.Type}, {"PhotoUrl", type text}, {"MapUrl", type text}}, "en-US")
+				CleanOptional = Table.ReplaceValue(#"Promoted Headers", "", null, Replacer.ReplaceValue, {"ApprovalDate", "ContractRentPerSqm", "ContractRentTotal", "ApplicationRentPerSqm", "ApplicationRentTotal", "OfferRentPerSqm", "OfferRentTotal", "AvgRentTotal", "PhotoUrl"}),
+				#"Changed Types" = Table.TransformColumnTypes(CleanOptional, {{"LocationID", Int64.Type}, {"LocationIDText", type text}, {"StoreCode", type text}, {"City", type text}, {"StreetAddress", type text}, {"Voivodeship", type text}, {"TerytCode", type text}, {"Latitude", type number}, {"Longitude", type number}, {"CreatedDate", type date}, {"ApprovalDate", type date}, {"StoreStatus", type text}, {"LocationType", type text}, {"PremisesType", type text}, {"LocationFunctionCode", type text}, {"ExpansionManager", type text}, {"LeasingManager", type text}, {"TotalAreaSqm", Currency.Type}, {"SalesAreaSqm", Currency.Type}, {"ContractRentPerSqm", Currency.Type}, {"ContractRentTotal", Currency.Type}, {"ApplicationRentPerSqm", Currency.Type}, {"ApplicationRentTotal", Currency.Type}, {"OfferRentPerSqm", Currency.Type}, {"OfferRentTotal", Currency.Type}, {"AvgRentTotal", Currency.Type}, {"PhotoUrl", type text}, {"MapUrl", type text}}, "en-US")
 			in
 				#"Changed Types"
 

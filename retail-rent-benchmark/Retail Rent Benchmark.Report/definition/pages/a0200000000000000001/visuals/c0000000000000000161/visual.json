@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.5.0/schema.json",
   "name": "c0000000000000000161",
   "position": {
-    "x": 1641,
+    "x": 1384,
     "y": 336,
-    "z": 20345,
+    "z": 20340,
     "width": 243,
     "height": 80,
-    "tabOrder": 20345
+    "tabOrder": 20340
   },
   "visual": {
     "visualType": "slicer",
@@ -20,14 +20,14 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "DimLocationFunction"
+                      "Entity": "DimPremisesType"
                     }
                   },
-                  "Property": "Description"
+                  "Property": "PremisesType"
                 }
               },
-              "queryRef": "DimLocationFunction.Description",
-              "nativeQueryRef": "Description"
+              "queryRef": "DimPremisesType.PremisesType",
+              "nativeQueryRef": "PremisesType"
             }
           ]
         }
@@ -60,7 +60,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Urban Zone'"
+                  "Value": "'Premises Type'"
                 }
               }
             }
@@ -194,7 +194,7 @@
       ]
     },
     "syncGroup": {
-      "groupName": "Sync_Zone",
+      "groupName": "Sync_PremType",
       "fieldChanges": true,
       "filterChanges": true
     }

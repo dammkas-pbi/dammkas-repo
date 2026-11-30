@@ -109,10 +109,16 @@ table FactApprovedProjects
 		summarizeBy: none
 		sourceColumn: CityProjectLabel
 
-	/// Rounded integer sales area key linked to DimSalesArea
-	column SalesAreaSqmInt = MIN(180, MAX(30, ROUND(FactApprovedProjects[SalesAreaSqm], 0)))
-		dataType: int64
-		isHidden
+	/// Effective project rent basis (IC application before signature vs Signed contract)
+	column RentBasis =
+			SWITCH(
+			    FactApprovedProjects[ProjectStatus],
+			    "IC Approved", "IC application",
+			    "Lease Signed", "Signed contract",
+			    "Fit-Out In Progress", "Signed contract",
+			    BLANK()
+			)
+		dataType: string
 		summarizeBy: none
 
 
@@ -121,7 +127,7 @@ table FactApprovedProjects
 		mode: import
 		source =
 			let
-				Source = Csv.Document(File.Contents(#"DataFolderPath" & "\fact_approved_projects.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				Source = Csv.Document(ReadBenchmarkCsv("fact_approved_projects.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
 				#"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
 				#"Changed Types" = Table.TransformColumnTypes(#"Promoted Headers", {{"LocationID", Int64.Type}, {"ProjectID", Int64.Type}, {"ProjectCode", type text}, {"City", type text}, {"StreetAddress", type text}, {"Latitude", type number}, {"Longitude", type number}, {"DistanceMeters", Int64.Type}, {"ApprovalDate", type date}, {"ProjectStatus", type text}, {"StoreAgeMonths", Int64.Type}, {"LocationType", type text}, {"PremisesType", type text}, {"LocationFunctionCode", type text}, {"TotalAreaSqm", Currency.Type}, {"SalesAreaSqm", Currency.Type}, {"ContractRentPerSqm", Currency.Type}, {"ContractRentTotal", Currency.Type}, {"CityProjectLabel", type text}}, "en-US")
 			in

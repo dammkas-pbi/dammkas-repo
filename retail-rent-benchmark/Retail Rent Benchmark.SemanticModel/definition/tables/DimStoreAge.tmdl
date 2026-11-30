@@ -1,4 +1,4 @@
-/// Store operating age filter in months
+/// Store operating age filter in months (applies to Open & Similar operating stores)
 table DimStoreAge
 
 	column StoreAgeMonths

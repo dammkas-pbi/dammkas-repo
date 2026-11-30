@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.5.0/schema.json",
   "name": "c000000000000000011b",
   "position": {
-    "x": 324,
-    "y": 14,
+    "x": 152,
+    "y": 22,
     "z": 1000,
-    "width": 730,
-    "height": 30,
+    "width": 134,
+    "height": 38,
     "tabOrder": 1000
   },
   "visual": {
@@ -19,11 +19,24 @@
               {
                 "textRuns": [
                   {
-                    "value": "Executive Rent Benchmark One-Pager",
+                    "value": "One-Pager",
                     "textStyle": {
                       "fontFamily": "Segoe UI Semibold",
-                      "fontSize": "17px",
-                      "color": "#262E2F"
+                      "fontSize": "13px",
+                      "color": "#FFFFFF"
+                    }
+                  }
+                ],
+                "horizontalTextAlignment": "left"
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "4 Peer Cohorts",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "9.5px",
+                      "color": "#D7DEDC"
                     }
                   }
                 ],

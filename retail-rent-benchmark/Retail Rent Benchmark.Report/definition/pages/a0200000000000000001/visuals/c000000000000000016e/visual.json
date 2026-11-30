@@ -2,10 +2,10 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.5.0/schema.json",
   "name": "c000000000000000016e",
   "position": {
-    "x": 1096,
+    "x": 280,
     "y": 90,
     "z": 1600,
-    "width": 388,
+    "width": 392,
     "height": 118,
     "tabOrder": 1600
   },
@@ -23,12 +23,12 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Open Stores Min Rent"
+                  "Property": "Open Stores Detail Avg Rent"
                 }
               },
-              "queryRef": "_Measures.Open Stores Min Rent",
-              "nativeQueryRef": "Open Stores Min Rent",
-              "displayName": "Min Rent"
+              "queryRef": "_Measures.Open Stores Detail Avg Rent",
+              "nativeQueryRef": "Open Stores Detail Avg Rent",
+              "displayName": "Mean Rent"
             }
           ]
         }
@@ -156,7 +156,7 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Open Stores Min Ref Label"
+                  "Property": "Open Stores Detail Avg Ref Label"
                 }
               }
             }
@@ -169,8 +169,8 @@
                 }
               }
             ],
-            "metadata": "_Measures.Open Stores Min Rent",
-            "id": "ref-openstoresminrent",
+            "metadata": "_Measures.Open Stores Detail Avg Rent",
+            "id": "ref-openstoresdetailavgrent",
             "order": 0
           }
         }
@@ -187,7 +187,7 @@
             }
           },
           "selector": {
-            "metadata": "_Measures.Open Stores Min Rent"
+            "metadata": "_Measures.Open Stores Detail Avg Rent"
           }
         }
       ],
@@ -240,8 +240,8 @@
             }
           },
           "selector": {
-            "metadata": "_Measures.Open Stores Min Rent",
-            "id": "ref-openstoresminrent"
+            "metadata": "_Measures.Open Stores Detail Avg Rent",
+            "id": "ref-openstoresdetailavgrent"
           }
         }
       ],
@@ -264,8 +264,8 @@
             }
           },
           "selector": {
-            "metadata": "_Measures.Open Stores Min Rent",
-            "id": "ref-openstoresminrent"
+            "metadata": "_Measures.Open Stores Detail Avg Rent",
+            "id": "ref-openstoresdetailavgrent"
           }
         },
         {
@@ -278,7 +278,7 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Open Stores Min Ref Label"
+                  "Property": "Open Stores Detail Avg Ref Label"
                 }
               }
             },
@@ -306,7 +306,7 @@
                                       "Entity": "_Measures"
                                     }
                                   },
-                                  "Property": "Open Stores Min Diff"
+                                  "Property": "Open Stores Detail Avg Diff"
                                 }
                               },
                               "Right": {
@@ -333,7 +333,7 @@
                                       "Entity": "_Measures"
                                     }
                                   },
-                                  "Property": "Open Stores Min Diff"
+                                  "Property": "Open Stores Detail Avg Diff"
                                 }
                               },
                               "Right": {
@@ -360,7 +360,7 @@
                                       "Entity": "_Measures"
                                     }
                                   },
-                                  "Property": "Open Stores Min Diff"
+                                  "Property": "Open Stores Detail Avg Diff"
                                 }
                               },
                               "Right": {
@@ -387,7 +387,7 @@
                                       "Entity": "_Measures"
                                     }
                                   },
-                                  "Property": "Open Stores Min Diff"
+                                  "Property": "Open Stores Detail Avg Diff"
                                 }
                               },
                               "Right": {
@@ -426,7 +426,7 @@
                                       "Entity": "_Measures"
                                     }
                                   },
-                                  "Property": "Open Stores Min Diff"
+                                  "Property": "Open Stores Detail Avg Diff"
                                 }
                               },
                               "Right": {
@@ -453,7 +453,7 @@
                                       "Entity": "_Measures"
                                     }
                                   },
-                                  "Property": "Open Stores Min Diff"
+                                  "Property": "Open Stores Detail Avg Diff"
                                 }
                               },
                               "Right": {
@@ -480,7 +480,7 @@
                                       "Entity": "_Measures"
                                     }
                                   },
-                                  "Property": "Open Stores Min Diff"
+                                  "Property": "Open Stores Detail Avg Diff"
                                 }
                               },
                               "Right": {
@@ -507,7 +507,7 @@
                                       "Entity": "_Measures"
                                     }
                                   },
-                                  "Property": "Open Stores Min Diff"
+                                  "Property": "Open Stores Detail Avg Diff"
                                 }
                               },
                               "Right": {
@@ -538,8 +538,8 @@
                 }
               }
             ],
-            "metadata": "_Measures.Open Stores Min Rent",
-            "id": "ref-openstoresminrent"
+            "metadata": "_Measures.Open Stores Detail Avg Rent",
+            "id": "ref-openstoresdetailavgrent"
           }
         }
       ],
@@ -784,6 +784,33 @@
               "expr": {
                 "Literal": {
                   "Value": "8D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "visualTooltip": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "type": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Canvas'"
+                }
+              }
+            },
+            "section": {
+              "expr": {
+                "Literal": {
+                  "Value": "'a1100000000000000010'"
                 }
               }
             }

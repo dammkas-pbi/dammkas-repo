@@ -1,58 +1,56 @@
 -- =============================================================================
 -- View:    METROFRESH_DW.SECURITY.V_EXPANSION_RLS_MAPPING
--- Target:  Dynamic Row-Level Security (Power BI Service — USERPRINCIPALNAME())
+-- Target:  Enterprise Production Reference — Dynamic RLS (USERPRINCIPALNAME())
 -- Engine:  Snowflake SQL + Power BI DAX Security Role Reference
 -- Author:  Portfolio Case Study — MetroFresh Express Retail Rent Benchmark
 -- =============================================================================
--- Business Purpose:
---   Enforces territory-scoped lease confidentiality in Power BI Service so
---   Regional Expansion Managers see only candidate sites within their assigned
---   voivodeships, while Investment Committee members receive nationwide access.
---
--- Note for Portfolio Reviewers:
---   Public portfolio data is 100% synthetic and ships unlocked so any reviewer
---   can explore all 60 locations immediately in Power BI Desktop. This script
---   documents the exact Dynamic RLS pattern deployed in production.
+-- IMPORTANT — Demo vs. Enterprise Production Reference:
+--   The bundled public PBIP semantic model contains 100% synthetic data and
+--   ships WITHOUT active RLS roles so portfolio reviewers can explore all 60
+--   candidate locations across Poland out-of-the-box in Power BI Desktop.
+--   This file documents the exact Snowflake entitlement view and companion
+--   DAX table-filter pattern used in an authenticated Power BI Service rollout.
 -- =============================================================================
 
-CREATE OR REPLACE VIEW METROFRESH_DW.SECURITY.V_EXPANSION_RLS_MAPPING (
-    USER_EMAIL,
-    ACCESS_ROLE,
-    VOIVODESHIP,
-    IS_GLOBAL_ACCESS
-) AS
-SELECT
-    LOWER(TRIM(u.corporate_email)) AS user_email,
-    u.access_role,
-    CASE
-        WHEN u.is_global_access = TRUE THEN NULL
-        ELSE a.voivodeship
-    END                            AS voivodeship,
-    u.is_global_access
+CREATE OR REPLACE VIEW METROFRESH_DW.SECURITY.V_EXPANSION_RLS_MAPPING AS
+SELECT DISTINCT
+    LOWER(TRIM(u.corporate_email))                                      AS "UserEmail",
+    CASE WHEN u.is_global_access THEN NULL ELSE TRIM(a.teryt_code) END  AS "TerytCode",
+    COALESCE(u.is_global_access, FALSE)                                 AS "IsGlobalAccess"
 FROM METROFRESH_DW.SECURITY.DIM_APP_USERS AS u
 LEFT JOIN METROFRESH_DW.SECURITY.BRIDGE_USER_TERRITORY AS a
-    ON u.user_id = a.user_id
-WHERE u.is_active = TRUE;
+    ON a.user_id = u.user_id
+WHERE u.is_active = TRUE
+  AND NULLIF(TRIM(u.corporate_email), '') IS NOT NULL
+  AND (u.is_global_access = TRUE OR LENGTH(TRIM(a.teryt_code)) = 2);
 
 /* ============================================================================
-   COMPANION POWER BI DAX ROLE EXPRESSION (Table Filter on DimLocation)
-   Role Name: [Regional_Expansion_RLS]
-   ============================================================================
+   ENTERPRISE PRODUCTION DAX ROLE REFERENCE (`Regional_Expansion_RLS`)
+   Import `V_EXPANSION_RLS_MAPPING` as disconnected table `DimSecurityAccess`
+   and apply both table filter expressions below:
 
-   VAR _CurrentUser = LOWER(USERPRINCIPALNAME())
-   VAR _HasGlobalAccess =
-       CALCULATE(
-           COUNTROWS(DimSecurityAccess),
-           LOWER(DimSecurityAccess[UserEmail]) = _CurrentUser,
-           DimSecurityAccess[IsGlobalAccess] = TRUE()
-       ) > 0
-   VAR _AllowedRegions =
-       CALCULATETABLE(
-           VALUES(DimSecurityAccess[Voivodeship]),
-           LOWER(DimSecurityAccess[UserEmail]) = _CurrentUser
-       )
-   RETURN
-       _HasGlobalAccess
-       || DimLocation[Voivodeship] IN _AllowedRegions
+   1. Table filter on `DimSecurityAccess`:
+      DimSecurityAccess[UserEmail] = LOWER(TRIM(USERPRINCIPALNAME()))
 
+   2. Table filter on `DimLocation` (blank-safe; never matches blank TerytCode):
+      VAR CurrentUPN = LOWER(TRIM(USERPRINCIPALNAME()))
+      VAR CandidateRegion = DimLocation[TerytCode]
+      RETURN
+          NOT ISBLANK(CurrentUPN)
+              && COUNTROWS(
+                  FILTER(
+                      DimSecurityAccess,
+                      DimSecurityAccess[UserEmail] = CurrentUPN
+                          && (
+                              DimSecurityAccess[IsGlobalAccess]
+                                  || (
+                                      NOT ISBLANK(CandidateRegion)
+                                          && DimSecurityAccess[TerytCode] = CandidateRegion
+                                  )
+                          )
+                  )
+              ) > 0
+
+   Validate regional, multi-region, unmapped, and global accounts in Power BI
+   Desktop ("View as") and Power BI Service ("Test as role" with Viewer access).
    ============================================================================ */
