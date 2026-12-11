@@ -585,17 +585,23 @@ function makeActionButton({
   actionType = 'PageNavigation',
   targetPageId = null,
   bookmarkId = null,
+  webUrl = null,
   bgHex = COLORS.frameDark,
   hoverBgHex = COLORS.frameHover,
   disabledBgHex = '#E5E7E6',
+  defaultFillTransparency = 0,
   fgHex = '#FFFFFF',
+  hoverFgHex = null,
   disabledFgHex = '#727778',
   outlineHex = null,
+  activeFilterCountMeasure = null,
   roundEdge = 5,
   fontSize = 10.5,
   showArrowIcon = false,
   showFunnelIcon = false,
   funnelColor = 'white',
+  customIconFile = null,
+  iconSize = 14,
   tooltip = null,
   disabledTooltip = null,
   isHidden = false
@@ -617,12 +623,15 @@ function makeActionButton({
   if (actionType === 'Bookmark' && bookmarkId) {
     visualLinkProps.bookmark = strLit(bookmarkId);
   }
+  if (actionType === 'WebUrl' && webUrl) {
+    visualLinkProps.webUrl = strLit(webUrl);
+  }
   if (tooltip) visualLinkProps.tooltip = strLit(tooltip);
   if (disabledTooltip) visualLinkProps.disabledTooltip = strLit(disabledTooltip);
 
   const fillEntries = [
     { properties: { show: boolLit(true) } },
-    { properties: { fillColor: solid(bgHex), transparency: numD(0) }, selector: { id: 'default' } },
+    { properties: { fillColor: solid(bgHex), transparency: numD(defaultFillTransparency) }, selector: { id: 'default' } },
     { properties: { fillColor: solid(hoverBgHex), transparency: numD(0) }, selector: { id: 'hover' } }
   ];
   if (actionType === 'Drillthrough') {
@@ -647,6 +656,23 @@ function makeActionButton({
       selector: { id: 'default' }
     }
   ];
+  if (hoverFgHex) {
+    textEntries.push({
+      properties: {
+        text: textProp,
+        fontSize: numD(fontSize),
+        fontFamily: strLit('Segoe UI Semibold'),
+        fontColor: solid(hoverFgHex),
+        horizontalAlignment: strLit('center'),
+        verticalAlignment: strLit('middle'),
+        topMargin: numL(0),
+        bottomMargin: numL(0),
+        leftMargin: numL(4),
+        rightMargin: numL(4)
+      },
+      selector: { id: 'hover' }
+    });
+  }
   if (actionType === 'Drillthrough') {
     textEntries.push({
       properties: {
@@ -665,36 +691,69 @@ function makeActionButton({
     });
   }
 
-  const outlineEntries = outlineHex
-    ? [
-        { properties: { show: boolLit(true) } },
-        { properties: { lineColor: solid(outlineHex), weight: numD(1.2) }, selector: { id: 'default' } },
-        ...(actionType === 'Drillthrough'
-          ? [{ properties: { lineColor: solid('#C0C2C2'), weight: numD(1) }, selector: { id: 'disabled' } }]
-          : [])
-      ]
-    : [{ properties: { show: boolLit(false) } }];
+  let outlineEntries;
+  if (activeFilterCountMeasure) {
+    const condColor = {
+      solid: {
+        color: {
+          expr: {
+            Conditional: {
+              Cases: [
+                {
+                  Condition: { Comparison: { ComparisonKind: 1, Left: measRef(activeFilterCountMeasure), Right: { Literal: { Value: '0D' } } } },
+                  Value: { Literal: { Value: "'#E59A45'" } }
+                },
+                {
+                  Condition: { Comparison: { ComparisonKind: 0, Left: measRef(activeFilterCountMeasure), Right: { Literal: { Value: '0D' } } } },
+                  Value: { Literal: { Value: "'#6E827E'" } }
+                },
+                {
+                  Condition: { Comparison: { ComparisonKind: 3, Left: measRef(activeFilterCountMeasure), Right: { Literal: { Value: '0D' } } } },
+                  Value: { Literal: { Value: "'#6E827E'" } }
+                }
+              ]
+            }
+          }
+        }
+      }
+    };
+    outlineEntries = [
+      { properties: { show: boolLit(true) } },
+      { properties: { lineColor: condColor, weight: numD(1.3) }, selector: { id: 'default' } }
+    ];
+  } else if (outlineHex) {
+    outlineEntries = [
+      { properties: { show: boolLit(true) } },
+      { properties: { lineColor: solid(outlineHex), weight: numD(1.2) }, selector: { id: 'default' } },
+      ...(actionType === 'Drillthrough'
+        ? [{ properties: { lineColor: solid('#C0C2C2'), weight: numD(1) }, selector: { id: 'disabled' } }]
+        : [])
+    ];
+  } else {
+    outlineEntries = [{ properties: { show: boolLit(false) } }];
+  }
 
   let iconEntries;
-  if (showFunnelIcon) {
-    const funnelItem = funnelColor === 'sage' ? ICON_FILES.funnelSage : ICON_FILES.funnelWhite;
+  if (showFunnelIcon || customIconFile) {
+    const iconItem = customIconFile || (funnelColor === 'sage' ? ICON_FILES.funnelSage : ICON_FILES.funnelWhite);
+    const sz = customIconFile ? iconSize : 13;
     iconEntries = [
       { properties: { show: boolLit(true) } },
       {
         properties: {
           shapeType: strLit('custom'),
           placement: strLit('left'),
-          iconSize: numD(14),
-          rightMargin: numL(6),
+          iconSize: numD(sz),
+          rightMargin: numL(customIconFile ? 6 : 8),
           image: {
             image: {
-              name: strLit('filter-funnel.png'),
+              name: strLit(iconItem),
               url: {
                 expr: {
                   ResourcePackageItem: {
                     PackageName: 'RegisteredResources',
                     PackageType: 1,
-                    ItemName: funnelItem
+                    ItemName: iconItem
                   }
                 }
               },
@@ -881,14 +940,15 @@ function makeButtonSlicer({
   strictSingleSelect = true,
   tileFillMeasure = null,
   tileFontMeasure = null,
+  darkTheme = false,
   isHidden = false
 }) {
   const defaultFill = tileFillMeasure
     ? { solid: { color: { expr: measRef(tileFillMeasure) } } }
-    : solid('#E8ECEB');
+    : solid(darkTheme ? COLORS.frameDark : '#E8ECEB');
   const defaultFont = tileFontMeasure
     ? { solid: { color: { expr: measRef(tileFontMeasure) } } }
-    : solid(COLORS.textPrimary);
+    : solid(darkTheme ? '#FFFFFF' : COLORS.textPrimary);
   const objects = {
     selection: [
       {
@@ -900,57 +960,116 @@ function makeButtonSlicer({
     ],
     layout: [
       {
-        properties: {
-          rowCount: numL(1),
-          columnCount: numL(2),
-          maxTiles: numL(2),
-          cellPadding: numL(6),
-          autoGrid: boolLit(false)
-        }
+        properties: darkTheme
+          ? {
+              rowCount: numL(1),
+              columnCount: numL(2),
+              maxTiles: numL(2),
+              cellPadding: numL(2),
+              autoGrid: boolLit(false),
+              leftOuterMargin: numL(0),
+              rightOuterMargin: numL(0),
+              topOuterMargin: numL(0),
+              bottomOuterMargin: numL(0)
+            }
+          : {
+              rowCount: numL(1),
+              columnCount: numL(2),
+              maxTiles: numL(2),
+              cellPadding: numL(6),
+              autoGrid: boolLit(false)
+            }
       }
     ],
     shapeCustomRectangle: [
       {
         properties: {
           tileShape: strLit('rectangleRoundedByPixel'),
-          rectangleRoundedCurve: numL(5)
-        }
-      }
-    ],
-    fillCustom: [
-      { properties: { show: boolLit(true), fillColor: defaultFill, transparency: numD(0) }, selector: { id: 'default' } },
-      { properties: { show: boolLit(true), fillColor: solid('#D7DEDC'), transparency: numD(0) }, selector: { id: 'hover' } },
-      { properties: { show: boolLit(true), fillColor: solid(COLORS.frame), transparency: numD(0) }, selector: { id: 'selected' } }
-    ],
-    value: [
-      {
-        properties: {
-          show: boolLit(true),
-          fontFamily: strLit('Segoe UI Semibold'),
-          fontSize: numD(9.5),
-          fontColor: defaultFont,
-          horizontalAlignment: strLit('center'),
-          verticalAlignment: strLit('middle')
+          rectangleRoundedCurve: numL(darkTheme ? 17 : 5)
         },
         selector: { id: 'default' }
-      },
-      {
-        properties: {
-          show: boolLit(true),
-          fontFamily: strLit('Segoe UI Semibold'),
-          fontSize: numD(9.5),
-          bold: boolLit(true),
-          fontColor: solid('#FFFFFF'),
-          horizontalAlignment: strLit('center'),
-          verticalAlignment: strLit('middle')
-        },
-        selector: { id: 'selected' }
       }
     ],
-    outline: [
-      { properties: { show: boolLit(true), lineColor: solid(COLORS.borderStrong), weight: numD(1) }, selector: { id: 'default' } },
-      { properties: { show: boolLit(true), lineColor: solid(COLORS.frame), weight: numD(1) }, selector: { id: 'selected' } }
-    ]
+    fillCustom: darkTheme
+      ? [
+          { properties: { show: boolLit(true) } },
+          { properties: { show: boolLit(true), fillColor: solid('#283331'), transparency: numD(100) }, selector: { id: 'default' } },
+          { properties: { show: boolLit(true), fillColor: solid('#364340'), transparency: numD(0) }, selector: { id: 'hover' } },
+          { properties: { show: boolLit(true), fillColor: solid('#FFFFFF'), transparency: numD(0) }, selector: { id: 'selection:selected' } }
+        ]
+      : [
+          { properties: { show: boolLit(true), fillColor: defaultFill, transparency: numD(0) }, selector: { id: 'default' } },
+          { properties: { show: boolLit(true), fillColor: solid('#D7DEDC'), transparency: numD(0) }, selector: { id: 'hover' } },
+          { properties: { show: boolLit(true), fillColor: solid(COLORS.frame), transparency: numD(0) }, selector: { id: 'selected' } }
+        ],
+    value: darkTheme
+      ? [
+          {
+            properties: {
+              show: boolLit(true),
+              fontFamily: strLit('Segoe UI Semibold'),
+              fontSize: numD(9.5),
+              bold: boolLit(false),
+              fontColor: solid('#C9D6D3'),
+              horizontalAlignment: strLit('center'),
+              verticalAlignment: strLit('middle')
+            },
+            selector: { id: 'default' }
+          },
+          {
+            properties: {
+              show: boolLit(true),
+              fontColor: solid('#FFFFFF')
+            },
+            selector: { id: 'hover' }
+          },
+          {
+            properties: {
+              show: boolLit(true),
+              fontFamily: strLit('Segoe UI Semibold'),
+              fontSize: numD(9.5),
+              bold: boolLit(true),
+              fontColor: solid('#262E2F'),
+              horizontalAlignment: strLit('center'),
+              verticalAlignment: strLit('middle')
+            },
+            selector: { id: 'selection:selected' }
+          }
+        ]
+      : [
+          {
+            properties: {
+              show: boolLit(true),
+              fontFamily: strLit('Segoe UI Semibold'),
+              fontSize: numD(9.5),
+              fontColor: defaultFont,
+              horizontalAlignment: strLit('center'),
+              verticalAlignment: strLit('middle')
+            },
+            selector: { id: 'default' }
+          },
+          {
+            properties: {
+              show: boolLit(true),
+              fontFamily: strLit('Segoe UI Semibold'),
+              fontSize: numD(9.5),
+              bold: boolLit(true),
+              fontColor: solid('#FFFFFF'),
+              horizontalAlignment: strLit('center'),
+              verticalAlignment: strLit('middle')
+            },
+            selector: { id: 'selected' }
+          }
+        ],
+    outline: darkTheme
+      ? [
+          { properties: { show: boolLit(false) }, selector: { id: 'default' } },
+          { properties: { show: boolLit(false) }, selector: { id: 'selection:selected' } }
+        ]
+      : [
+          { properties: { show: boolLit(true), lineColor: solid(COLORS.borderStrong), weight: numD(1) }, selector: { id: 'default' } },
+          { properties: { show: boolLit(true), lineColor: solid(COLORS.frame), weight: numD(1) }, selector: { id: 'selected' } }
+        ]
   };
   const vco = {
     background: [{ properties: { show: boolLit(Boolean(label)), color: solid(COLORS.surfaceAlt), transparency: numD(0) } }],
@@ -997,6 +1116,8 @@ function buildFilterDrawer({
   buttonHoverHex = COLORS.frameHover,
   buttonFgHex = '#FFFFFF',
   buttonOutlineHex = COLORS.borderStrong,
+  activeFilterCountMeasure = null,
+  roundEdge = 20,
   funnelColor = 'white',
   slicerSpecs,
   zBase = 20000
@@ -1008,7 +1129,7 @@ function buildFilterDrawer({
     (drawerTitle === 'Location Filters' || drawerTitle === 'Detail Table - Open Stores Filters');
   const drawerHidden = !previewOpen;
 
-  // Always-visible sleek 5px-rounded button with Funnel Icon + dynamic (N) active filter count!
+  // Always-visible sleek pill button with Funnel Icon + dynamic (N) active filter count!
   const openBtn = makeActionButton({
     x: buttonPos.x,
     y: buttonPos.y,
@@ -1022,7 +1143,8 @@ function buildFilterDrawer({
     hoverBgHex: buttonHoverHex,
     fgHex: buttonFgHex,
     outlineHex: buttonOutlineHex,
-    roundEdge: 5,
+    activeFilterCountMeasure,
+    roundEdge,
     fontSize: 10,
     showFunnelIcon: true,
     funnelColor,
@@ -1034,7 +1156,7 @@ function buildFilterDrawer({
   const dx = 1364;
   const dy = 16;
   const dw = 540;
-  const dh = 1048;
+  const dh = 1036;
   const colGap = 14;
   const padX = 20;
   const colW = Math.floor((dw - padX * 2 - colGap) / 2);
@@ -1561,326 +1683,142 @@ function makeSimpleCard({
   };
 }
 
-// Museum-grade Deneb (Vega v5) Dumbbell / Range Number-Line Chart
-// Horizontal Min-to-Max range line with end-caps + colored Median diamond + amber Selected Location circle
-// + dashed Mean vertical line + guaranteed stacked 2-line MIN (outside-left) and MAX (outside-right) labels!
+function makeHeaderDivider(x) {
+  return makeShape({ x, y: 20, w: 1, h: 38, z: 1200, fillHex: '#6E827E', showBorder: false, radiusPx: 0 });
+}
+
+function makeSegmentedTrack(x, w = 328) {
+  return makeShape({
+    x,
+    y: 18,
+    w,
+    h: 42,
+    z: 2400,
+    fillHex: '#283331',
+    showBorder: true,
+    borderHex: '#5B6C68',
+    borderWeight: 1,
+    radiusPx: 20
+  });
+}
+
+function makeHeaderMetricsGuide(x, w = 88) {
+  const chipBg = makeShape({
+    x,
+    y: 19,
+    w,
+    h: 40,
+    z: 2900,
+    fillHex: '#FFFFFF',
+    fillTransparency: 92,
+    borderHex: '#6E827E',
+    borderWeight: 0.75,
+    showBorder: true,
+    radiusPx: 20
+  });
+  const chipCard = makeSimpleCard({
+    x,
+    y: 19,
+    w,
+    h: 40,
+    z: 3000,
+    measureName: 'Metrics Guide Badge',
+    fontSize: 9.5,
+    bold: false,
+    fontColor: '#E6EEEC',
+    align: 'center',
+    frameless: true,
+    reportTooltipPageId: PAGE_IDS.tooltipInfo
+  });
+  return [chipBg, chipCard];
+}
+
+function makeAuthorFooterButton() {
+  return makeActionButton({
+    x: 1614,
+    y: 1054,
+    w: 274,
+    h: 24,
+    z: 3200,
+    label: 'Created by Damian Kasperski  ·  LinkedIn',
+    actionType: 'WebUrl',
+    webUrl: 'https://www.linkedin.com/in/damian-kasperski-2b4ba0177/',
+    bgHex: COLORS.frameDark,
+    hoverBgHex: '#364340',
+    defaultFillTransparency: 100,
+    fgHex: '#C9D6D3',
+    hoverFgHex: '#FFFFFF',
+    outlineHex: null,
+    roundEdge: 12,
+    fontSize: 8.5,
+    customIconFile: ICON_FILES.linkedinMark,
+    iconSize: 13,
+    tooltip: 'Open my LinkedIn profile'
+  });
+}
+
+// Native DAX SVG Dumbbell / Range Number-Line Chart inside New Card (`cardVisual`)
+// Eliminates 4 heavy Deneb/Vega iframes on Executive One-Pager for near-instant Page 2 load while preserving exact vector fidelity!
 function makeDumbbellRangeChart({ x, y, w, h, z = 1600, prefix, peerColor, altText }) {
-  const mMin = `${prefix} Min Rent`;
-  const mMax = `${prefix} Max Rent`;
-  const mAvg = `${prefix} Avg Rent`;
-  const mMed = `${prefix} Median Rent`;
-  const mBench = 'Benchmark Location Rent';
-
-  const vegaSpec = {
-    $schema: 'https://vega.github.io/schema/vega/v5.json',
-    autosize: { type: 'fit', contains: 'padding' },
-    background: 'transparent',
-    padding: { left: 10, right: 12, top: 4, bottom: 14 },
-    data: [
-      { name: 'dataset' },
-      {
-        name: 'stats',
-        source: 'dataset',
-        transform: [
-          { type: 'filter', expr: 'isValid(datum.MinVal) && isValid(datum.MaxVal)' },
-          { type: 'formula', expr: "datum.rentVariant === 'Total Monthly Rent'", as: 'isTotal' },
-          {
-            type: 'formula',
-            expr: 'max(datum.MaxVal, isValid(datum.BenchVal) ? datum.BenchVal : datum.MaxVal)',
-            as: 'hiVal'
-          },
-          { type: 'formula', expr: 'datum.hiVal * 1.24', as: 'xDomMax' },
-          {
-            type: 'formula',
-            expr: "datum.isTotal ? format(datum.MinVal, ',.0f') : format(datum.MinVal, ',.2f')",
-            as: 'minText'
-          },
-          {
-            type: 'formula',
-            expr: "datum.isTotal ? format(datum.MaxVal, ',.0f') : format(datum.MaxVal, ',.2f')",
-            as: 'maxText'
-          },
-          {
-            type: 'formula',
-            expr: "isValid(datum.MinLbl) ? datum.MinLbl : 'MIN'",
-            as: 'minCap'
-          },
-          {
-            type: 'formula',
-            expr: "isValid(datum.MaxLbl) ? datum.MaxLbl : 'MAX'",
-            as: 'maxCap'
-          }
-        ]
-      }
-    ],
-    scales: [
-      {
-        name: 'xScale',
-        type: 'linear',
-        range: 'width',
-        zero: true,
-        nice: true,
-        domain: { signal: "data('stats').length ? [0, data('stats')[0].xDomMax] : [0, 1]" }
-      }
-    ],
-    axes: [
-      {
-        orient: 'bottom',
-        scale: 'xScale',
-        domain: false,
-        ticks: false,
-        tickCount: 5,
-        grid: true,
-        gridColor: '#D7DEDC',
-        gridDash: [2, 3],
-        labelColor: '#626E2C',
-        labelFont: 'Segoe UI',
-        labelFontSize: 9.5,
-        labelPadding: 4,
-        encode: {
-          labels: { update: { text: { signal: "data('stats').length ? format(datum.value, ',.0f') : ''" }, fill: { value: '#626E6C' } } },
-          grid: { update: { opacity: { signal: "data('stats').length ? 1 : 0" } } }
-        },
-        title: {
-          signal:
-            "data('stats').length > 0 && isValid(data('stats')[0].AxisTitle) ? data('stats')[0].AxisTitle : 'Rent (PLN / m²)'"
-        },
-        titleColor: '#262E2F',
-        titleFont: 'Segoe UI Semibold',
-        titleFontSize: 10,
-        titlePadding: 4
-      }
-    ],
-    marks: [
-      {
-        type: 'text',
-        interactive: false,
-        encode: {
-          update: {
-            x: { signal: 'width / 2' },
-            y: { signal: 'height / 2' },
-            align: { value: 'center' },
-            baseline: { value: 'middle' },
-            text: { signal: "data('stats').length ? '' : 'No peers match these filters'" },
-            font: { value: 'Segoe UI' },
-            fontSize: { value: 11 },
-            fill: { value: COLORS.textSecondary }
-          }
-        }
-      },
-      // Vertical dashed Mean reference line
-      {
-        type: 'rule',
-        interactive: false,
-        from: { data: 'stats' },
-        encode: {
-          update: {
-            x: { scale: 'xScale', field: 'MeanVal' },
-            y: { value: 4 },
-            y2: { signal: 'height - 4' },
-            stroke: { value: '#334155' },
-            strokeWidth: { value: 1.4 },
-            strokeDash: { value: [4, 3] }
-          }
-        }
-      },
-      // Horizontal Min-Max range line
-      {
-        type: 'rule',
-        interactive: false,
-        from: { data: 'stats' },
-        encode: {
-          update: {
-            x: { scale: 'xScale', field: 'MinVal' },
-            x2: { scale: 'xScale', field: 'MaxVal' },
-            y: { signal: 'height * 0.50' },
-            stroke: { value: peerColor },
-            strokeWidth: { value: 2.5 }
-          }
-        }
-      },
-      // Min left vertical cap
-      {
-        type: 'rule',
-        interactive: false,
-        from: { data: 'stats' },
-        encode: {
-          update: {
-            x: { scale: 'xScale', field: 'MinVal' },
-            y: { signal: 'height * 0.50 - 7' },
-            y2: { signal: 'height * 0.50 + 7' },
-            stroke: { value: peerColor },
-            strokeWidth: { value: 2.5 }
-          }
-        }
-      },
-      // Max right vertical cap
-      {
-        type: 'rule',
-        interactive: false,
-        from: { data: 'stats' },
-        encode: {
-          update: {
-            x: { scale: 'xScale', field: 'MaxVal' },
-            y: { signal: 'height * 0.50 - 7' },
-            y2: { signal: 'height * 0.50 + 7' },
-            stroke: { value: peerColor },
-            strokeWidth: { value: 2.5 }
-          }
-        }
-      },
-      // Median diamond marker
-      {
-        type: 'symbol',
-        from: { data: 'stats' },
-        encode: {
-          update: {
-            x: { scale: 'xScale', field: 'MedianVal' },
-            y: { signal: 'height * 0.50' },
-            shape: { value: 'diamond' },
-            size: { value: 145 },
-            fill: { value: peerColor },
-            stroke: { value: '#0F172A' },
-            strokeWidth: { value: 1.2 },
-            tooltip: {
-              signal:
-                "{'Median': datum.isTotal ? format(datum.MedianVal, ',.0f') : format(datum.MedianVal, ',.2f'), 'Mean': datum.isTotal ? format(datum.MeanVal, ',.0f') : format(datum.MeanVal, ',.2f'), 'Min': datum.minText, 'Max': datum.maxText}"
-            }
-          }
-        }
-      },
-      // Selected location amber circle marker
-      {
-        type: 'symbol',
-        from: { data: 'stats' },
-        encode: {
-          update: {
-            x: { scale: 'xScale', field: 'BenchVal' },
-            y: { signal: 'height * 0.50' },
-            shape: { value: 'circle' },
-            size: { value: 135 },
-            fill: { value: COLORS.benchmark },
-            stroke: { value: '#0F172A' },
-            strokeWidth: { value: 1.2 },
-            fillOpacity: [{ test: 'isValid(datum.BenchVal)', value: 1 }, { value: 0 }],
-            strokeOpacity: [{ test: 'isValid(datum.BenchVal)', value: 1 }, { value: 0 }],
-            tooltip: {
-              signal:
-                "isValid(datum.BenchVal) ? {'Selected Site': datum.isTotal ? format(datum.BenchVal, ',.0f') : format(datum.BenchVal, ',.2f')} : null"
-            }
-          }
-        }
-      },
-      // MIN numeric value (outside-left of Min cap, top line)
-      {
-        type: 'text',
-        interactive: false,
-        from: { data: 'stats' },
-        encode: {
-          update: {
-            x: { signal: "max(24, scale('xScale', datum.MinVal) - 26)" },
-            y: { signal: 'height * 0.50 - 2' },
-            align: { value: 'center' },
-            baseline: { value: 'bottom' },
-            font: { value: 'Segoe UI Semibold' },
-            fontSize: { value: 10.5 },
-            fill: { value: COLORS.textPrimary },
-            text: { field: 'minText' }
-          }
-        }
-      },
-      // "MIN" caption directly beneath MIN numeric value
-      {
-        type: 'text',
-        interactive: false,
-        from: { data: 'stats' },
-        encode: {
-          update: {
-            x: { signal: "max(24, scale('xScale', datum.MinVal) - 26)" },
-            y: { signal: 'height * 0.50 + 2' },
-            align: { value: 'center' },
-            baseline: { value: 'top' },
-            font: { value: 'Segoe UI' },
-            fontSize: { value: 9.5 },
-            fill: { value: COLORS.textSecondary },
-            text: { field: 'minCap' }
-          }
-        }
-      },
-      // MAX numeric value (outside-right of Max cap, top line)
-      {
-        type: 'text',
-        interactive: false,
-        from: { data: 'stats' },
-        encode: {
-          update: {
-            x: { signal: "min(width - 24, scale('xScale', datum.MaxVal) + 26)" },
-            y: { signal: 'height * 0.50 - 2' },
-            align: { value: 'center' },
-            baseline: { value: 'bottom' },
-            font: { value: 'Segoe UI Semibold' },
-            fontSize: { value: 10.5 },
-            fill: { value: COLORS.textPrimary },
-            text: { field: 'maxText' }
-          }
-        }
-      },
-      // "MAX" caption directly beneath MAX numeric value
-      {
-        type: 'text',
-        interactive: false,
-        from: { data: 'stats' },
-        encode: {
-          update: {
-            x: { signal: "min(width - 24, scale('xScale', datum.MaxVal) + 26)" },
-            y: { signal: 'height * 0.50 + 2' },
-            align: { value: 'center' },
-            baseline: { value: 'top' },
-            font: { value: 'Segoe UI' },
-            fontSize: { value: 9.5 },
-            fill: { value: COLORS.textSecondary },
-            text: { field: 'maxCap' }
-          }
-        }
-      }
-    ]
-  };
-
+  const svgMeasure = `${prefix} Dumbbell SVG`;
+  const triggerMeasure = `${prefix} Avg Rent`;
   return {
     $schema: SCHEMAS.visual,
     name: vId(),
     position: { x, y, z, width: w, height: h, tabOrder: z },
     visual: {
-      visualType: DENEB_GUID,
+      visualType: 'cardVisual',
       query: {
         queryState: {
-          dataset: {
-            projections: [
-              measField(mMin, '_Measures', 'MinVal'),
-              measField(mMax, '_Measures', 'MaxVal'),
-              measField(mAvg, '_Measures', 'MeanVal'),
-              measField(mMed, '_Measures', 'MedianVal'),
-              measField(mBench, '_Measures', 'BenchVal'),
-              measField('Active Rent Axis Label', '_Measures', 'AxisTitle'),
-              measField('Min End Label', '_Measures', 'MinLbl'),
-              measField('Max End Label', '_Measures', 'MaxLbl'),
-              measField('Active Rent Variant', '_Measures', 'rentVariant')
-            ]
+          Data: {
+            projections: [measField(triggerMeasure, '_Measures', `${prefix} Mean`)]
           }
         }
       },
       objects: {
-        vega: [
+        value: [
           {
             properties: {
-              provider: strLit('vega'),
-              renderMode: strLit('svg'),
-              jsonSpec: strLit(JSON.stringify(vegaSpec)),
-              jsonConfig: strLit('{}'),
-              enableContextMenu: boolLit(true),
-              enableSelection: boolLit(false),
-              enableTooltips: boolLit(true)
-            }
+              show: boolLit(false),
+              transparency: numD(100),
+              showBlankAs: strLit('')
+            },
+            selector: { id: 'default' }
+          }
+        ],
+        label: [{ properties: { show: boolLit(false) }, selector: { id: 'default' } }],
+        divider: [{ properties: { show: boolLit(false) }, selector: { id: 'default' } }],
+        outline: [{ properties: { show: boolLit(false) }, selector: { id: 'default' } }],
+        fillCustom: [{ properties: { show: boolLit(false) } }],
+        padding: [{ properties: { paddingUniform: numD(0) }, selector: { id: 'default' } }],
+        layout: [
+          {
+            properties: {
+              paddingUniform: numD(0),
+              leftOuterMargin: numL(0),
+              rightOuterMargin: numL(0),
+              topOuterMargin: numL(0),
+              bottomOuterMargin: numL(0),
+              alignment: strLit('middle')
+            },
+            selector: { id: 'default' }
+          }
+        ],
+        image: [
+          {
+            properties: {
+              show: boolLit(true),
+              imageType: strLit('imageUrl'),
+              imageUrl: { expr: measRef(svgMeasure) },
+              position: strLit('Top'),
+              fit: strLit('Fit'),
+              fixedSize: boolLit(true),
+              size: numL(h),
+              padding: numL(0),
+              verticalAlignment: strLit('middle'),
+              horizontalAlignment: strLit('center')
+            },
+            selector: { id: 'default' }
           }
         ]
       },
@@ -1889,7 +1827,7 @@ function makeDumbbellRangeChart({ x, y, w, h, z = 1600, prefix, peerColor, altTe
         subTitle: [{ properties: { show: boolLit(false) } }],
         background: [{ properties: { show: boolLit(false) } }],
         border: [{ properties: { show: boolLit(false) } }],
-        padding: [{ properties: { top: numD(0), bottom: numD(0), left: numD(4), right: numD(4) } }],
+        padding: [{ properties: { top: numD(0), bottom: numD(0), left: numD(0), right: numD(0) } }],
         general: [{ properties: { altText: strLit(altText) } }]
       },
       drillFilterOtherVisuals: true
@@ -1936,7 +1874,12 @@ function makeDenebHistogramVisual({
         source: 'dataset',
         transform: [
           { type: 'filter', expr: 'isValid(datum.binLow) && isValid(datum.binHigh)' },
-          { type: 'formula', expr: '(datum.binLow + datum.binHigh) / 2', as: 'binMid' }
+          { type: 'formula', expr: '(datum.binLow + datum.binHigh) / 2', as: 'binMid' },
+          {
+            type: 'formula',
+            expr: "datum.rentVariant === 'Total Monthly Rent' ? (datum.binLow === datum.binHigh ? format(datum.binLow, ',.0f') : format(datum.binLow, ',.0f') + ' - ' + format(datum.binHigh, ',.0f')) : (datum.binLow === datum.binHigh ? format(datum.binLow, ',.1f') : format(datum.binLow, ',.1f') + ' - ' + format(datum.binHigh, ',.1f'))",
+            as: 'binLabel'
+          }
         ]
       },
       {
@@ -2145,7 +2088,7 @@ function makeDenebHistogramVisual({
             cursor: { value: 'pointer' },
             tooltip: {
               signal:
-                "isValid(datum.binLow) && isValid(datum.peerCount) && datum.peerCount > 0 ? {'Rent Range': datum.binLabel, 'Locations in Bin': format(datum.peerCount, ',.0f'), 'Bin Avg Rent': datum.rentVariant === 'Total Monthly Rent' ? format(datum.avgRent, ',.0f') : format(datum.avgRent, ',.2f'), 'Cohort Mean': datum.rentVariant === 'Total Monthly Rent' ? format(datum.meanRent, ',.0f') : format(datum.meanRent, ',.2f'), 'Selected Site': isValid(datum.benchVal) ? (datum.rentVariant === 'Total Monthly Rent' ? format(datum.benchVal, ',.0f') : format(datum.benchVal, ',.2f')) : '-', 'Drillthrough': 'Right-click bar -> Drill through to Detail Table'} : null"
+                "isValid(datum.binLow) && isValid(datum.peerCount) && datum.peerCount > 0 ? {'Rent Range': datum.rentVariant === 'Total Monthly Rent' ? (datum.binLow === datum.binHigh ? format(datum.binLow, ',.0f') : format(datum.binLow, ',.0f') + ' - ' + format(datum.binHigh, ',.0f')) : (datum.binLow === datum.binHigh ? format(datum.binLow, ',.1f') : format(datum.binLow, ',.1f') + ' - ' + format(datum.binHigh, ',.1f')), 'Locations in Bin': format(datum.peerCount, ',.0f'), 'Bin Avg Rent': datum.rentVariant === 'Total Monthly Rent' ? format(datum.avgRent, ',.0f') : format(datum.avgRent, ',.2f'), 'Cohort Mean': datum.rentVariant === 'Total Monthly Rent' ? format(datum.meanRent, ',.0f') : format(datum.meanRent, ',.2f'), 'Selected Site': isValid(datum.benchVal) ? (datum.rentVariant === 'Total Monthly Rent' ? format(datum.benchVal, ',.0f') : format(datum.benchVal, ',.2f')) : '-', 'Drillthrough': 'Right-click bar -> Drill through to Detail Table'} : null"
             }
           }
         }
@@ -2271,7 +2214,6 @@ function makeDenebHistogramVisual({
               measField(`${prefix} Hist Bin Count`, '_Measures', 'peerCount'),
               measField(`${prefix} Hist Bin Low`, '_Measures', 'binLow'),
               measField(`${prefix} Hist Bin High`, '_Measures', 'binHigh'),
-              measField(`${prefix} Hist Bin Label`, '_Measures', 'binLabel'),
               measField(`${prefix} Hist Bin Mean`, '_Measures', 'avgRent'),
               measField(`${prefix} Avg Rent`, '_Measures', 'meanRent'),
               measField('Benchmark Location Rent', '_Measures', 'benchVal'),
@@ -2983,11 +2925,13 @@ const selectorLocDrawer = buildFilterDrawer({
   drawerTitle: 'Location Filters',
   drawerSubtitle: 'Filter candidate retail sites by geography, format, manager, status, or Location ID',
   accentHex: COLORS.frame,
-  buttonPos: { x: 1650, y: 18, w: 238, h: 42 },
+  buttonPos: { x: 1568, y: 18, w: 220, h: 42 },
   buttonBgHex: COLORS.frameDark,
-  buttonHoverHex: COLORS.frameHover,
+  buttonHoverHex: '#2B3634',
   buttonFgHex: '#FFFFFF',
-  buttonOutlineHex: COLORS.borderStrong,
+  buttonOutlineHex: '#6E827E',
+  activeFilterCountMeasure: 'Location Filter Count',
+  roundEdge: 20,
   funnelColor: 'white',
   zBase: 20000,
   slicerSpecs: [
@@ -3012,6 +2956,7 @@ const selectorPeerDrawer = buildFilterDrawer({
   buttonHoverHex: '#E5E7E6',
   buttonFgHex: COLORS.textPrimary,
   buttonOutlineHex: COLORS.frame,
+  roundEdge: 5,
   funnelColor: 'sage',
   zBase: 22000,
   slicerSpecs: [
@@ -3175,17 +3120,17 @@ const selectorFilterTargets = [...selectorLocDrawer.slicerStatusIds, ...selector
 writePage({
   id: PAGE_IDS.selector,
   displayName: 'Location Selector',
-  bgImageFile: ICON_FILES.bgNotchedStandard,
+  bgImageFile: ICON_FILES.bgTopBar,
   visualInteractions: selectorTableIds.flatMap((source) =>
     selectorFilterTargets.map((target) => ({ source, target, type: 'NoFilter' }))
   ),
   visuals: [
-    // Top-left dark sage notch: Crisp white brand mark
+    // Full-bleed dark sage top bar: Brand mark + subtle divider + crisp white page title & subtitle
     makeTextbox({
       x: 32,
       y: 16,
-      w: 244,
-      h: 48,
+      w: 186,
+      h: 46,
       title: 'METROFRESH',
       subtitle: 'Rent Intelligence',
       titleSize: '18px',
@@ -3193,34 +3138,22 @@ writePage({
       titleColor: '#FFFFFF',
       subtitleColor: '#D7DEDC'
     }),
-    // Top-center rising light tab: Clean Page Title & Subtitle
+    makeHeaderDivider(232),
     makeTextbox({
-      x: 324,
-      y: 20,
-      w: 1080,
-      h: 52,
+      x: 252,
+      y: 15,
+      w: 780,
+      h: 48,
       title: 'MetroFresh Express - Rent Benchmark',
       subtitle: 'Click a candidate location row below to unlock Executive One-Pager and peer previews',
-      titleSize: '19px',
-      subtitleSize: '10.5px'
+      titleSize: '18px',
+      subtitleSize: '10px',
+      titleColor: '#FFFFFF',
+      subtitleColor: '#D7DEDC'
     }),
-    // Top-right dark sage notch: Metrics Guide hover pill + Location Filters (N) pill button
-    makeSimpleCard({
-      x: 1480,
-      y: 18,
-      w: 158,
-      h: 42,
-      z: 3000,
-      measureName: 'Metrics Guide Badge',
-      fontSize: 10,
-      bold: true,
-      fontColor: '#FFFFFF',
-      align: 'center',
-      bgHex: COLORS.frameDark,
-      borderHex: COLORS.borderStrong,
-      reportTooltipPageId: PAGE_IDS.tooltipInfo
-    }),
+    // Right dark header toolbar: Location Filters (N) tool pill + subtle Guide chip
     selectorLocDrawer.openBtn,
+    ...makeHeaderMetricsGuide(1800, 88),
 
     // Main Candidate Retail Locations Directory (y=94..494, h=400)
     selectorDirTable,
@@ -3251,6 +3184,9 @@ writePage({
     previewSimilarTbl,
     previewListingsTbl,
     previewProjectsTbl,
+
+    // Bottom-rail author attribution & clickable LinkedIn watermark
+    makeAuthorFooterButton(),
 
     // Collapsible Slide-Over Filter Drawers (hidden by default!)
     ...selectorLocDrawer.panelVisuals,
@@ -3292,11 +3228,13 @@ const onePagerDrawer = buildFilterDrawer({
   drawerTitle: 'Benchmark Filters',
   drawerSubtitle: 'Adjust peer radius, store age, sales area, zone, and rent source',
   accentHex: COLORS.frame,
-  buttonPos: { x: 1480, y: 18, w: 204, h: 42 },
+  buttonPos: { x: 1636, y: 18, w: 152, h: 42 },
   buttonBgHex: COLORS.frameDark,
-  buttonHoverHex: COLORS.frameHover,
+  buttonHoverHex: '#2B3634',
   buttonFgHex: '#FFFFFF',
-  buttonOutlineHex: COLORS.borderStrong,
+  buttonOutlineHex: '#6E827E',
+  activeFilterCountMeasure: 'Active Workspace Peer Filter Count',
+  roundEdge: 20,
   funnelColor: 'white',
   zBase: 20000,
   slicerSpecs: [
@@ -3312,93 +3250,71 @@ const onePagerDrawer = buildFilterDrawer({
 });
 page2Drawers.push(onePagerDrawer);
 
-// Shared persistent Rent Metric toggle (always visible across all 9 views on Page 2; never locked by Drillthrough!)
+// Shared persistent Rent Metric segmented pill track + Guide chip (always visible across all 9 views on Page 2!)
+const page2RentTrack = makeSegmentedTrack(1296, 328);
 const page2RentToggle = makeButtonSlicer({
-  x: 1068,
+  x: 1300,
   y: 22,
-  w: 368,
-  h: 44,
+  w: 320,
+  h: 34,
   z: 2500,
   entity: 'DimRentVariant',
   column: 'RentVariant',
   syncGroup: 'Sync_RentVariant',
-  strictSingleSelect: true
+  strictSingleSelect: true,
+  darkTheme: true
 });
+const page2GuideChip = makeHeaderMetricsGuide(1800, 88);
 
 const onePagerPanels = [
-  { x: 32, prefix: 'Open Stores', binTable: 'DimOpenHistBin', benchKey: 'benchOpen', btnLabel: 'Open Stores Deep Dive ->', color: COLORS.open, fgColor: COLORS.openFg, icon: ICON_FILES.openStores, legend: ICON_FILES.legendOpen, yAxisTitle: 'Open Stores' },
-  { x: 496, prefix: 'Similar Stores', binTable: 'DimSimilarHistBin', benchKey: 'benchSimilar', btnLabel: 'Similar Stores Deep Dive ->', color: COLORS.similar, fgColor: COLORS.similarFg, icon: ICON_FILES.similarStores, legend: ICON_FILES.legendSimilar, yAxisTitle: 'Similar Stores' },
-  { x: 960, prefix: 'Listings', binTable: 'DimListingsHistBin', benchKey: 'benchListings', btnLabel: 'Market Listings Deep Dive ->', color: COLORS.listings, fgColor: COLORS.listingsFg, icon: ICON_FILES.marketListings, legend: ICON_FILES.legendListings, yAxisTitle: 'Listings' },
-  { x: 1424, prefix: 'Projects', binTable: 'DimProjectsHistBin', benchKey: 'benchProjects', btnLabel: 'Approved Projects Deep Dive ->', color: COLORS.projects, fgColor: COLORS.projectsFg, icon: ICON_FILES.approvedProjects, legend: ICON_FILES.legendProjects, yAxisTitle: 'Projects' }
+  { x: 32, prefix: 'Open Stores', binTable: 'DimOpenHistBin', benchKey: 'benchOpen', btnLabel: 'Open Stores Deep Dive →', color: COLORS.open, fgColor: COLORS.openFg, icon: ICON_FILES.openStores, legend: ICON_FILES.legendOpen, yAxisTitle: 'Open Stores' },
+  { x: 496, prefix: 'Similar Stores', binTable: 'DimSimilarHistBin', benchKey: 'benchSimilar', btnLabel: 'Similar Stores Deep Dive →', color: COLORS.similar, fgColor: COLORS.similarFg, icon: ICON_FILES.similarStores, legend: ICON_FILES.legendSimilar, yAxisTitle: 'Similar Stores' },
+  { x: 960, prefix: 'Listings', binTable: 'DimListingsHistBin', benchKey: 'benchListings', btnLabel: 'Market Listings Deep Dive →', color: COLORS.listings, fgColor: COLORS.listingsFg, icon: ICON_FILES.marketListings, legend: ICON_FILES.legendListings, yAxisTitle: 'Listings' },
+  { x: 1424, prefix: 'Projects', binTable: 'DimProjectsHistBin', benchKey: 'benchProjects', btnLabel: 'Approved Projects Deep Dive →', color: COLORS.projects, fgColor: COLORS.projectsFg, icon: ICON_FILES.approvedProjects, legend: ICON_FILES.legendProjects, yAxisTitle: 'Projects' }
 ];
 
 const onePagerVisuals = [
-  // Top-left dark sage notch: Back to Location Selector + Executive One-Pager label
+  // Full-bleed dark sage top bar: Ghost Back + divider + Executive title & dynamic status + view Filters pill
   makeActionButton({
     x: 28,
-    y: 18,
-    w: 112,
-    h: 42,
+    y: 19,
+    w: 96,
+    h: 40,
     label: '← Back',
     actionType: 'Back',
     bgHex: COLORS.frameDark,
-    hoverBgHex: COLORS.frameHover,
-    outlineHex: COLORS.borderStrong,
-    roundEdge: 5,
+    hoverBgHex: COLORS.frameDark,
+    defaultFillTransparency: 100,
+    fgHex: '#E6EEEC',
+    outlineHex: null,
+    roundEdge: 20,
     fontSize: 10,
     tooltip: 'Return to Location Selector'
   }),
+  makeHeaderDivider(136),
   makeTextbox({
     x: 152,
-    y: 22,
-    w: 134,
-    h: 38,
-    title: 'One-Pager',
-    subtitle: '4 Peer Cohorts',
-    titleSize: '13px',
-    subtitleSize: '9.5px',
-    titleColor: '#FFFFFF',
-    subtitleColor: '#D7DEDC'
-  }),
-
-  // Top-center rising light tab: Clean Executive Title + Active Metric/Source Status
-  makeTextbox({
-    x: 324,
     y: 14,
-    w: 730,
-    h: 30,
+    w: 908,
+    h: 28,
     title: 'Executive Rent Benchmark One-Pager',
-    titleSize: '17px'
+    titleSize: '17.5px',
+    titleColor: '#FFFFFF'
   }),
   makeSimpleCard({
-    x: 324,
-    y: 44,
-    w: 730,
-    h: 24,
+    x: 152,
+    y: 43,
+    w: 908,
+    h: 22,
     z: 1600,
     measureName: 'Active Metric Status Operating',
     fontSize: 9.5,
     bold: false,
-    fontColor: COLORS.frame,
+    fontColor: '#D7DEDC',
     align: 'left',
     frameless: true
   }),
-
-  // Top-right dark sage notch: Filters (N) pill button + MetroFresh brand mark
   onePagerDrawer.openBtn,
-  makeTextbox({
-    x: 1700,
-    y: 18,
-    w: 188,
-    h: 44,
-    title: 'METROFRESH',
-    subtitle: 'Rent Benchmark',
-    titleSize: '15px',
-    subtitleSize: '9.5px',
-    titleColor: '#FFFFFF',
-    subtitleColor: '#D7DEDC',
-    align: 'right'
-  }),
 
   // Selected Location 1-Row Summary Bar with warm amber highlight on Benchmark Rent (y=90..170)
   makeTable({
@@ -3724,11 +3640,13 @@ for (const cfg of benchmarkConfigs) {
     drawerTitle: `${cfg.displayName} Filters`,
     drawerSubtitle: 'Refine peer scope, area, and urban zone filters',
     accentHex: COLORS.frame,
-    buttonPos: { x: 1480, y: 18, w: 184, h: 42 },
+    buttonPos: { x: 1636, y: 18, w: 152, h: 42 },
     buttonBgHex: COLORS.frameDark,
-    buttonHoverHex: COLORS.frameHover,
+    buttonHoverHex: '#2B3634',
     buttonFgHex: '#FFFFFF',
-    buttonOutlineHex: COLORS.borderStrong,
+    buttonOutlineHex: '#6E827E',
+    activeFilterCountMeasure: `${p} Peer Filter Count`,
+    roundEdge: 20,
     funnelColor: 'white',
     zBase: 20000,
     slicerSpecs: cfg.slicerSpecs
@@ -3736,76 +3654,66 @@ for (const cfg of benchmarkConfigs) {
   page2Drawers.push(benchDrawer);
 
   const visuals = [
-    // Top-left dark sage notch: 1-Click Bookmark back to Executive One-Pager + cohort badge
+    // Full-bleed dark sage top bar: Ghost 1-Click Bookmark back to Executive One-Pager + divider + title & status
     makeActionButton({
       x: 28,
-      y: 18,
-      w: 112,
-      h: 42,
+      y: 19,
+      w: 118,
+      h: 40,
       label: '← One-Pager',
       actionType: 'Bookmark',
       bookmarkId: VIEW_BMS.onePager,
       bgHex: COLORS.frameDark,
-      hoverBgHex: COLORS.frameHover,
-      outlineHex: COLORS.borderStrong,
-      roundEdge: 5,
-      fontSize: 9.5,
+      hoverBgHex: COLORS.frameDark,
+      defaultFillTransparency: 100,
+      fgHex: '#E6EEEC',
+      outlineHex: null,
+      roundEdge: 20,
+      fontSize: 10,
       tooltip: 'Return to Executive One-Pager for this location'
     }),
+    makeHeaderDivider(158),
     makeTextbox({
-      x: 152,
-      y: 22,
-      w: 134,
-      h: 38,
-      title: cfg.shortBadge,
-      subtitle: 'Deep Dive',
-      titleSize: '13px',
-      subtitleSize: '9.5px',
-      titleColor: '#FFFFFF',
-      subtitleColor: '#D7DEDC'
-    }),
-
-    // Top-center rising light tab: Clean Page Title + Dynamic Active Metric/Source Status (shares persistent page2RentToggle!)
-    makeTextbox({
-      x: 324,
+      x: 174,
       y: 14,
-      w: 730,
-      h: 30,
+      w: 886,
+      h: 28,
       title: cfg.title,
-      titleSize: '17px'
+      titleSize: '17.5px',
+      titleColor: '#FFFFFF'
     }),
     makeSimpleCard({
-      x: 324,
-      y: 44,
-      w: 730,
-      h: 24,
+      x: 174,
+      y: 43,
+      w: 886,
+      h: 22,
       z: 1600,
       measureName: p === 'Projects' ? 'Active Metric Status Projects' : p === 'Listings' ? 'Active Metric Status Listings' : 'Active Metric Status Operating',
       fontSize: 9.5,
       bold: false,
-      fontColor: COLORS.frame,
+      fontColor: '#D7DEDC',
       align: 'left',
       frameless: true
     }),
 
-    // Top-right dark sage notch: Filters (N) + 1-Click Bookmark Full Data Table button (preserves exact LOC-xxxxx!)
-    benchDrawer.openBtn,
+    // Top-right toolbar: Solid cohort pill CTA (Full Data Table ->), shared Rent Toggle, Filters pill, shared Guide chip
     makeActionButton({
-      x: 1680,
+      x: 1096,
       y: 18,
-      w: 208,
+      w: 188,
       h: 42,
-      label: 'Full Data Table ->',
+      label: 'Full Data Table →',
       actionType: 'Bookmark',
       bookmarkId: VIEW_BMS[keys.tableKey],
       bgHex: cfg.color,
       hoverBgHex: COLORS.frameHover,
       fgHex: cfg.fgColor,
-      outlineHex: '#D7DEDC',
-      roundEdge: 5,
+      outlineHex: null,
+      roundEdge: 20,
       fontSize: 10,
       tooltip: `Open full peer table for ${cfg.displayName} (or right-click any Deneb histogram bar -> Drill through to inspect exact locations in that bin)`
     }),
+    benchDrawer.openBtn,
 
     // Row 2: 5 Zero-Clipping KPI Cards (y=90..208, h=118! Bin-aware on left-click histogram bar selection!)
     makeSimpleCard({
@@ -4146,38 +4054,27 @@ const DETAIL_VIEW_KEYS = {
   [PAGE_IDS.tableProjects]: { benchKey: 'benchProjects', tableKey: 'tableProjects' }
 };
 
-function buildDetailBodyVisuals(d, p, openBtn = null) {
+function buildDetailBodyVisuals(d, p, openBtn = null, headerLeftX = 162, headerWidth = 940) {
   return [
     makeTextbox({
-      x: 152,
-      y: 22,
-      w: 134,
-      h: 38,
-      title: d.shortBadge,
-      subtitle: openBtn ? 'Detail Table' : 'Histogram Bin',
-      titleSize: '13px',
-      subtitleSize: '9.5px',
-      titleColor: '#FFFFFF',
-      subtitleColor: '#D7DEDC'
-    }),
-    makeTextbox({
-      x: 324,
+      x: headerLeftX,
       y: 14,
-      w: 730,
-      h: 30,
+      w: headerWidth,
+      h: 28,
       title: d.title,
-      titleSize: '17px'
+      titleSize: '17.5px',
+      titleColor: '#FFFFFF'
     }),
     makeSimpleCard({
-      x: 324,
-      y: 44,
-      w: 730,
-      h: 24,
+      x: headerLeftX,
+      y: 43,
+      w: headerWidth,
+      h: 22,
       z: 1600,
       measureName: `${p} Detail Status Subtitle`,
       fontSize: 9.5,
       bold: false,
-      fontColor: COLORS.frame,
+      fontColor: '#D7DEDC',
       align: 'left',
       frameless: true
     }),
@@ -4219,11 +4116,13 @@ for (const d of detailConfigs) {
     drawerTitle: `${d.displayName} Filters`,
     drawerSubtitle: 'Refine row-level peer table records',
     accentHex: COLORS.frame,
-    buttonPos: { x: 1684, y: 18, w: 204, h: 42 },
+    buttonPos: { x: 1636, y: 18, w: 152, h: 42 },
     buttonBgHex: COLORS.frameDark,
-    buttonHoverHex: COLORS.frameHover,
+    buttonHoverHex: '#2B3634',
     buttonFgHex: '#FFFFFF',
-    buttonOutlineHex: COLORS.borderStrong,
+    buttonOutlineHex: '#6E827E',
+    activeFilterCountMeasure: `${p} Peer Filter Count`,
+    roundEdge: 20,
     funnelColor: 'white',
     zBase: 20000,
     slicerSpecs: d.slicers
@@ -4233,20 +4132,23 @@ for (const d of detailConfigs) {
   const page2TblVisuals = [
     makeActionButton({
       x: 28,
-      y: 18,
-      w: 112,
-      h: 42,
+      y: 19,
+      w: 118,
+      h: 40,
       label: '← Benchmark',
       actionType: 'Bookmark',
       bookmarkId: VIEW_BMS[keys.benchKey],
       bgHex: COLORS.frameDark,
-      hoverBgHex: COLORS.frameHover,
-      outlineHex: COLORS.borderStrong,
-      roundEdge: 5,
-      fontSize: 9.5,
+      hoverBgHex: COLORS.frameDark,
+      defaultFillTransparency: 100,
+      fgHex: '#E6EEEC',
+      outlineHex: null,
+      roundEdge: 20,
+      fontSize: 10,
       tooltip: `Return to ${d.shortBadge} Benchmark deep-dive`
     }),
-    ...buildDetailBodyVisuals(d, p, page2TblDrawer.openBtn)
+    makeHeaderDivider(158),
+    ...buildDetailBodyVisuals(d, p, page2TblDrawer.openBtn, 174, 886)
   ];
   page2Views[keys.tableKey] = hideVisuals(page2TblVisuals);
 
@@ -4255,50 +4157,57 @@ for (const d of detailConfigs) {
   const dtVisuals = [
     makeActionButton({
       x: 28,
-      y: 18,
-      w: 112,
-      h: 42,
+      y: 19,
+      w: 96,
+      h: 40,
       label: '← Back',
       actionType: 'Back',
       bgHex: COLORS.frameDark,
-      hoverBgHex: COLORS.frameHover,
-      outlineHex: COLORS.borderStrong,
-      roundEdge: 5,
+      hoverBgHex: COLORS.frameDark,
+      defaultFillTransparency: 100,
+      fgHex: '#E6EEEC',
+      outlineHex: null,
+      roundEdge: 20,
       fontSize: 10,
       tooltip: 'Return to source chart to adjust cohort filters or pick another bin'
     }),
+    makeHeaderDivider(136),
+    makeSegmentedTrack(1220, 328),
     makeButtonSlicer({
-      x: 1068,
+      x: 1224,
       y: 22,
-      w: 368,
-      h: 44,
+      w: 320,
+      h: 34,
       z: 2500,
       entity: 'DimRentVariantDetail',
       column: 'RentVariant',
       syncGroup: 'Sync_RentVariantDetail',
-      strictSingleSelect: false
+      strictSingleSelect: false,
+      darkTheme: true
     }),
     makeTextbox({
-      x: 1490,
-      y: 17,
-      w: 398,
-      h: 46,
-      title: 'Display Unit Switch Only',
-      subtitle: 'Use ← Back to modify cohort filters or pick another bin',
-      titleSize: '11.5px',
-      subtitleSize: '9.5px',
-      titleColor: '#FFFFFF',
-      subtitleColor: '#D7DEDC',
+      x: 1564,
+      y: 20,
+      w: 324,
+      h: 38,
+      z: 1600,
+      title: 'ⓘ Unit view only',
+      subtitle: 'Use ← Back to edit cohort filters or bin',
+      titleSize: '10.5px',
+      subtitleSize: '9px',
+      titleColor: '#D7DEDC',
+      subtitleColor: '#A9B7B4',
       align: 'right'
     }),
-    ...buildDetailBodyVisuals(d, p, null)
+    ...buildDetailBodyVisuals(d, p, null, 152, 1008),
+    makeAuthorFooterButton()
   ];
 
   const dtTableName = dtVisuals.find((v) => v.visual.visualType === 'tableEx').name;
   writePage({
     id: d.pageId,
     displayName: d.displayName,
-    bgImageFile: ICON_FILES.bgNotchedStandard,
+    bgImageFile: ICON_FILES.bgTopBar,
     visibility: 'HiddenInViewMode',
     drillthroughFields: [colRef(d.binTable, 'BinIndex')],
     acceptsFilterContext: 'Default',
@@ -4339,8 +4248,19 @@ for (const vm of page2ViewMeta) {
   });
 }
 
+const INITIAL_PAGE2_VIEW = process.env.CAPTURE_PAGE2_VIEW || 'onePager';
+if (INITIAL_PAGE2_VIEW !== 'onePager') {
+  for (const vm of page2ViewMeta) {
+    const hide = vm.key !== INITIAL_PAGE2_VIEW;
+    for (const v of page2Views[vm.key]) v.isHidden = hide;
+  }
+}
+
 const allPage2Visuals = [
+  page2RentTrack,
   page2RentToggle,
+  ...page2GuideChip,
+  makeAuthorFooterButton(),
   ...page2ViewMeta.flatMap((vm) => page2Views[vm.key]),
   ...page2Drawers.flatMap((dr) => dr.panelVisuals)
 ];
@@ -4359,7 +4279,7 @@ const workspaceRecordTableIds = [
 writePage({
   id: PAGE_IDS.onePager,
   displayName: 'Executive One-Pager',
-  bgImageFile: ICON_FILES.bgNotchedOnePager,
+  bgImageFile: ICON_FILES.bgTopBar,
   visibility: 'HiddenInViewMode',
   drillthroughFields: [colRef('DimLocation', 'LocationIDText')],
   defaultDrillthroughValue: 'LOC-10001',

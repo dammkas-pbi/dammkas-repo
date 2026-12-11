@@ -2,28 +2,34 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.5.0/schema.json",
   "name": "c0000000000000000122",
   "position": {
-    "x": 422,
-    "y": 194,
-    "z": 1700,
-    "width": 40,
-    "height": 40,
-    "tabOrder": 1700
+    "x": 152,
+    "y": 14,
+    "z": 1000,
+    "width": 908,
+    "height": 28,
+    "tabOrder": 1000
   },
   "visual": {
-    "visualType": "image",
+    "visualType": "textbox",
     "objects": {
       "general": [
         {
           "properties": {
-            "imageUrl": {
-              "expr": {
-                "ResourcePackageItem": {
-                  "PackageName": "RegisteredResources",
-                  "PackageType": 1,
-                  "ItemName": "icon_open_stores_1712000011.svg"
-                }
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Executive Rent Benchmark One-Pager",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI Semibold",
+                      "fontSize": "17.5px",
+                      "color": "#FFFFFF"
+                    }
+                  }
+                ],
+                "horizontalTextAlignment": "left"
               }
-            }
+            ]
           }
         }
       ]
@@ -88,22 +94,7 @@
             }
           }
         }
-      ],
-      "general": [
-        {
-          "properties": {
-            "altText": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Open Stores cohort icon'"
-                }
-              }
-            }
-          }
-        }
       ]
-    },
-    "drillFilterOtherVisuals": true
-  },
-  "howCreated": "InsertVisualButton"
+    }
+  }
 }

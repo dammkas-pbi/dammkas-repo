@@ -1495,12 +1495,12 @@ table ${mapTbl}
   );
 }
 
-// Dynamic histogram bin index tables (1..10) per cohort — preserves native Power BI __identity__ in Deneb
+// Dynamic histogram bin index tables (1..8) per cohort — preserves native Power BI __identity__ in Deneb
 // so right-clicking any Freedman-Diaconis histogram bar opens native Drill through -> Detail Table!
 for (const histBinTbl of ['DimOpenHistBin', 'DimSimilarHistBin', 'DimProjectsHistBin', 'DimListingsHistBin']) {
   writeFile(
     path.join(tablesDir, `${histBinTbl}.tmdl`),
-    `/// Dynamic Freedman-Diaconis histogram bin index (1..10) for Deneb native right-click drillthrough
+    `/// Dynamic Freedman-Diaconis histogram bin index (1..8) for Deneb native right-click drillthrough
 table ${histBinTbl}
 
 \tcolumn BinIndex
@@ -1511,7 +1511,7 @@ table ${histBinTbl}
 
 \tpartition ${histBinTbl} = calculated
 \t\tmode: import
-\t\tsource = GENERATESERIES(1, 10, 1)
+\t\tsource = GENERATESERIES(1, 8, 1)
 `
   );
 }

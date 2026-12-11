@@ -1,0 +1,411 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.5.0/schema.json",
+  "name": "c00000000000000001bf",
+  "position": {
+    "x": 416,
+    "y": 222,
+    "z": 1600,
+    "width": 720,
+    "height": 416,
+    "tabOrder": 1600
+  },
+  "visual": {
+    "visualType": "deneb7E15AEF80B9E4D4F8E12924291ECE89A",
+    "query": {
+      "queryState": {
+        "dataset": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimListingsHistBin"
+                    }
+                  },
+                  "Property": "BinIndex"
+                }
+              },
+              "queryRef": "DimListingsHistBin.BinIndex",
+              "nativeQueryRef": "BinIndex",
+              "displayName": "BinIndex",
+              "active": true
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Listings Hist Bin Count"
+                }
+              },
+              "queryRef": "_Measures.Listings Hist Bin Count",
+              "nativeQueryRef": "Listings Hist Bin Count",
+              "displayName": "peerCount"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Listings Hist Bin Low"
+                }
+              },
+              "queryRef": "_Measures.Listings Hist Bin Low",
+              "nativeQueryRef": "Listings Hist Bin Low",
+              "displayName": "binLow"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Listings Hist Bin High"
+                }
+              },
+              "queryRef": "_Measures.Listings Hist Bin High",
+              "nativeQueryRef": "Listings Hist Bin High",
+              "displayName": "binHigh"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Listings Hist Bin Mean"
+                }
+              },
+              "queryRef": "_Measures.Listings Hist Bin Mean",
+              "nativeQueryRef": "Listings Hist Bin Mean",
+              "displayName": "avgRent"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Listings Avg Rent"
+                }
+              },
+              "queryRef": "_Measures.Listings Avg Rent",
+              "nativeQueryRef": "Listings Avg Rent",
+              "displayName": "meanRent"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Benchmark Location Rent"
+                }
+              },
+              "queryRef": "_Measures.Benchmark Location Rent",
+              "nativeQueryRef": "Benchmark Location Rent",
+              "displayName": "benchVal"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Active Rent Variant"
+                }
+              },
+              "queryRef": "_Measures.Active Rent Variant",
+              "nativeQueryRef": "Active Rent Variant",
+              "displayName": "rentVariant"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "vega": [
+        {
+          "properties": {
+            "provider": {
+              "expr": {
+                "Literal": {
+                  "Value": "'vega'"
+                }
+              }
+            },
+            "renderMode": {
+              "expr": {
+                "Literal": {
+                  "Value": "'svg'"
+                }
+              }
+            },
+            "jsonSpec": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{\"$schema\":\"https://vega.github.io/schema/vega/v5.json\",\"autosize\":{\"type\":\"fit\",\"contains\":\"padding\"},\"background\":\"transparent\",\"padding\":{\"left\":4,\"right\":8,\"top\":26,\"bottom\":6},\"data\":[{\"name\":\"dataset\"},{\"name\":\"bin_axis\",\"source\":\"dataset\",\"transform\":[{\"type\":\"filter\",\"expr\":\"isValid(datum.binLow) && isValid(datum.binHigh)\"},{\"type\":\"formula\",\"expr\":\"(datum.binLow + datum.binHigh) / 2\",\"as\":\"binMid\"},{\"type\":\"formula\",\"expr\":\"datum.rentVariant === ''Total Monthly Rent'' ? (datum.binLow === datum.binHigh ? format(datum.binLow, '',.0f'') : format(datum.binLow, '',.0f'') + '' - '' + format(datum.binHigh, '',.0f'')) : (datum.binLow === datum.binHigh ? format(datum.binLow, '',.1f'') : format(datum.binLow, '',.1f'') + '' - '' + format(datum.binHigh, '',.1f''))\",\"as\":\"binLabel\"}]},{\"name\":\"ref_lines\",\"source\":\"bin_axis\",\"transform\":[{\"type\":\"aggregate\",\"fields\":[\"binLow\",\"binHigh\",\"peerCount\",\"meanRent\",\"benchVal\",\"BinIndex\"],\"ops\":[\"min\",\"max\",\"max\",\"max\",\"max\",\"count\"],\"as\":[\"minBinLow\",\"maxBinHigh\",\"maxCount\",\"meanRent\",\"benchVal\",\"nBins\"]},{\"type\":\"filter\",\"expr\":\"datum.nBins > 0\"},{\"type\":\"formula\",\"expr\":\"max(0, datum.maxBinHigh - datum.minBinLow)\",\"as\":\"span\"},{\"type\":\"formula\",\"expr\":\"max(1, datum.span / max(1, datum.nBins))\",\"as\":\"step\"},{\"type\":\"formula\",\"expr\":\"data(''bin_axis'')[0].rentVariant === ''Total Monthly Rent''\",\"as\":\"isTotal\"},{\"type\":\"formula\",\"expr\":\"isValid(datum.benchVal) ? min(datum.minBinLow, datum.benchVal) : datum.minBinLow\",\"as\":\"xMinRaw\"},{\"type\":\"formula\",\"expr\":\"isValid(datum.benchVal) ? max(datum.maxBinHigh, datum.benchVal) : datum.maxBinHigh\",\"as\":\"xMaxRaw\"},{\"type\":\"formula\",\"expr\":\"datum.xMinRaw - datum.step * 0.15\",\"as\":\"xDomMin\"},{\"type\":\"formula\",\"expr\":\"datum.xMaxRaw + datum.step * 0.15\",\"as\":\"xDomMax\"},{\"type\":\"formula\",\"expr\":\"max(1, datum.maxCount)\",\"as\":\"safeMaxCount\"},{\"type\":\"formula\",\"expr\":\"datum.safeMaxCount * 1.52\",\"as\":\"yHeadroom\"},{\"type\":\"formula\",\"expr\":\"datum.safeMaxCount * 1.22\",\"as\":\"meanLineTop\"},{\"type\":\"formula\",\"expr\":\"isValid(datum.benchVal) && abs(datum.meanRent - datum.benchVal) < max(datum.step * 0.75, (datum.xDomMax - datum.xDomMin) * 0.14)\",\"as\":\"isClose\"},{\"type\":\"formula\",\"expr\":\"datum.isClose ? (datum.safeMaxCount * 1.40) : (datum.safeMaxCount * 1.22)\",\"as\":\"siteLineTop\"},{\"type\":\"formula\",\"expr\":\"datum.isTotal ? format(datum.meanRent, '',.0f'') : format(datum.meanRent, '',.1f'')\",\"as\":\"meanLabel\"},{\"type\":\"formula\",\"expr\":\"isValid(datum.benchVal) ? (datum.isTotal ? format(datum.benchVal, '',.0f'') : format(datum.benchVal, '',.1f'')) : ''''\",\"as\":\"siteLabel\"}]}],\"scales\":[{\"name\":\"xScale\",\"type\":\"linear\",\"range\":\"width\",\"nice\":false,\"zero\":false,\"domain\":{\"signal\":\"data(''ref_lines'').length ? [data(''ref_lines'')[0].xDomMin, data(''ref_lines'')[0].xDomMax] : [0, 1]\"}},{\"name\":\"yScale\",\"type\":\"linear\",\"range\":\"height\",\"nice\":true,\"zero\":true,\"domain\":{\"signal\":\"data(''ref_lines'').length ? [0, data(''ref_lines'')[0].yHeadroom] : [0, 1]\"}}],\"axes\":[{\"orient\":\"bottom\",\"scale\":\"xScale\",\"values\":{\"signal\":\"pluck(data(''bin_axis''), ''binMid'')\"},\"grid\":false,\"domainColor\":\"#8E9996\",\"tickColor\":\"#8E9996\",\"tickSize\":4,\"labelFont\":\"Segoe UI\",\"labelFontSize\":10,\"labelColor\":\"#485754\",\"labelAngle\":-32,\"labelAlign\":\"right\",\"labelBaseline\":\"top\",\"labelPadding\":4,\"labelLimit\":100,\"title\":{\"signal\":\"data(''ref_lines'').length > 0 && data(''ref_lines'')[0].isTotal ? ''Rent Range (PLN)'' : ''Rent Range (PLN / m²)''\"},\"titleFont\":\"Segoe UI Semibold\",\"titleFontSize\":11,\"titleColor\":\"#262E2F\",\"titlePadding\":6,\"encode\":{\"labels\":{\"update\":{\"text\":{\"signal\":\"data(''bin_axis'')[indexof(pluck(data(''bin_axis''), ''binMid''), datum.value)] ? data(''bin_axis'')[indexof(pluck(data(''bin_axis''), ''binMid''), datum.value)].binLabel : ''''\"}}}}},{\"orient\":\"left\",\"scale\":\"yScale\",\"tickMinStep\":1,\"format\":\",d\",\"grid\":true,\"gridColor\":\"#E5E7E6\",\"domainColor\":\"#8E9996\",\"tickColor\":\"#8E9996\",\"labelFont\":\"Segoe UI\",\"labelFontSize\":10,\"labelColor\":\"#485754\",\"title\":\"Market Listings Count\",\"titleFont\":\"Segoe UI Semibold\",\"titleFontSize\":11,\"titleColor\":\"#262E2F\",\"titlePadding\":6}],\"marks\":[{\"type\":\"rule\",\"interactive\":false,\"encode\":{\"update\":{\"x\":{\"signal\":\"width / 2 - 84\"},\"x2\":{\"signal\":\"width / 2 - 60\"},\"y\":{\"value\":-14},\"y2\":{\"value\":-14},\"stroke\":{\"value\":\"#262E2F\"},\"strokeWidth\":{\"value\":2},\"strokeDash\":{\"value\":[4,3]}}}},{\"type\":\"text\",\"interactive\":false,\"encode\":{\"update\":{\"x\":{\"signal\":\"width / 2 - 54\"},\"y\":{\"value\":-14},\"baseline\":{\"value\":\"middle\"},\"align\":{\"value\":\"left\"},\"text\":{\"value\":\"Mean\"},\"font\":{\"value\":\"Segoe UI Semibold\"},\"fontSize\":{\"value\":11},\"fill\":{\"value\":\"#262E2F\"}}}},{\"type\":\"rule\",\"interactive\":false,\"encode\":{\"update\":{\"x\":{\"signal\":\"width / 2 - 2\"},\"x2\":{\"signal\":\"width / 2 + 22\"},\"y\":{\"value\":-14},\"y2\":{\"value\":-14},\"stroke\":{\"value\":\"#D9822B\"},\"strokeWidth\":{\"value\":2.5}}}},{\"type\":\"text\",\"interactive\":false,\"encode\":{\"update\":{\"x\":{\"signal\":\"width / 2 + 28\"},\"y\":{\"value\":-14},\"baseline\":{\"value\":\"middle\"},\"align\":{\"value\":\"left\"},\"text\":{\"value\":\"Selected site\"},\"font\":{\"value\":\"Segoe UI Semibold\"},\"fontSize\":{\"value\":11},\"fill\":{\"value\":\"#262E2F\"}}}},{\"type\":\"rect\",\"clip\":true,\"from\":{\"data\":\"dataset\"},\"encode\":{\"update\":{\"x\":{\"signal\":\"isValid(datum.binLow) && isValid(datum.binHigh) && isValid(datum.peerCount) && datum.peerCount > 0 ? (datum.binHigh === datum.binLow ? scale(''xScale'', datum.binLow) - 6 : scale(''xScale'', datum.binLow + (datum.binHigh - datum.binLow) * 0.04)) : 0\"},\"x2\":{\"signal\":\"isValid(datum.binLow) && isValid(datum.binHigh) && isValid(datum.peerCount) && datum.peerCount > 0 ? (datum.binHigh === datum.binLow ? scale(''xScale'', datum.binHigh) + 6 : scale(''xScale'', datum.binHigh - (datum.binHigh - datum.binLow) * 0.04)) : 0\"},\"y\":{\"signal\":\"isValid(datum.binLow) && isValid(datum.binHigh) && isValid(datum.peerCount) && datum.peerCount > 0 ? scale(''yScale'', datum.peerCount) : 0\"},\"y2\":{\"signal\":\"isValid(datum.binLow) && isValid(datum.binHigh) && isValid(datum.peerCount) && datum.peerCount > 0 ? scale(''yScale'', 0) : 0\"},\"stroke\":{\"value\":\"#FFFFFF\"},\"strokeWidth\":{\"value\":1},\"cornerRadiusTopLeft\":{\"value\":3},\"cornerRadiusTopRight\":{\"value\":3},\"fill\":{\"value\":\"#61C2D9\"},\"fillOpacity\":[{\"test\":\"!isValid(datum.binLow) || !isValid(datum.peerCount) || datum.peerCount <= 0\",\"value\":0},{\"test\":\"datum.__selected__ === ''off''\",\"value\":0.28},{\"value\":0.88}],\"cursor\":{\"value\":\"pointer\"},\"tooltip\":{\"signal\":\"isValid(datum.binLow) && isValid(datum.peerCount) && datum.peerCount > 0 ? {''Rent Range'': datum.rentVariant === ''Total Monthly Rent'' ? (datum.binLow === datum.binHigh ? format(datum.binLow, '',.0f'') : format(datum.binLow, '',.0f'') + '' - '' + format(datum.binHigh, '',.0f'')) : (datum.binLow === datum.binHigh ? format(datum.binLow, '',.1f'') : format(datum.binLow, '',.1f'') + '' - '' + format(datum.binHigh, '',.1f'')), ''Locations in Bin'': format(datum.peerCount, '',.0f''), ''Bin Avg Rent'': datum.rentVariant === ''Total Monthly Rent'' ? format(datum.avgRent, '',.0f'') : format(datum.avgRent, '',.2f''), ''Cohort Mean'': datum.rentVariant === ''Total Monthly Rent'' ? format(datum.meanRent, '',.0f'') : format(datum.meanRent, '',.2f''), ''Selected Site'': isValid(datum.benchVal) ? (datum.rentVariant === ''Total Monthly Rent'' ? format(datum.benchVal, '',.0f'') : format(datum.benchVal, '',.2f'')) : ''-'', ''Drillthrough'': ''Right-click bar -> Drill through to Detail Table''} : null\"}}}},{\"type\":\"text\",\"interactive\":false,\"from\":{\"data\":\"bin_axis\"},\"encode\":{\"update\":{\"x\":{\"scale\":\"xScale\",\"field\":\"binMid\"},\"y\":{\"scale\":\"yScale\",\"field\":\"peerCount\",\"offset\":-5},\"align\":{\"value\":\"center\"},\"baseline\":{\"value\":\"bottom\"},\"font\":{\"value\":\"Segoe UI Semibold\"},\"fontSize\":{\"value\":11},\"fill\":{\"value\":\"#262E2F\"},\"text\":{\"signal\":\"isValid(datum.peerCount) && datum.peerCount > 0 ? format(datum.peerCount, '',.0f'') : ''''\"}}}},{\"type\":\"rule\",\"interactive\":false,\"from\":{\"data\":\"ref_lines\"},\"encode\":{\"update\":{\"x\":{\"scale\":\"xScale\",\"field\":\"meanRent\"},\"y\":{\"scale\":\"yScale\",\"value\":0},\"y2\":{\"scale\":\"yScale\",\"field\":\"meanLineTop\"},\"stroke\":{\"value\":\"#262E2F\"},\"strokeWidth\":{\"value\":2},\"strokeDash\":{\"value\":[5,3]}}}},{\"type\":\"text\",\"interactive\":false,\"from\":{\"data\":\"ref_lines\"},\"encode\":{\"update\":{\"x\":{\"scale\":\"xScale\",\"field\":\"meanRent\"},\"y\":{\"scale\":\"yScale\",\"field\":\"meanLineTop\",\"offset\":-4},\"align\":{\"value\":\"center\"},\"baseline\":{\"value\":\"bottom\"},\"font\":{\"value\":\"Segoe UI Semibold\"},\"fontSize\":{\"value\":10.5},\"fill\":{\"value\":\"#262E2F\"},\"text\":{\"field\":\"meanLabel\"}}}},{\"type\":\"text\",\"interactive\":false,\"encode\":{\"update\":{\"x\":{\"signal\":\"width / 2\"},\"y\":{\"signal\":\"height / 2 - 8\"},\"align\":{\"value\":\"center\"},\"baseline\":{\"value\":\"middle\"},\"font\":{\"value\":\"Segoe UI Semibold\"},\"fontSize\":{\"value\":13},\"fill\":{\"value\":\"#485754\"},\"text\":{\"signal\":\"data(''ref_lines'').length === 0 ? ''No peers match these filters'' : ''''\"}}}},{\"type\":\"rule\",\"interactive\":false,\"from\":{\"data\":\"ref_lines\"},\"encode\":{\"update\":{\"x\":{\"scale\":\"xScale\",\"field\":\"benchVal\"},\"y\":{\"scale\":\"yScale\",\"value\":0},\"y2\":{\"scale\":\"yScale\",\"field\":\"siteLineTop\"},\"stroke\":{\"value\":\"#D9822B\"},\"strokeWidth\":{\"value\":3},\"strokeOpacity\":[{\"test\":\"isValid(datum.benchVal)\",\"value\":1},{\"value\":0}]}}},{\"type\":\"text\",\"interactive\":false,\"from\":{\"data\":\"ref_lines\"},\"encode\":{\"update\":{\"x\":{\"scale\":\"xScale\",\"field\":\"benchVal\"},\"y\":{\"scale\":\"yScale\",\"field\":\"siteLineTop\",\"offset\":-4},\"align\":{\"value\":\"center\"},\"baseline\":{\"value\":\"bottom\"},\"font\":{\"value\":\"Segoe UI Semibold\"},\"fontSize\":{\"value\":10.5},\"fill\":{\"value\":\"#B45309\"},\"text\":{\"field\":\"siteLabel\"}}}}]}'"
+                }
+              }
+            },
+            "jsonConfig": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{}'"
+                }
+              }
+            },
+            "enableContextMenu": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "enableSelection": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "enableTooltips": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Benchmark - Market Listings - Rent Distribution (Freedman-Diaconis)'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "11D"
+                }
+              }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Segoe UI Semibold'"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#262E2F'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Equal-width Freedman-Diaconis bins across full peer range  ·  Left-click bar to filter ranking  ·  Right-click -> Drill through'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "9D"
+                }
+              }
+            },
+            "italic": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#727778'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#D7DEDC'"
+                    }
+                  }
+                }
+              }
+            },
+            "radius": {
+              "expr": {
+                "Literal": {
+                  "Value": "5D"
+                }
+              }
+            },
+            "width": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "padding": [
+        {
+          "properties": {
+            "top": {
+              "expr": {
+                "Literal": {
+                  "Value": "8D"
+                }
+              }
+            },
+            "bottom": {
+              "expr": {
+                "Literal": {
+                  "Value": "8D"
+                }
+              }
+            },
+            "left": {
+              "expr": {
+                "Literal": {
+                  "Value": "8D"
+                }
+              }
+            },
+            "right": {
+              "expr": {
+                "Literal": {
+                  "Value": "8D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Interactive Deneb Vega Freedman-Diaconis histogram for Benchmark - Market Listings with dynamic bin intervals, hover tooltips, and right-click drillthrough'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "isHidden": true
+}

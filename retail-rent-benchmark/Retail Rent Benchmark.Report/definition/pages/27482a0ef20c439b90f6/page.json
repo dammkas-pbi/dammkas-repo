@@ -14,7 +14,7 @@
               "name": {
                 "expr": {
                   "Literal": {
-                    "Value": "'bg_notched_sage_1712000032.png'"
+                    "Value": "'bg_topbar_sage_1712000034.png'"
                   }
                 }
               },
@@ -23,7 +23,7 @@
                   "ResourcePackageItem": {
                     "PackageName": "RegisteredResources",
                     "PackageType": 1,
-                    "ItemName": "bg_notched_sage_1712000032.png"
+                    "ItemName": "bg_topbar_sage_1712000034.png"
                   }
                 }
               },

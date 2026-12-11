@@ -16,8 +16,8 @@ export const ICON_FILES = {
   legendSimilar: 'legend_similar_1712000026.svg',
   legendListings: 'legend_listings_1712000027.svg',
   legendProjects: 'legend_projects_1712000028.svg',
-  bgNotchedStandard: 'bg_notched_sage_1712000032.png',
-  bgNotchedOnePager: 'bg_notched_onepager_1712000033.png'
+  bgTopBar: 'bg_topbar_sage_1712000034.png',
+  linkedinMark: 'icon_linkedin_white_1712000035.png'
 };
 
 // Pure-Node PNG encoder (CRC32 + zlib deflate)
@@ -101,6 +101,48 @@ function buildFunnelPng(r, g, b) {
   return encodePng(W, H, rgba);
 }
 
+// 4x4 supersampled anti-aliased LinkedIn [in] square glyph (48x48)
+function buildLinkedInPng(r, g, b) {
+  const W = 48;
+  const H = 48;
+  const rgba = Buffer.alloc(W * H * 4);
+  function insideMark(px, py) {
+    if (sdRoundedBox(px, py, 0.5, 0.5, 0.44, 0.44, 0.12) > 0) return false;
+    // Cut out 'i' dot & stem
+    if (Math.hypot(px - 0.285, py - 0.28) <= 0.066) return false;
+    if (px >= 0.225 && px <= 0.345 && py >= 0.405 && py <= 0.77) return false;
+    // Cut out 'n' left stem
+    if (px >= 0.42 && px <= 0.535 && py >= 0.405 && py <= 0.77) return false;
+    // Cut out 'n' arch & right leg
+    if (px >= 0.52 && px <= 0.78 && py >= 0.395 && py <= 0.77) {
+      if (px > 0.63 && py < 0.545 && ((px - 0.63) / 0.15) ** 2 + ((0.545 - py) / 0.15) ** 2 > 1) return true;
+      if (px < 0.58 && py < 0.435 - (px - 0.52) * 0.65) return true;
+      const inHoleX = px >= 0.535 && px <= 0.665;
+      const inHole =
+        inHoleX &&
+        (py >= 0.555 || (py >= 0.495 && ((px - 0.60) / 0.065) ** 2 + ((0.555 - py) / 0.06) ** 2 <= 1));
+      if (!inHole) return false;
+    }
+    return true;
+  }
+  for (let y = 0; y < H; y++) {
+    for (let x = 0; x < W; x++) {
+      let hits = 0;
+      for (let sy = 0; sy < 4; sy++) {
+        for (let sx = 0; sx < 4; sx++) {
+          if (insideMark((x + (sx + 0.5) / 4) / W, (y + (sy + 0.5) / 4) / H)) hits++;
+        }
+      }
+      const idx = (y * W + x) * 4;
+      rgba[idx] = r;
+      rgba[idx + 1] = g;
+      rgba[idx + 2] = b;
+      rgba[idx + 3] = Math.round((hits / 16) * 255);
+    }
+  }
+  return encodePng(W, H, rgba);
+}
+
 // Signed Distance Function (SDF) for rounded rectangle: < 0 inside, > 0 outside
 function sdRoundedBox(px, py, cx, cy, hx, hy, r) {
   const qx = Math.abs(px - cx) - (hx - r);
@@ -110,9 +152,9 @@ function sdRoundedBox(px, py, cx, cy, hx, hy, r) {
   return Math.hypot(mx, my) + Math.min(Math.max(qx, qy), 0) - r;
 }
 
-// Smooth union / smooth subtraction for true FYNSEC inverted fillet corners!
-// Renders a 1920x1080 PNG with deep sage #485754 architectural frame and smooth-notched #F3F5F4 inner sheet!
-function buildNotchedBackplatePng({ tabLeft, tabRight, bottomNotch = false }) {
+// Full-bleed dark editorial sage top bar (#485754) + single rounded inner sheet (#F3F5F4)
+// Renders a 1920x1080 PNG with 1px analytical SDF anti-aliasing along the inner cutout border.
+function buildFullTopBarBackplatePng() {
   const W = 1920;
   const H = 1080;
   const rgba = Buffer.alloc(W * H * 4);
@@ -121,57 +163,18 @@ function buildNotchedBackplatePng({ tabLeft, tabRight, bottomNotch = false }) {
   const frameR = 0x48, frameG = 0x57, frameB = 0x54; // #485754 Deep Editorial Sage
   const sheetR = 0xf3, sheetG = 0xf5, sheetB = 0xf4; // #F3F5F4 Soft Warm Sage-White
 
-  // Geometry:
-  // Main inner sheet: x in [16..1904], y in [78..1064], crisp corner radius R = 9
-  // Rising top-center light tab: x in [tabLeft..tabRight], y in [14..110], crisp corner radius R = 9
-  // Smooth subtle concave fillets at (tabLeft, 78) and (tabRight, 78) with fillet radius F = 9!
-  const left = 16, right = 1904, topBody = 78, bottom = 1064, topTab = 14;
+  // Main inner sheet: x in [16..1904], y in [78..1052], crisp corner radius R = 9
+  // Leaves a subtle 28px bottom dark editorial sage rail (y=1052..1080) for author attribution
+  const left = 16, right = 1904, topBody = 78, bottom = 1052;
   const R = 9;
-  const F = 9;
-
-  // Optional bottom-right FYNSEC notch: x in [1616..1904], y in [1018..1064]
-  const brNotchX = 1616;
-  const brNotchY = 1022;
-
-  function sheetSdf(x, y) {
-    // 1. Main body rounded rect
-    const dBody = sdRoundedBox(x, y, (left + right) / 2, (topBody + bottom) / 2, (right - left) / 2, (bottom - topBody) / 2, R);
-    // 2. Top-center rising tab rounded rect (extends down into body to merge seamlessly)
-    const dTab = sdRoundedBox(x, y, (tabLeft + tabRight) / 2, (topTab + topBody + 40) / 2, (tabRight - tabLeft) / 2, (topBody + 40 - topTab) / 2, R);
-    let d = Math.min(dBody, dTab);
-
-    // 3. Concave inverted fillet on LEFT step: box [tabLeft - F .. tabLeft, topBody - F .. topBody] minus circle at (tabLeft - F, topBody - F)
-    if (x >= tabLeft - F && x <= tabLeft && y >= topBody - F && y <= topBody) {
-      const dc = F - Math.hypot(x - (tabLeft - F), y - (topBody - F));
-      d = Math.min(d, dc);
-    }
-    // 4. Concave inverted fillet on RIGHT step: box [tabRight .. tabRight + F, topBody - F .. topBody] minus circle at (tabRight + F, topBody - F)
-    if (x >= tabRight && x <= tabRight + F && y >= topBody - F && y <= topBody) {
-      const dc = F - Math.hypot(x - (tabRight + F), y - (topBody - F));
-      d = Math.min(d, dc);
-    }
-
-    // 5. Optional FYNSEC bottom-right dark cutout notch
-    if (bottomNotch) {
-      const dCut = sdRoundedBox(x, y, (brNotchX + right + 40) / 2, (brNotchY + bottom + 40) / 2, (right + 40 - brNotchX) / 2, (bottom + 40 - brNotchY) / 2, R);
-      d = Math.max(d, -dCut);
-      // Smooth convex/concave transition fillets around bottom-right cutout
-      if (x >= brNotchX - F && x <= brNotchX && y >= bottom - F && y <= bottom) {
-        const dc = Math.hypot(x - (brNotchX - F), y - (bottom - F)) - F;
-        d = Math.max(d, dc);
-      }
-      if (x >= right - F && x <= right && y >= brNotchY - F && y <= brNotchY) {
-        const dc = Math.hypot(x - (right - F), y - (brNotchY - F)) - F;
-        d = Math.max(d, dc);
-      }
-    }
-    return d;
-  }
+  const cx = (left + right) / 2;
+  const cy = (topBody + bottom) / 2;
+  const hx = (right - left) / 2;
+  const hy = (bottom - topBody) / 2;
 
   for (let y = 0; y < H; y++) {
     const rowOff = y * W * 4;
-    // Fast path for middle interior rows (between topBody+R and brNotchY-F)
-    if (y > topBody + R + 2 && y < (bottomNotch ? brNotchY - F - 2 : bottom - R - 2)) {
+    if (y > topBody + R + 2 && y < bottom - R - 2) {
       for (let x = 0; x < W; x++) {
         const idx = rowOff + x * 4;
         if (x > left + 2 && x < right - 2) {
@@ -179,7 +182,7 @@ function buildNotchedBackplatePng({ tabLeft, tabRight, bottomNotch = false }) {
         } else if (x < left - 2 || x > right + 2) {
           rgba[idx] = frameR; rgba[idx + 1] = frameG; rgba[idx + 2] = frameB; rgba[idx + 3] = 255;
         } else {
-          const d = sheetSdf(x + 0.5, y + 0.5);
+          const d = sdRoundedBox(x + 0.5, y + 0.5, cx, cy, hx, hy, R);
           const t = Math.max(0, Math.min(1, 0.5 - d));
           rgba[idx] = Math.round(frameR * (1 - t) + sheetR * t);
           rgba[idx + 1] = Math.round(frameG * (1 - t) + sheetG * t);
@@ -192,8 +195,7 @@ function buildNotchedBackplatePng({ tabLeft, tabRight, bottomNotch = false }) {
 
     for (let x = 0; x < W; x++) {
       const idx = rowOff + x * 4;
-      const d = sheetSdf(x + 0.5, y + 0.5);
-      // 1px analytical anti-aliasing from exact SDF!
+      const d = sdRoundedBox(x + 0.5, y + 0.5, cx, cy, hx, hy, R);
       const t = Math.max(0, Math.min(1, 0.5 - d));
       rgba[idx] = Math.round(frameR * (1 - t) + sheetR * t);
       rgba[idx + 1] = Math.round(frameG * (1 - t) + sheetG * t);
@@ -286,7 +288,7 @@ const SVG_ICONS = {
 export function writeReportIcons(resDir) {
   fs.mkdirSync(resDir, { recursive: true });
   for (const f of fs.readdirSync(resDir)) {
-    if ((f.startsWith('bg_notched_') && f.endsWith('.png')) || ((f.startsWith('icon_') || f.startsWith('legend_')) && f.endsWith('.svg'))) {
+    if ((f.startsWith('bg_') && f.endsWith('.png')) || ((f.startsWith('icon_') || f.startsWith('legend_')) && f.endsWith('.svg'))) {
       fs.unlinkSync(path.join(resDir, f));
     }
   }
@@ -295,7 +297,7 @@ export function writeReportIcons(resDir) {
   }
   fs.writeFileSync(path.join(resDir, ICON_FILES.funnelWhite), buildFunnelPng(255, 255, 255));
   fs.writeFileSync(path.join(resDir, ICON_FILES.funnelSage), buildFunnelPng(0x48, 0x57, 0x54));
-  fs.writeFileSync(path.join(resDir, ICON_FILES.bgNotchedStandard), buildNotchedBackplatePng({ tabLeft: 296, tabRight: 1456, bottomNotch: false }));
-  fs.writeFileSync(path.join(resDir, ICON_FILES.bgNotchedOnePager), buildNotchedBackplatePng({ tabLeft: 296, tabRight: 1456, bottomNotch: false }));
+  fs.writeFileSync(path.join(resDir, ICON_FILES.linkedinMark), buildLinkedInPng(0xc9, 0xd6, 0xd3));
+  fs.writeFileSync(path.join(resDir, ICON_FILES.bgTopBar), buildFullTopBarBackplatePng());
   return Object.values(ICON_FILES);
 }

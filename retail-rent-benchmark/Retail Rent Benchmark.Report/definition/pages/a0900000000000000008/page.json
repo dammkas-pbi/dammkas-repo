@@ -14,7 +14,7 @@
               "name": {
                 "expr": {
                   "Literal": {
-                    "Value": "'bg_notched_sage_1712000032.png'"
+                    "Value": "'bg_topbar_sage_1712000034.png'"
                   }
                 }
               },
@@ -23,7 +23,7 @@
                   "ResourcePackageItem": {
                     "PackageName": "RegisteredResources",
                     "PackageType": 1,
-                    "ItemName": "bg_notched_sage_1712000032.png"
+                    "ItemName": "bg_topbar_sage_1712000034.png"
                   }
                 }
               },
@@ -75,7 +75,7 @@
   "filterConfig": {
     "filters": [
       {
-        "name": "f0000000000000000297",
+        "name": "f00000000000000002a4",
         "field": {
           "Column": {
             "Expression": {
@@ -92,12 +92,12 @@
     ]
   },
   "pageBinding": {
-    "name": "f0000000000000000299",
+    "name": "f00000000000000002a6",
     "type": "Drillthrough",
     "parameters": [
       {
-        "name": "f0000000000000000298",
-        "boundFilter": "f0000000000000000297",
+        "name": "f00000000000000002a5",
+        "boundFilter": "f00000000000000002a4",
         "fieldExpr": {
           "Column": {
             "Expression": {
@@ -113,33 +113,33 @@
   },
   "visualInteractions": [
     {
-      "source": "c0000000000000000295",
-      "target": "c000000000000000028c",
+      "source": "c00000000000000002a1",
+      "target": "c0000000000000000299",
       "type": "NoFilter"
     },
     {
-      "source": "c0000000000000000295",
-      "target": "c0000000000000000290",
+      "source": "c00000000000000002a1",
+      "target": "c000000000000000029c",
       "type": "NoFilter"
     },
     {
-      "source": "c0000000000000000295",
-      "target": "c0000000000000000291",
+      "source": "c00000000000000002a1",
+      "target": "c000000000000000029d",
       "type": "NoFilter"
     },
     {
-      "source": "c0000000000000000295",
-      "target": "c0000000000000000292",
+      "source": "c00000000000000002a1",
+      "target": "c000000000000000029e",
       "type": "NoFilter"
     },
     {
-      "source": "c0000000000000000295",
-      "target": "c0000000000000000293",
+      "source": "c00000000000000002a1",
+      "target": "c000000000000000029f",
       "type": "NoFilter"
     },
     {
-      "source": "c0000000000000000295",
-      "target": "c0000000000000000294",
+      "source": "c00000000000000002a1",
+      "target": "c00000000000000002a0",
       "type": "NoFilter"
     }
   ]

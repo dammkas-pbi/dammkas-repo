@@ -1,5 +1,6 @@
 # Retail Rent Benchmark Platform — End-to-End Snowflake & Power BI Case Study
 
+[![Author: Damian Kasperski](https://img.shields.io/badge/Author-Damian%20Kasperski-0A66C2?style=flat-square&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/damian-kasperski-2b4ba0177/)
 ![Snowflake Geospatial SQL](https://img.shields.io/badge/Snowflake-Geospatial%20SQL-29B5E8?style=flat-square&logo=snowflake&logoColor=white)
 ![Power BI PBIP](https://img.shields.io/badge/Power%20BI-PBIP%20%7C%20TMDL%20%7C%20PBIR-F2C811?style=flat-square&logo=powerbi&logoColor=black)
 ![Deneb Vega v5](https://img.shields.io/badge/Deneb-Vega%20v5%20Interactive-14245A?style=flat-square)
@@ -35,7 +36,7 @@ Before approving a new retail lease at the **Investment Committee (IC)**, Expans
 ```mermaid
 flowchart LR
     A["Source Layer<br/>(Store & Pipeline Snapshots,<br/>6M Closed Rent Ledger,<br/>WGS84 Coordinates,<br/>CRE Listing Events)"] --> B["Snowflake DW Reference<br/>4 Geospatial SQL Views<br/>(ST_MAKEPOINT, ST_DWITHIN 10km,<br/>CEIL(ST_DISTANCE), ROW_NUMBER Dedup)"]
-    B --> C["Power BI Semantic Model<br/>(PBIP / TMDL Star Schema:<br/>26 Tables, 208 Measures,<br/>Embedded GZip M Snapshot)"]
+    B --> C["Power BI Semantic Model<br/>(PBIP / TMDL Star Schema:<br/>26 Tables, 213 Measures,<br/>Embedded GZip M Snapshot)"]
     C --> D["Power BI Report Layer<br/>(PBIR JSON, 7 Pages / 9 Views,<br/>Deneb Vega v5 + Bar Drillthrough,<br/>31 Display-Only Bookmarks)"]
     D --> E["Enterprise Governance Ref.<br/>(Power BI Service App,<br/>Audience Views,<br/>Dynamic RLS via UPN)"]
 ```
@@ -67,12 +68,14 @@ Every candidate site is evaluated across **four color-coded peer cohorts** using
 
 ---
 
-## 4. Semantic Model, DAX & Visualization Engineering (Python → Deneb/Vega)
+## 4. Semantic Model, DAX & Visualization Engineering (Python → Deneb/Vega + Native DAX SVG)
 
 ### Clean Git-Friendly PBIP Architecture (`TMDL` + `PBIR`)
-- **26 tables** (star schema with conformed dimensions + 4 `Dim*HistBin` & 4 `Dim*Map` helper tables), **208 DAX measures** (0 measure errors), **0 PBIR schema errors or warnings**.
+- **26 tables** (star schema with conformed dimensions + 4 `Dim*HistBin` (`1..8`) & 4 `Dim*Map` helper tables), **213 DAX measures** (0 measure errors), **0 PBIR schema errors or warnings**.
 - **De-duplicated store-level averaging:** Uses `AVERAGEX(VALUES(Fact[PeerStoreCode]), ...)` and closed 6-month ledger windows (`2026-05` to `2026-10` prior to the `2026-11-01` snapshot) so physical peers are weighted evenly and partial open months never skew actuals.
 - **Unified Single-Site Workspace + 2-Tier Metric Toggle:** `Executive One-Pager`, all 4 `Benchmark Deep-Dive` views, and all 4 `Full Data Table` views run on a single drilled-through workspace page via 31 display-only Bookmarks (`suppressData: true`), preserving `LOC-xxxxx` and all 21 workspace slicers (summarized live inside every filter drawer). Separate 2-row parameter tables (`DimRentVariant` + `DimRentVariantDetail`) allow infinite toggling between **`Rent per m²`** and **`Total Monthly Rent`** without drillthrough filter lockups.
+- **Rendering Performance Optimization (8 → 4 Deneb Iframes):** Replaced the 4 Executive One-Pager Dumbbell range plots (`Open Stores`, `Similar Stores`, `Market Listings`, `Approved Projects`) with lightweight **native DAX SVG** (`ImageUrl` rendered inside `cardVisual`), cutting concurrent sandboxed Deneb/Vega iframes on Page 2 in half while trimming `Dim*HistBin` to `1..8`, streamlining `Hist Bin Mean`, and moving bin-label formatting into Vega.
+- **Editorial Navigation & Author Attribution:** Full-bleed dark editorial sage (`#485754`) header bar with distinct action roles (ghost Back, conditional filter-count pills, solid cohort CTAs, hover `ⓘ Guide`) and a clickable bottom-rail **Damian Kasperski · LinkedIn** attribution button across report pages.
 
 ### Engineering Upgrade: Static Python Visuals → Interactive Deneb (Vega v5) with Full-Range Freedman-Diaconis Bins
 Early prototypes used **Python visuals (Matplotlib)**, which rendered static PNGs with no hover tooltips, no cross-filtering, and limited Service interactivity.
@@ -130,7 +133,7 @@ Verifies in ~5 seconds:
 - **Deterministic CSV & GZip Snapshot Parity:** Re-runs `generate-data.mjs` in an isolated temp directory and verifies byte-for-byte equality with `data/*.csv` and `expressions.tmdl`.
 - **900 Exact Spatial Radius Checks:** Confirms `Math.ceil(Haversine)` distances across all 60 sites × 3 spatial cohorts × 5 radius thresholds (`0`, `500`, `1,000`, `5,000`, `10,000 m`).
 - **6,480 Histogram Scenarios:** Verifies full-range `[Min, Max]` bin coverage (including 2,876 right-skewed distributions beyond P95 and 916 singletons).
-- **1,139 PBIR–TMDL Field & Bookmark Bindings + WCAG AA Contrast.**
+- **1,138 PBIR–TMDL Field & Bookmark Bindings + WCAG AA Contrast.**
 - **68 Live DAX Regression Assertions:** Stored in [`tests/benchmark-regression.dax`](tests/benchmark-regression.dax) with verified live Power BI Desktop execution output in [`tests/dax-results.csv`](tests/dax-results.csv) (`68/68 Pass = True`).
 
 ---
@@ -143,7 +146,7 @@ retail-rent-benchmark/
 ├── .gitignore
 ├── Retail Rent Benchmark.pbip
 ├── Retail Rent Benchmark.Report/           # PBIR report definition (7 pages / 9 workspace views, 31 bookmarks, Deneb Vega v5)
-├── Retail Rent Benchmark.SemanticModel/    # TMDL semantic model (26 tables, 208 DAX measures, embedded GZip M snapshot)
+├── Retail Rent Benchmark.SemanticModel/    # TMDL semantic model (26 tables, 213 DAX measures, embedded GZip M snapshot)
 ├── data/                                   # Deterministic synthetic CSV snapshot (as of 2026-11-01)
 ├── scripts/                                # Reproducible generators (generate-data, pack-snapshot, build-semantic-model, build-report, validate-demo)
 ├── sql-views/                              # 4 Snowflake Geospatial SQL views (10 km) + Enterprise Dynamic RLS reference

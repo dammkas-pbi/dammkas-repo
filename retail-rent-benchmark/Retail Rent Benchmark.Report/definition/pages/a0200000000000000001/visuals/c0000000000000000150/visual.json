@@ -2,49 +2,19 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.5.0/schema.json",
   "name": "c0000000000000000150",
   "position": {
-    "x": 1432,
-    "y": 508,
+    "x": 1434,
+    "y": 250,
     "z": 1600,
-    "width": 432,
-    "height": 162,
+    "width": 428,
+    "height": 112,
     "tabOrder": 1600
   },
   "visual": {
-    "visualType": "deneb7E15AEF80B9E4D4F8E12924291ECE89A",
+    "visualType": "cardVisual",
     "query": {
       "queryState": {
-        "dataset": {
+        "Data": {
           "projections": [
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_Measures"
-                    }
-                  },
-                  "Property": "Projects Min Rent"
-                }
-              },
-              "queryRef": "_Measures.Projects Min Rent",
-              "nativeQueryRef": "Projects Min Rent",
-              "displayName": "MinVal"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_Measures"
-                    }
-                  },
-                  "Property": "Projects Max Rent"
-                }
-              },
-              "queryRef": "_Measures.Projects Max Rent",
-              "nativeQueryRef": "Projects Max Rent",
-              "displayName": "MaxVal"
-            },
             {
               "field": {
                 "Measure": {
@@ -58,161 +28,554 @@
               },
               "queryRef": "_Measures.Projects Avg Rent",
               "nativeQueryRef": "Projects Avg Rent",
-              "displayName": "MeanVal"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_Measures"
-                    }
-                  },
-                  "Property": "Projects Median Rent"
-                }
-              },
-              "queryRef": "_Measures.Projects Median Rent",
-              "nativeQueryRef": "Projects Median Rent",
-              "displayName": "MedianVal"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_Measures"
-                    }
-                  },
-                  "Property": "Benchmark Location Rent"
-                }
-              },
-              "queryRef": "_Measures.Benchmark Location Rent",
-              "nativeQueryRef": "Benchmark Location Rent",
-              "displayName": "BenchVal"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_Measures"
-                    }
-                  },
-                  "Property": "Active Rent Axis Label"
-                }
-              },
-              "queryRef": "_Measures.Active Rent Axis Label",
-              "nativeQueryRef": "Active Rent Axis Label",
-              "displayName": "AxisTitle"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_Measures"
-                    }
-                  },
-                  "Property": "Min End Label"
-                }
-              },
-              "queryRef": "_Measures.Min End Label",
-              "nativeQueryRef": "Min End Label",
-              "displayName": "MinLbl"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_Measures"
-                    }
-                  },
-                  "Property": "Max End Label"
-                }
-              },
-              "queryRef": "_Measures.Max End Label",
-              "nativeQueryRef": "Max End Label",
-              "displayName": "MaxLbl"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_Measures"
-                    }
-                  },
-                  "Property": "Active Rent Variant"
-                }
-              },
-              "queryRef": "_Measures.Active Rent Variant",
-              "nativeQueryRef": "Active Rent Variant",
-              "displayName": "rentVariant"
+              "displayName": "Mean Rent"
             }
           ]
         }
       }
     },
     "objects": {
-      "vega": [
+      "value": [
         {
           "properties": {
-            "provider": {
+            "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "'vega'"
+                  "Value": "20D"
                 }
               }
             },
-            "renderMode": {
-              "expr": {
-                "Literal": {
-                  "Value": "'svg'"
-                }
-              }
-            },
-            "jsonSpec": {
-              "expr": {
-                "Literal": {
-                  "Value": "'{\"$schema\":\"https://vega.github.io/schema/vega/v5.json\",\"autosize\":{\"type\":\"fit\",\"contains\":\"padding\"},\"background\":\"transparent\",\"padding\":{\"left\":10,\"right\":12,\"top\":4,\"bottom\":14},\"data\":[{\"name\":\"dataset\"},{\"name\":\"stats\",\"source\":\"dataset\",\"transform\":[{\"type\":\"filter\",\"expr\":\"isValid(datum.MinVal) && isValid(datum.MaxVal)\"},{\"type\":\"formula\",\"expr\":\"datum.rentVariant === ''Total Monthly Rent''\",\"as\":\"isTotal\"},{\"type\":\"formula\",\"expr\":\"max(datum.MaxVal, isValid(datum.BenchVal) ? datum.BenchVal : datum.MaxVal)\",\"as\":\"hiVal\"},{\"type\":\"formula\",\"expr\":\"datum.hiVal * 1.24\",\"as\":\"xDomMax\"},{\"type\":\"formula\",\"expr\":\"datum.isTotal ? format(datum.MinVal, '',.0f'') : format(datum.MinVal, '',.2f'')\",\"as\":\"minText\"},{\"type\":\"formula\",\"expr\":\"datum.isTotal ? format(datum.MaxVal, '',.0f'') : format(datum.MaxVal, '',.2f'')\",\"as\":\"maxText\"},{\"type\":\"formula\",\"expr\":\"isValid(datum.MinLbl) ? datum.MinLbl : ''MIN''\",\"as\":\"minCap\"},{\"type\":\"formula\",\"expr\":\"isValid(datum.MaxLbl) ? datum.MaxLbl : ''MAX''\",\"as\":\"maxCap\"}]}],\"scales\":[{\"name\":\"xScale\",\"type\":\"linear\",\"range\":\"width\",\"zero\":true,\"nice\":true,\"domain\":{\"signal\":\"data(''stats'').length ? [0, data(''stats'')[0].xDomMax] : [0, 1]\"}}],\"axes\":[{\"orient\":\"bottom\",\"scale\":\"xScale\",\"domain\":false,\"ticks\":false,\"tickCount\":5,\"grid\":true,\"gridColor\":\"#D7DEDC\",\"gridDash\":[2,3],\"labelColor\":\"#626E2C\",\"labelFont\":\"Segoe UI\",\"labelFontSize\":9.5,\"labelPadding\":4,\"encode\":{\"labels\":{\"update\":{\"text\":{\"signal\":\"data(''stats'').length ? format(datum.value, '',.0f'') : ''''\"},\"fill\":{\"value\":\"#626E6C\"}}},\"grid\":{\"update\":{\"opacity\":{\"signal\":\"data(''stats'').length ? 1 : 0\"}}}},\"title\":{\"signal\":\"data(''stats'').length > 0 && isValid(data(''stats'')[0].AxisTitle) ? data(''stats'')[0].AxisTitle : ''Rent (PLN / m²)''\"},\"titleColor\":\"#262E2F\",\"titleFont\":\"Segoe UI Semibold\",\"titleFontSize\":10,\"titlePadding\":4}],\"marks\":[{\"type\":\"text\",\"interactive\":false,\"encode\":{\"update\":{\"x\":{\"signal\":\"width / 2\"},\"y\":{\"signal\":\"height / 2\"},\"align\":{\"value\":\"center\"},\"baseline\":{\"value\":\"middle\"},\"text\":{\"signal\":\"data(''stats'').length ? '''' : ''No peers match these filters''\"},\"font\":{\"value\":\"Segoe UI\"},\"fontSize\":{\"value\":11},\"fill\":{\"value\":\"#727778\"}}}},{\"type\":\"rule\",\"interactive\":false,\"from\":{\"data\":\"stats\"},\"encode\":{\"update\":{\"x\":{\"scale\":\"xScale\",\"field\":\"MeanVal\"},\"y\":{\"value\":4},\"y2\":{\"signal\":\"height - 4\"},\"stroke\":{\"value\":\"#334155\"},\"strokeWidth\":{\"value\":1.4},\"strokeDash\":{\"value\":[4,3]}}}},{\"type\":\"rule\",\"interactive\":false,\"from\":{\"data\":\"stats\"},\"encode\":{\"update\":{\"x\":{\"scale\":\"xScale\",\"field\":\"MinVal\"},\"x2\":{\"scale\":\"xScale\",\"field\":\"MaxVal\"},\"y\":{\"signal\":\"height * 0.50\"},\"stroke\":{\"value\":\"#B45309\"},\"strokeWidth\":{\"value\":2.5}}}},{\"type\":\"rule\",\"interactive\":false,\"from\":{\"data\":\"stats\"},\"encode\":{\"update\":{\"x\":{\"scale\":\"xScale\",\"field\":\"MinVal\"},\"y\":{\"signal\":\"height * 0.50 - 7\"},\"y2\":{\"signal\":\"height * 0.50 + 7\"},\"stroke\":{\"value\":\"#B45309\"},\"strokeWidth\":{\"value\":2.5}}}},{\"type\":\"rule\",\"interactive\":false,\"from\":{\"data\":\"stats\"},\"encode\":{\"update\":{\"x\":{\"scale\":\"xScale\",\"field\":\"MaxVal\"},\"y\":{\"signal\":\"height * 0.50 - 7\"},\"y2\":{\"signal\":\"height * 0.50 + 7\"},\"stroke\":{\"value\":\"#B45309\"},\"strokeWidth\":{\"value\":2.5}}}},{\"type\":\"symbol\",\"from\":{\"data\":\"stats\"},\"encode\":{\"update\":{\"x\":{\"scale\":\"xScale\",\"field\":\"MedianVal\"},\"y\":{\"signal\":\"height * 0.50\"},\"shape\":{\"value\":\"diamond\"},\"size\":{\"value\":145},\"fill\":{\"value\":\"#B45309\"},\"stroke\":{\"value\":\"#0F172A\"},\"strokeWidth\":{\"value\":1.2},\"tooltip\":{\"signal\":\"{''Median'': datum.isTotal ? format(datum.MedianVal, '',.0f'') : format(datum.MedianVal, '',.2f''), ''Mean'': datum.isTotal ? format(datum.MeanVal, '',.0f'') : format(datum.MeanVal, '',.2f''), ''Min'': datum.minText, ''Max'': datum.maxText}\"}}}},{\"type\":\"symbol\",\"from\":{\"data\":\"stats\"},\"encode\":{\"update\":{\"x\":{\"scale\":\"xScale\",\"field\":\"BenchVal\"},\"y\":{\"signal\":\"height * 0.50\"},\"shape\":{\"value\":\"circle\"},\"size\":{\"value\":135},\"fill\":{\"value\":\"#D9822B\"},\"stroke\":{\"value\":\"#0F172A\"},\"strokeWidth\":{\"value\":1.2},\"fillOpacity\":[{\"test\":\"isValid(datum.BenchVal)\",\"value\":1},{\"value\":0}],\"strokeOpacity\":[{\"test\":\"isValid(datum.BenchVal)\",\"value\":1},{\"value\":0}],\"tooltip\":{\"signal\":\"isValid(datum.BenchVal) ? {''Selected Site'': datum.isTotal ? format(datum.BenchVal, '',.0f'') : format(datum.BenchVal, '',.2f'')} : null\"}}}},{\"type\":\"text\",\"interactive\":false,\"from\":{\"data\":\"stats\"},\"encode\":{\"update\":{\"x\":{\"signal\":\"max(24, scale(''xScale'', datum.MinVal) - 26)\"},\"y\":{\"signal\":\"height * 0.50 - 2\"},\"align\":{\"value\":\"center\"},\"baseline\":{\"value\":\"bottom\"},\"font\":{\"value\":\"Segoe UI Semibold\"},\"fontSize\":{\"value\":10.5},\"fill\":{\"value\":\"#262E2F\"},\"text\":{\"field\":\"minText\"}}}},{\"type\":\"text\",\"interactive\":false,\"from\":{\"data\":\"stats\"},\"encode\":{\"update\":{\"x\":{\"signal\":\"max(24, scale(''xScale'', datum.MinVal) - 26)\"},\"y\":{\"signal\":\"height * 0.50 + 2\"},\"align\":{\"value\":\"center\"},\"baseline\":{\"value\":\"top\"},\"font\":{\"value\":\"Segoe UI\"},\"fontSize\":{\"value\":9.5},\"fill\":{\"value\":\"#727778\"},\"text\":{\"field\":\"minCap\"}}}},{\"type\":\"text\",\"interactive\":false,\"from\":{\"data\":\"stats\"},\"encode\":{\"update\":{\"x\":{\"signal\":\"min(width - 24, scale(''xScale'', datum.MaxVal) + 26)\"},\"y\":{\"signal\":\"height * 0.50 - 2\"},\"align\":{\"value\":\"center\"},\"baseline\":{\"value\":\"bottom\"},\"font\":{\"value\":\"Segoe UI Semibold\"},\"fontSize\":{\"value\":10.5},\"fill\":{\"value\":\"#262E2F\"},\"text\":{\"field\":\"maxText\"}}}},{\"type\":\"text\",\"interactive\":false,\"from\":{\"data\":\"stats\"},\"encode\":{\"update\":{\"x\":{\"signal\":\"min(width - 24, scale(''xScale'', datum.MaxVal) + 26)\"},\"y\":{\"signal\":\"height * 0.50 + 2\"},\"align\":{\"value\":\"center\"},\"baseline\":{\"value\":\"top\"},\"font\":{\"value\":\"Segoe UI\"},\"fontSize\":{\"value\":9.5},\"fill\":{\"value\":\"#727778\"},\"text\":{\"field\":\"maxCap\"}}}}]}'"
-                }
-              }
-            },
-            "jsonConfig": {
-              "expr": {
-                "Literal": {
-                  "Value": "'{}'"
-                }
-              }
-            },
-            "enableContextMenu": {
+            "bold": {
               "expr": {
                 "Literal": {
                   "Value": "true"
                 }
               }
             },
-            "enableSelection": {
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#262E2F'"
+                    }
+                  }
+                }
+              }
+            },
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            },
+            "horizontalAlignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'left'"
+                }
+              }
+            },
+            "showBlankAs": {
+              "expr": {
+                "Literal": {
+                  "Value": "'-'"
+                }
+              }
+            }
+          },
+          "selector": {
+            "id": "default"
+          }
+        }
+      ],
+      "label": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "9.5D"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#727778'"
+                    }
+                  }
+                }
+              }
+            },
+            "position": {
+              "expr": {
+                "Literal": {
+                  "Value": "'aboveValue'"
+                }
+              }
+            }
+          },
+          "selector": {
+            "id": "default"
+          }
+        }
+      ],
+      "referenceLabel": [
+        {
+          "properties": {
+            "backgroundShow": {
               "expr": {
                 "Literal": {
                   "Value": "false"
                 }
               }
+            }
+          },
+          "selector": {
+            "id": "default"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Projects Avg Ref Label"
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "dataViewWildcard": {
+                  "matchingOption": 0
+                }
+              }
+            ],
+            "metadata": "_Measures.Projects Avg Rent",
+            "id": "ref-projectsavgrent",
+            "order": 0
+          }
+        }
+      ],
+      "referenceLabelTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "_Measures.Projects Avg Rent"
+          }
+        }
+      ],
+      "referenceLabelLayout": [
+        {
+          "properties": {
+            "style": {
+              "expr": {
+                "Literal": {
+                  "Value": "'sentence'"
+                }
+              }
             },
-            "enableTooltips": {
+            "verticalAlignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'top'"
+                }
+              }
+            },
+            "horizontalAlignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'left'"
+                }
+              }
+            },
+            "arrangement": {
+              "expr": {
+                "Literal": {
+                  "Value": "'rows'"
+                }
+              }
+            }
+          },
+          "selector": {
+            "id": "default"
+          }
+        }
+      ],
+      "referenceLabelValue": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "_Measures.Projects Avg Rent",
+            "id": "ref-projectsavgrent"
+          }
+        }
+      ],
+      "referenceLabelDetail": [
+        {
+          "properties": {
+            "show": {
               "expr": {
                 "Literal": {
                   "Value": "true"
                 }
               }
+            },
+            "detailTransparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "8D"
+                }
+              }
             }
+          },
+          "selector": {
+            "metadata": "_Measures.Projects Avg Rent",
+            "id": "ref-projectsavgrent"
+          }
+        },
+        {
+          "properties": {
+            "detailValue": {
+              "expr": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Projects Avg Ref Label"
+                }
+              }
+            },
+            "detailFontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "8.5D"
+                }
+              }
+            },
+            "detailFontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Conditional": {
+                      "Cases": [
+                        {
+                          "Condition": {
+                            "Comparison": {
+                              "ComparisonKind": 0,
+                              "Left": {
+                                "Measure": {
+                                  "Expression": {
+                                    "SourceRef": {
+                                      "Entity": "_Measures"
+                                    }
+                                  },
+                                  "Property": "Projects Avg Diff"
+                                }
+                              },
+                              "Right": {
+                                "Literal": {
+                                  "Value": "null"
+                                }
+                              }
+                            }
+                          },
+                          "Value": {
+                            "Literal": {
+                              "Value": "'#FFFFFF'"
+                            }
+                          }
+                        },
+                        {
+                          "Condition": {
+                            "Comparison": {
+                              "ComparisonKind": 1,
+                              "Left": {
+                                "Measure": {
+                                  "Expression": {
+                                    "SourceRef": {
+                                      "Entity": "_Measures"
+                                    }
+                                  },
+                                  "Property": "Projects Avg Diff"
+                                }
+                              },
+                              "Right": {
+                                "Literal": {
+                                  "Value": "0D"
+                                }
+                              }
+                            }
+                          },
+                          "Value": {
+                            "Literal": {
+                              "Value": "'#15803D'"
+                            }
+                          }
+                        },
+                        {
+                          "Condition": {
+                            "Comparison": {
+                              "ComparisonKind": 3,
+                              "Left": {
+                                "Measure": {
+                                  "Expression": {
+                                    "SourceRef": {
+                                      "Entity": "_Measures"
+                                    }
+                                  },
+                                  "Property": "Projects Avg Diff"
+                                }
+                              },
+                              "Right": {
+                                "Literal": {
+                                  "Value": "0D"
+                                }
+                              }
+                            }
+                          },
+                          "Value": {
+                            "Literal": {
+                              "Value": "'#B91C1C'"
+                            }
+                          }
+                        },
+                        {
+                          "Condition": {
+                            "Comparison": {
+                              "ComparisonKind": 0,
+                              "Left": {
+                                "Measure": {
+                                  "Expression": {
+                                    "SourceRef": {
+                                      "Entity": "_Measures"
+                                    }
+                                  },
+                                  "Property": "Projects Avg Diff"
+                                }
+                              },
+                              "Right": {
+                                "Literal": {
+                                  "Value": "0D"
+                                }
+                              }
+                            }
+                          },
+                          "Value": {
+                            "Literal": {
+                              "Value": "'#727778'"
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            },
+            "detailBackgroundColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Conditional": {
+                      "Cases": [
+                        {
+                          "Condition": {
+                            "Comparison": {
+                              "ComparisonKind": 0,
+                              "Left": {
+                                "Measure": {
+                                  "Expression": {
+                                    "SourceRef": {
+                                      "Entity": "_Measures"
+                                    }
+                                  },
+                                  "Property": "Projects Avg Diff"
+                                }
+                              },
+                              "Right": {
+                                "Literal": {
+                                  "Value": "null"
+                                }
+                              }
+                            }
+                          },
+                          "Value": {
+                            "Literal": {
+                              "Value": "'#FFFFFF'"
+                            }
+                          }
+                        },
+                        {
+                          "Condition": {
+                            "Comparison": {
+                              "ComparisonKind": 1,
+                              "Left": {
+                                "Measure": {
+                                  "Expression": {
+                                    "SourceRef": {
+                                      "Entity": "_Measures"
+                                    }
+                                  },
+                                  "Property": "Projects Avg Diff"
+                                }
+                              },
+                              "Right": {
+                                "Literal": {
+                                  "Value": "0D"
+                                }
+                              }
+                            }
+                          },
+                          "Value": {
+                            "Literal": {
+                              "Value": "'#DCFCE7'"
+                            }
+                          }
+                        },
+                        {
+                          "Condition": {
+                            "Comparison": {
+                              "ComparisonKind": 3,
+                              "Left": {
+                                "Measure": {
+                                  "Expression": {
+                                    "SourceRef": {
+                                      "Entity": "_Measures"
+                                    }
+                                  },
+                                  "Property": "Projects Avg Diff"
+                                }
+                              },
+                              "Right": {
+                                "Literal": {
+                                  "Value": "0D"
+                                }
+                              }
+                            }
+                          },
+                          "Value": {
+                            "Literal": {
+                              "Value": "'#FEE2E2'"
+                            }
+                          }
+                        },
+                        {
+                          "Condition": {
+                            "Comparison": {
+                              "ComparisonKind": 0,
+                              "Left": {
+                                "Measure": {
+                                  "Expression": {
+                                    "SourceRef": {
+                                      "Entity": "_Measures"
+                                    }
+                                  },
+                                  "Property": "Projects Avg Diff"
+                                }
+                              },
+                              "Right": {
+                                "Literal": {
+                                  "Value": "0D"
+                                }
+                              }
+                            }
+                          },
+                          "Value": {
+                            "Literal": {
+                              "Value": "'#EEF1F0'"
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "dataViewWildcard": {
+                  "matchingOption": 0
+                }
+              }
+            ],
+            "metadata": "_Measures.Projects Avg Rent",
+            "id": "ref-projectsavgrent"
           }
         }
-      ]
-    },
-    "visualContainerObjects": {
-      "title": [
+      ],
+      "divider": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          },
+          "selector": {
+            "id": "default"
+          }
+        }
+      ],
+      "outline": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          },
+          "selector": {
+            "id": "default"
+          }
+        }
+      ],
+      "fillCustom": [
         {
           "properties": {
             "show": {
@@ -225,7 +588,48 @@
           }
         }
       ],
-      "subTitle": [
+      "padding": [
+        {
+          "properties": {
+            "paddingUniform": {
+              "expr": {
+                "Literal": {
+                  "Value": "2D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "id": "default"
+          }
+        }
+      ],
+      "layout": [
+        {
+          "properties": {
+            "paddingUniform": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "alignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'middle'"
+                }
+              }
+            }
+          },
+          "selector": {
+            "id": "default"
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
         {
           "properties": {
             "show": {
@@ -247,6 +651,24 @@
                   "Value": "false"
                 }
               }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
             }
           }
         }
@@ -260,6 +682,31 @@
                   "Value": "false"
                 }
               }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#D7DEDC'"
+                    }
+                  }
+                }
+              }
+            },
+            "radius": {
+              "expr": {
+                "Literal": {
+                  "Value": "5D"
+                }
+              }
+            },
+            "width": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
             }
           }
         }
@@ -270,28 +717,55 @@
             "top": {
               "expr": {
                 "Literal": {
-                  "Value": "0D"
+                  "Value": "4D"
                 }
               }
             },
             "bottom": {
               "expr": {
                 "Literal": {
-                  "Value": "0D"
+                  "Value": "4D"
                 }
               }
             },
             "left": {
               "expr": {
                 "Literal": {
-                  "Value": "4D"
+                  "Value": "10D"
                 }
               }
             },
             "right": {
               "expr": {
                 "Literal": {
-                  "Value": "4D"
+                  "Value": "8D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "visualTooltip": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "type": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Canvas'"
+                }
+              }
+            },
+            "section": {
+              "expr": {
+                "Literal": {
+                  "Value": "'a1100000000000000010'"
                 }
               }
             }
@@ -304,7 +778,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Projects Min-Max dumbbell range plot with Median diamond, Mean dashed line, and Selected Location orange dot'"
+                  "Value": "'Projects mean rent with conditional variance vs selected location'"
                 }
               }
             }

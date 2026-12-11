@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.5.0/schema.json",
   "name": "c000000000000000016c",
   "position": {
-    "x": 1680,
-    "y": 18,
-    "z": 2500,
-    "width": 208,
-    "height": 42,
-    "tabOrder": 2500
+    "x": 1696,
+    "y": 994,
+    "z": 20420,
+    "width": 188,
+    "height": 40,
+    "tabOrder": 20420
   },
   "visual": {
     "visualType": "actionButton",
@@ -29,7 +29,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Full Data Table ->'"
+                  "Value": "'Apply & Close'"
                 }
               }
             },
@@ -159,7 +159,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#14245A'"
+                      "Value": "'#485754'"
                     }
                   }
                 }
@@ -209,35 +209,10 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "false"
                 }
               }
             }
-          }
-        },
-        {
-          "properties": {
-            "lineColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#D7DEDC'"
-                    }
-                  }
-                }
-              }
-            },
-            "weight": {
-              "expr": {
-                "Literal": {
-                  "Value": "1.2D"
-                }
-              }
-            }
-          },
-          "selector": {
-            "id": "default"
           }
         }
       ],
@@ -357,14 +332,14 @@
             "bookmark": {
               "expr": {
                 "Literal": {
-                  "Value": "'b0000000000000000100'"
+                  "Value": "'b000000000000000015a'"
                 }
               }
             },
             "tooltip": {
               "expr": {
                 "Literal": {
-                  "Value": "'Open full peer table for Benchmark - Open Stores (or right-click any Deneb histogram bar -> Drill through to inspect exact locations in that bin)'"
+                  "Value": "'Hide Benchmark - Open Stores Filters panel'"
                 }
               }
             }

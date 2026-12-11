@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.5.0/schema.json",
   "name": "c0000000000000000113",
   "position": {
-    "x": 1384,
-    "y": 426,
-    "z": 20360,
-    "width": 500,
+    "x": 1641,
+    "y": 222,
+    "z": 20325,
+    "width": 243,
     "height": 80,
-    "tabOrder": 20360
+    "tabOrder": 20325
   },
   "visual": {
     "visualType": "slicer",
@@ -20,14 +20,14 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "DimLocationFunction"
+                      "Entity": "DimSimilarityBand"
                     }
                   },
-                  "Property": "Description"
+                  "Property": "SimilarityBand"
                 }
               },
-              "queryRef": "DimLocationFunction.Description",
-              "nativeQueryRef": "Description"
+              "queryRef": "DimSimilarityBand.SimilarityBand",
+              "nativeQueryRef": "SimilarityBand"
             }
           ]
         }
@@ -60,7 +60,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Urban Zone'"
+                  "Value": "'Similarity Band'"
                 }
               }
             }
@@ -194,7 +194,7 @@
       ]
     },
     "syncGroup": {
-      "groupName": "Sync_Zone",
+      "groupName": "Sync_SimBand",
       "fieldChanges": true,
       "filterChanges": true
     }

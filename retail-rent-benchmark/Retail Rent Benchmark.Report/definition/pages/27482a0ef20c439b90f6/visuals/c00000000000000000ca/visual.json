@@ -2,10 +2,10 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.5.0/schema.json",
   "name": "c00000000000000000ca",
   "position": {
-    "x": 1650,
+    "x": 1568,
     "y": 18,
     "z": 3500,
-    "width": 238,
+    "width": 220,
     "height": 42,
     "tabOrder": 3500
   },
@@ -142,14 +142,14 @@
             "iconSize": {
               "expr": {
                 "Literal": {
-                  "Value": "14D"
+                  "Value": "13D"
                 }
               }
             },
             "rightMargin": {
               "expr": {
                 "Literal": {
-                  "Value": "6L"
+                  "Value": "8L"
                 }
               }
             },
@@ -158,7 +158,7 @@
                 "name": {
                   "expr": {
                     "Literal": {
-                      "Value": "'filter-funnel.png'"
+                      "Value": "'icon_funnel_white_1712000006.png'"
                     }
                   }
                 },
@@ -230,7 +230,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#262E2F'"
+                      "Value": "'#2B3634'"
                     }
                   }
                 }
@@ -267,8 +267,90 @@
               "solid": {
                 "color": {
                   "expr": {
-                    "Literal": {
-                      "Value": "'#8E9996'"
+                    "Conditional": {
+                      "Cases": [
+                        {
+                          "Condition": {
+                            "Comparison": {
+                              "ComparisonKind": 1,
+                              "Left": {
+                                "Measure": {
+                                  "Expression": {
+                                    "SourceRef": {
+                                      "Entity": "_Measures"
+                                    }
+                                  },
+                                  "Property": "Location Filter Count"
+                                }
+                              },
+                              "Right": {
+                                "Literal": {
+                                  "Value": "0D"
+                                }
+                              }
+                            }
+                          },
+                          "Value": {
+                            "Literal": {
+                              "Value": "'#E59A45'"
+                            }
+                          }
+                        },
+                        {
+                          "Condition": {
+                            "Comparison": {
+                              "ComparisonKind": 0,
+                              "Left": {
+                                "Measure": {
+                                  "Expression": {
+                                    "SourceRef": {
+                                      "Entity": "_Measures"
+                                    }
+                                  },
+                                  "Property": "Location Filter Count"
+                                }
+                              },
+                              "Right": {
+                                "Literal": {
+                                  "Value": "0D"
+                                }
+                              }
+                            }
+                          },
+                          "Value": {
+                            "Literal": {
+                              "Value": "'#6E827E'"
+                            }
+                          }
+                        },
+                        {
+                          "Condition": {
+                            "Comparison": {
+                              "ComparisonKind": 3,
+                              "Left": {
+                                "Measure": {
+                                  "Expression": {
+                                    "SourceRef": {
+                                      "Entity": "_Measures"
+                                    }
+                                  },
+                                  "Property": "Location Filter Count"
+                                }
+                              },
+                              "Right": {
+                                "Literal": {
+                                  "Value": "0D"
+                                }
+                              }
+                            }
+                          },
+                          "Value": {
+                            "Literal": {
+                              "Value": "'#6E827E'"
+                            }
+                          }
+                        }
+                      ]
                     }
                   }
                 }
@@ -277,7 +359,7 @@
             "weight": {
               "expr": {
                 "Literal": {
-                  "Value": "1.2D"
+                  "Value": "1.3D"
                 }
               }
             }
@@ -300,7 +382,7 @@
             "roundEdge": {
               "expr": {
                 "Literal": {
-                  "Value": "5L"
+                  "Value": "20L"
                 }
               }
             }

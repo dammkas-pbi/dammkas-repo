@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.5.0/schema.json",
   "name": "c0000000000000000221",
   "position": {
-    "x": 1641,
-    "y": 426,
-    "z": 20365,
+    "x": 1384,
+    "y": 108,
+    "z": 20300,
     "width": 243,
     "height": 80,
-    "tabOrder": 20365
+    "tabOrder": 20300
   },
   "visual": {
     "visualType": "slicer",
@@ -20,14 +20,14 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "DimPremisesType"
+                      "Entity": "DimSimilarityBand"
                     }
                   },
-                  "Property": "PremisesType"
+                  "Property": "SimilarityBand"
                 }
               },
-              "queryRef": "DimPremisesType.PremisesType",
-              "nativeQueryRef": "PremisesType"
+              "queryRef": "DimSimilarityBand.SimilarityBand",
+              "nativeQueryRef": "SimilarityBand"
             }
           ]
         }
@@ -60,7 +60,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Premises Type'"
+                  "Value": "'Similarity Band'"
                 }
               }
             }
@@ -194,7 +194,7 @@
       ]
     },
     "syncGroup": {
-      "groupName": "Sync_PremType",
+      "groupName": "Sync_SimBand",
       "fieldChanges": true,
       "filterChanges": true
     }

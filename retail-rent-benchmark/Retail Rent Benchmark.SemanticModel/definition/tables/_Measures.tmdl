@@ -525,7 +525,7 @@ table _Measures
 		displayFolder: 07 Dynamic Labels
 
 	/// Static hover badge label wired to Tooltip - Rent Metrics Info
-	measure 'Metrics Guide Badge' = "ⓘ Metrics Guide"
+	measure 'Metrics Guide Badge' = "ⓘ Guide"
 		formatString: @
 		displayFolder: 07 Dynamic Labels
 
@@ -574,17 +574,21 @@ table _Measures
 		displayFolder: 07 Dynamic Labels
 
 	/// Count of active slicers in Location Filters drawer (unaffected by table row clicks via NoFilter interaction)
-	measure 'Location Filters Button Label' = ```
-			VAR _Cnt =
-			    INT(ISFILTERED(DimLocation[City])) +
-			    INT(ISFILTERED(DimLocation[Voivodeship])) +
-			    INT(ISFILTERED(DimLocation[LocationType])) +
-			    INT(ISFILTERED(DimLocation[PremisesType])) +
-			    INT(ISFILTERED(DimLocation[ExpansionManager])) +
-			    INT(ISFILTERED(DimLocation[StoreStatus])) +
-			    INT(ISFILTERED(DimLocation[LocationIDText]))
-			RETURN "Location Filters (" & _Cnt & ")"
+	measure 'Location Filter Count' = ```
+			INT(ISFILTERED(DimLocation[City])) +
+			INT(ISFILTERED(DimLocation[Voivodeship])) +
+			INT(ISFILTERED(DimLocation[LocationType])) +
+			INT(ISFILTERED(DimLocation[PremisesType])) +
+			INT(ISFILTERED(DimLocation[ExpansionManager])) +
+			INT(ISFILTERED(DimLocation[StoreStatus])) +
+			INT(ISFILTERED(DimLocation[LocationIDText]))
 			```
+		formatString: 0
+		isHidden
+		displayFolder: 07 Dynamic Labels
+
+	/// Dynamic label for Location Filters drawer button
+	measure 'Location Filters Button Label' = "Location Filters (" & [Location Filter Count] & ")"
 		formatString: @
 		displayFolder: 07 Dynamic Labels
 
@@ -898,11 +902,109 @@ table _Measures
 		formatString: #,##0
 		displayFolder: 02 Open Stores
 
-	/// Average peer rent inside histogram bin for Deneb tooltips
+	/// Average peer rent inside histogram bin for Deneb tooltips (single-pass without DimRentVariantDetail fallback)
 	measure 'Open Stores Hist Bin Mean' = ```
-			CALCULATE([Open Stores Detail Avg Rent], REMOVEFILTERS(DimRentVariantDetail))
+			VAR _Lo = [Open Stores Hist Bin Low]
+			VAR _Hi = [Open Stores Hist Bin High]
+			VAR _IsLast = SELECTEDVALUE(DimOpenHistBin[BinIndex]) = [Open Stores Histogram Class Count]
+			RETURN
+			    IF(
+			        NOT ISBLANK(_Lo),
+			        VAR _Peers =
+			            ADDCOLUMNS(
+			                CALCULATETABLE(VALUES(FactOpenStores[PeerStoreCode]), REMOVEFILTERS(DimOpenHistBin)),
+			                "@Val", CALCULATE([Open Stores Selected Rent], REMOVEFILTERS(DimRentVariantDetail))
+			            )
+			        RETURN
+			            AVERAGEX(
+			                FILTER(_Peers, NOT ISBLANK([@Val]) && [@Val] >= _Lo && IF(_IsLast, [@Val] <= _Hi, [@Val] < _Hi)),
+			                [@Val]
+			            )
+			    )
 			```
 		formatString: #,##0.00
+		displayFolder: 02 Open Stores
+
+	/// Native SVG Dumbbell Range Plot rendered inside cardVisual for instant zero-iframe loading
+	measure 'Open Stores Dumbbell SVG' = ```
+			VAR _Min = [Open Stores Min Rent]
+			VAR _Max = [Open Stores Max Rent]
+			VAR _Mean = [Open Stores Avg Rent]
+			VAR _Med = [Open Stores Median Rent]
+			VAR _Bench = [Benchmark Location Rent]
+			VAR _IsTotal = [Active Rent Variant] = "Total Monthly Rent"
+			VAR _AxisTitle = [Active Rent Axis Label]
+			RETURN
+			    IF(
+			        ISBLANK(_Min) || ISBLANK(_Max),
+			        "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 432 162' width='432' height='162'><text x='216' y='81' text-anchor='middle' dominant-baseline='middle' font-family='Segoe UI, sans-serif' font-size='11' fill='%23727778'>No peers match these filters</text></svg>",
+			        VAR _Hi = MAX(_Max, COALESCE(_Bench, _Max))
+			        VAR _RawMax = MAX(1, _Hi * 1.24)
+			        VAR _RoughStep = DIVIDE(_RawMax, 6)
+			        VAR _Mag = POWER(10, INT(LOG10(MAX(0.001, _RoughStep))))
+			        VAR _Norm = DIVIDE(_RoughStep, _Mag)
+			        VAR _NiceStep = SWITCH(TRUE(), _Norm <= 1, 1, _Norm <= 2, 2, _Norm <= 2.5, 2.5, _Norm <= 5, 5, 10) * _Mag
+			        VAR _DomMax = MAX(_NiceStep, CEILING(_RawMax, _NiceStep))
+			        VAR _TickCount = MIN(10, MAX(1, INT(ROUND(DIVIDE(_DomMax, _NiceStep), 0))))
+			        VAR _X0 = 18
+			        VAR _W = 394
+			        VAR _YMid = 58
+			        VAR _XMin = _X0 + DIVIDE(_Min, _DomMax) * _W
+			        VAR _XMax = _X0 + DIVIDE(_Max, _DomMax) * _W
+			        VAR _XMean = _X0 + DIVIDE(_Mean, _DomMax) * _W
+			        VAR _XMed = _X0 + DIVIDE(_Med, _DomMax) * _W
+			        VAR _XBench = IF(ISBLANK(_Bench), BLANK(), _X0 + DIVIDE(_Bench, _DomMax) * _W)
+			        VAR _XMinS = SUBSTITUTE(FORMAT(_XMin, "0.0"), ",", ".")
+			        VAR _XMaxS = SUBSTITUTE(FORMAT(_XMax, "0.0"), ",", ".")
+			        VAR _XMeanS = SUBSTITUTE(FORMAT(_XMean, "0.0"), ",", ".")
+			        VAR _XMedS = SUBSTITUTE(FORMAT(_XMed, "0.0"), ",", ".")
+			        VAR _XMedL = SUBSTITUTE(FORMAT(_XMed - 7, "0.0"), ",", ".")
+			        VAR _XMedR = SUBSTITUTE(FORMAT(_XMed + 7, "0.0"), ",", ".")
+			        VAR _XBenchS = IF(ISBLANK(_XBench), "", SUBSTITUTE(FORMAT(_XBench, "0.0"), ",", "."))
+			        VAR _XMinLblS = SUBSTITUTE(FORMAT(MAX(26, _XMin - 26), "0.0"), ",", ".")
+			        VAR _XMaxLblS = SUBSTITUTE(FORMAT(MIN(404, _XMax + 26), "0.0"), ",", ".")
+			        VAR _MinText = FORMAT(_Min, IF(_IsTotal, "#,##0", "#,##0.00"))
+			        VAR _MaxText = FORMAT(_Max, IF(_IsTotal, "#,##0", "#,##0.00"))
+			        VAR _TicksSvg =
+			            CONCATENATEX(
+			                GENERATESERIES(0, _TickCount, 1),
+			                VAR _TVal = [Value] * _NiceStep
+			                VAR _TX = _X0 + DIVIDE(_TVal, _DomMax) * _W
+			                VAR _TXS = SUBSTITUTE(FORMAT(_TX, "0.0"), ",", ".")
+			                RETURN
+			                    "<line x1='" & _TXS & "' y1='6' x2='" & _TXS & "' y2='112' stroke='%23D7DEDC' stroke-width='1' stroke-dasharray='2,3'/>" &
+			                    "<text x='" & _TXS & "' y='125' text-anchor='middle' font-family='Segoe UI, sans-serif' font-size='9.5' fill='%23626E6C'>" & FORMAT(_TVal, "#,##0") & "</text>",
+			                "",
+			                [Value],
+			                ASC
+			            )
+			        VAR _BenchSvg =
+			            IF(
+			                ISBLANK(_XBench),
+			                "",
+			                "<circle cx='" & _XBenchS & "' cy='58' r='6.5' fill='%23D9822B' stroke='%230F172A' stroke-width='1.2'/>"
+			            )
+			        RETURN
+			            "data:image/svg+xml;utf8," &
+			            "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 432 162' width='432' height='162'>" &
+			            _TicksSvg &
+			            "<line x1='" & _XMeanS & "' y1='8' x2='" & _XMeanS & "' y2='108' stroke='%23334155' stroke-width='1.4' stroke-dasharray='4,3'/>" &
+			            "<line x1='" & _XMinS & "' y1='58' x2='" & _XMaxS & "' y2='58' stroke='%2314245A' stroke-width='2.5'/>" &
+			            "<line x1='" & _XMinS & "' y1='51' x2='" & _XMinS & "' y2='65' stroke='%2314245A' stroke-width='2.5'/>" &
+			            "<line x1='" & _XMaxS & "' y1='51' x2='" & _XMaxS & "' y2='65' stroke='%2314245A' stroke-width='2.5'/>" &
+			            "<polygon points='" & _XMedS & ",51 " & _XMedR & ",58 " & _XMedS & ",65 " & _XMedL & ",58' fill='%2314245A' stroke='%230F172A' stroke-width='1.2'/>" &
+			            _BenchSvg &
+			            "<text x='" & _XMinLblS & "' y='54' text-anchor='middle' font-family='Segoe UI Semibold, Segoe UI, sans-serif' font-size='10.5' font-weight='600' fill='%23262E2F'>" & _MinText & "</text>" &
+			            "<text x='" & _XMinLblS & "' y='69' text-anchor='middle' font-family='Segoe UI, sans-serif' font-size='9.5' fill='%23727778'>MIN</text>" &
+			            "<text x='" & _XMaxLblS & "' y='54' text-anchor='middle' font-family='Segoe UI Semibold, Segoe UI, sans-serif' font-size='10.5' font-weight='600' fill='%23262E2F'>" & _MaxText & "</text>" &
+			            "<text x='" & _XMaxLblS & "' y='69' text-anchor='middle' font-family='Segoe UI, sans-serif' font-size='9.5' fill='%23727778'>MAX</text>" &
+			            "<text x='215' y='147' text-anchor='middle' font-family='Segoe UI Semibold, Segoe UI, sans-serif' font-size='10' font-weight='600' fill='%23262E2F'>" & _AxisTitle & "</text>" &
+			            "</svg>"
+			    )
+			```
+		formatString: @
+		isHidden
+		dataCategory: ImageUrl
 		displayFolder: 02 Open Stores
 
 	/// Row membership filter (1 = row belongs to selected/drilled histogram bin; works for both Benchmark left-click and Detail Table drillthrough!)
@@ -1357,11 +1459,109 @@ table _Measures
 		formatString: #,##0
 		displayFolder: 03 Similar Stores
 
-	/// Average peer rent inside histogram bin for Deneb tooltips
+	/// Average peer rent inside histogram bin for Deneb tooltips (single-pass without DimRentVariantDetail fallback)
 	measure 'Similar Stores Hist Bin Mean' = ```
-			CALCULATE([Similar Stores Detail Avg Rent], REMOVEFILTERS(DimRentVariantDetail))
+			VAR _Lo = [Similar Stores Hist Bin Low]
+			VAR _Hi = [Similar Stores Hist Bin High]
+			VAR _IsLast = SELECTEDVALUE(DimSimilarHistBin[BinIndex]) = [Similar Stores Histogram Class Count]
+			RETURN
+			    IF(
+			        NOT ISBLANK(_Lo),
+			        VAR _Peers =
+			            ADDCOLUMNS(
+			                CALCULATETABLE(VALUES(FactSimilarStores[SimilarStoreCode]), REMOVEFILTERS(DimSimilarHistBin)),
+			                "@Val", CALCULATE([Similar Stores Selected Rent], REMOVEFILTERS(DimRentVariantDetail))
+			            )
+			        RETURN
+			            AVERAGEX(
+			                FILTER(_Peers, NOT ISBLANK([@Val]) && [@Val] >= _Lo && IF(_IsLast, [@Val] <= _Hi, [@Val] < _Hi)),
+			                [@Val]
+			            )
+			    )
 			```
 		formatString: #,##0.00
+		displayFolder: 03 Similar Stores
+
+	/// Native SVG Dumbbell Range Plot rendered inside cardVisual for instant zero-iframe loading
+	measure 'Similar Stores Dumbbell SVG' = ```
+			VAR _Min = [Similar Stores Min Rent]
+			VAR _Max = [Similar Stores Max Rent]
+			VAR _Mean = [Similar Stores Avg Rent]
+			VAR _Med = [Similar Stores Median Rent]
+			VAR _Bench = [Benchmark Location Rent]
+			VAR _IsTotal = [Active Rent Variant] = "Total Monthly Rent"
+			VAR _AxisTitle = [Active Rent Axis Label]
+			RETURN
+			    IF(
+			        ISBLANK(_Min) || ISBLANK(_Max),
+			        "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 432 162' width='432' height='162'><text x='216' y='81' text-anchor='middle' dominant-baseline='middle' font-family='Segoe UI, sans-serif' font-size='11' fill='%23727778'>No peers match these filters</text></svg>",
+			        VAR _Hi = MAX(_Max, COALESCE(_Bench, _Max))
+			        VAR _RawMax = MAX(1, _Hi * 1.24)
+			        VAR _RoughStep = DIVIDE(_RawMax, 6)
+			        VAR _Mag = POWER(10, INT(LOG10(MAX(0.001, _RoughStep))))
+			        VAR _Norm = DIVIDE(_RoughStep, _Mag)
+			        VAR _NiceStep = SWITCH(TRUE(), _Norm <= 1, 1, _Norm <= 2, 2, _Norm <= 2.5, 2.5, _Norm <= 5, 5, 10) * _Mag
+			        VAR _DomMax = MAX(_NiceStep, CEILING(_RawMax, _NiceStep))
+			        VAR _TickCount = MIN(10, MAX(1, INT(ROUND(DIVIDE(_DomMax, _NiceStep), 0))))
+			        VAR _X0 = 18
+			        VAR _W = 394
+			        VAR _YMid = 58
+			        VAR _XMin = _X0 + DIVIDE(_Min, _DomMax) * _W
+			        VAR _XMax = _X0 + DIVIDE(_Max, _DomMax) * _W
+			        VAR _XMean = _X0 + DIVIDE(_Mean, _DomMax) * _W
+			        VAR _XMed = _X0 + DIVIDE(_Med, _DomMax) * _W
+			        VAR _XBench = IF(ISBLANK(_Bench), BLANK(), _X0 + DIVIDE(_Bench, _DomMax) * _W)
+			        VAR _XMinS = SUBSTITUTE(FORMAT(_XMin, "0.0"), ",", ".")
+			        VAR _XMaxS = SUBSTITUTE(FORMAT(_XMax, "0.0"), ",", ".")
+			        VAR _XMeanS = SUBSTITUTE(FORMAT(_XMean, "0.0"), ",", ".")
+			        VAR _XMedS = SUBSTITUTE(FORMAT(_XMed, "0.0"), ",", ".")
+			        VAR _XMedL = SUBSTITUTE(FORMAT(_XMed - 7, "0.0"), ",", ".")
+			        VAR _XMedR = SUBSTITUTE(FORMAT(_XMed + 7, "0.0"), ",", ".")
+			        VAR _XBenchS = IF(ISBLANK(_XBench), "", SUBSTITUTE(FORMAT(_XBench, "0.0"), ",", "."))
+			        VAR _XMinLblS = SUBSTITUTE(FORMAT(MAX(26, _XMin - 26), "0.0"), ",", ".")
+			        VAR _XMaxLblS = SUBSTITUTE(FORMAT(MIN(404, _XMax + 26), "0.0"), ",", ".")
+			        VAR _MinText = FORMAT(_Min, IF(_IsTotal, "#,##0", "#,##0.00"))
+			        VAR _MaxText = FORMAT(_Max, IF(_IsTotal, "#,##0", "#,##0.00"))
+			        VAR _TicksSvg =
+			            CONCATENATEX(
+			                GENERATESERIES(0, _TickCount, 1),
+			                VAR _TVal = [Value] * _NiceStep
+			                VAR _TX = _X0 + DIVIDE(_TVal, _DomMax) * _W
+			                VAR _TXS = SUBSTITUTE(FORMAT(_TX, "0.0"), ",", ".")
+			                RETURN
+			                    "<line x1='" & _TXS & "' y1='6' x2='" & _TXS & "' y2='112' stroke='%23D7DEDC' stroke-width='1' stroke-dasharray='2,3'/>" &
+			                    "<text x='" & _TXS & "' y='125' text-anchor='middle' font-family='Segoe UI, sans-serif' font-size='9.5' fill='%23626E6C'>" & FORMAT(_TVal, "#,##0") & "</text>",
+			                "",
+			                [Value],
+			                ASC
+			            )
+			        VAR _BenchSvg =
+			            IF(
+			                ISBLANK(_XBench),
+			                "",
+			                "<circle cx='" & _XBenchS & "' cy='58' r='6.5' fill='%23D9822B' stroke='%230F172A' stroke-width='1.2'/>"
+			            )
+			        RETURN
+			            "data:image/svg+xml;utf8," &
+			            "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 432 162' width='432' height='162'>" &
+			            _TicksSvg &
+			            "<line x1='" & _XMeanS & "' y1='8' x2='" & _XMeanS & "' y2='108' stroke='%23334155' stroke-width='1.4' stroke-dasharray='4,3'/>" &
+			            "<line x1='" & _XMinS & "' y1='58' x2='" & _XMaxS & "' y2='58' stroke='%2349B685' stroke-width='2.5'/>" &
+			            "<line x1='" & _XMinS & "' y1='51' x2='" & _XMinS & "' y2='65' stroke='%2349B685' stroke-width='2.5'/>" &
+			            "<line x1='" & _XMaxS & "' y1='51' x2='" & _XMaxS & "' y2='65' stroke='%2349B685' stroke-width='2.5'/>" &
+			            "<polygon points='" & _XMedS & ",51 " & _XMedR & ",58 " & _XMedS & ",65 " & _XMedL & ",58' fill='%2349B685' stroke='%230F172A' stroke-width='1.2'/>" &
+			            _BenchSvg &
+			            "<text x='" & _XMinLblS & "' y='54' text-anchor='middle' font-family='Segoe UI Semibold, Segoe UI, sans-serif' font-size='10.5' font-weight='600' fill='%23262E2F'>" & _MinText & "</text>" &
+			            "<text x='" & _XMinLblS & "' y='69' text-anchor='middle' font-family='Segoe UI, sans-serif' font-size='9.5' fill='%23727778'>MIN</text>" &
+			            "<text x='" & _XMaxLblS & "' y='54' text-anchor='middle' font-family='Segoe UI Semibold, Segoe UI, sans-serif' font-size='10.5' font-weight='600' fill='%23262E2F'>" & _MaxText & "</text>" &
+			            "<text x='" & _XMaxLblS & "' y='69' text-anchor='middle' font-family='Segoe UI, sans-serif' font-size='9.5' fill='%23727778'>MAX</text>" &
+			            "<text x='215' y='147' text-anchor='middle' font-family='Segoe UI Semibold, Segoe UI, sans-serif' font-size='10' font-weight='600' fill='%23262E2F'>" & _AxisTitle & "</text>" &
+			            "</svg>"
+			    )
+			```
+		formatString: @
+		isHidden
+		dataCategory: ImageUrl
 		displayFolder: 03 Similar Stores
 
 	/// Row membership filter (1 = row belongs to selected/drilled histogram bin; works for both Benchmark left-click and Detail Table drillthrough!)
@@ -1816,11 +2016,109 @@ table _Measures
 		formatString: #,##0
 		displayFolder: 04 Approved Projects
 
-	/// Average peer rent inside histogram bin for Deneb tooltips
+	/// Average peer rent inside histogram bin for Deneb tooltips (single-pass without DimRentVariantDetail fallback)
 	measure 'Projects Hist Bin Mean' = ```
-			CALCULATE([Projects Detail Avg Rent], REMOVEFILTERS(DimRentVariantDetail))
+			VAR _Lo = [Projects Hist Bin Low]
+			VAR _Hi = [Projects Hist Bin High]
+			VAR _IsLast = SELECTEDVALUE(DimProjectsHistBin[BinIndex]) = [Projects Histogram Class Count]
+			RETURN
+			    IF(
+			        NOT ISBLANK(_Lo),
+			        VAR _Peers =
+			            ADDCOLUMNS(
+			                CALCULATETABLE(VALUES(FactApprovedProjects[ProjectCode]), REMOVEFILTERS(DimProjectsHistBin)),
+			                "@Val", CALCULATE([Projects Selected Rent], REMOVEFILTERS(DimRentVariantDetail))
+			            )
+			        RETURN
+			            AVERAGEX(
+			                FILTER(_Peers, NOT ISBLANK([@Val]) && [@Val] >= _Lo && IF(_IsLast, [@Val] <= _Hi, [@Val] < _Hi)),
+			                [@Val]
+			            )
+			    )
 			```
 		formatString: #,##0.00
+		displayFolder: 04 Approved Projects
+
+	/// Native SVG Dumbbell Range Plot rendered inside cardVisual for instant zero-iframe loading
+	measure 'Projects Dumbbell SVG' = ```
+			VAR _Min = [Projects Min Rent]
+			VAR _Max = [Projects Max Rent]
+			VAR _Mean = [Projects Avg Rent]
+			VAR _Med = [Projects Median Rent]
+			VAR _Bench = [Benchmark Location Rent]
+			VAR _IsTotal = [Active Rent Variant] = "Total Monthly Rent"
+			VAR _AxisTitle = [Active Rent Axis Label]
+			RETURN
+			    IF(
+			        ISBLANK(_Min) || ISBLANK(_Max),
+			        "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 432 162' width='432' height='162'><text x='216' y='81' text-anchor='middle' dominant-baseline='middle' font-family='Segoe UI, sans-serif' font-size='11' fill='%23727778'>No peers match these filters</text></svg>",
+			        VAR _Hi = MAX(_Max, COALESCE(_Bench, _Max))
+			        VAR _RawMax = MAX(1, _Hi * 1.24)
+			        VAR _RoughStep = DIVIDE(_RawMax, 6)
+			        VAR _Mag = POWER(10, INT(LOG10(MAX(0.001, _RoughStep))))
+			        VAR _Norm = DIVIDE(_RoughStep, _Mag)
+			        VAR _NiceStep = SWITCH(TRUE(), _Norm <= 1, 1, _Norm <= 2, 2, _Norm <= 2.5, 2.5, _Norm <= 5, 5, 10) * _Mag
+			        VAR _DomMax = MAX(_NiceStep, CEILING(_RawMax, _NiceStep))
+			        VAR _TickCount = MIN(10, MAX(1, INT(ROUND(DIVIDE(_DomMax, _NiceStep), 0))))
+			        VAR _X0 = 18
+			        VAR _W = 394
+			        VAR _YMid = 58
+			        VAR _XMin = _X0 + DIVIDE(_Min, _DomMax) * _W
+			        VAR _XMax = _X0 + DIVIDE(_Max, _DomMax) * _W
+			        VAR _XMean = _X0 + DIVIDE(_Mean, _DomMax) * _W
+			        VAR _XMed = _X0 + DIVIDE(_Med, _DomMax) * _W
+			        VAR _XBench = IF(ISBLANK(_Bench), BLANK(), _X0 + DIVIDE(_Bench, _DomMax) * _W)
+			        VAR _XMinS = SUBSTITUTE(FORMAT(_XMin, "0.0"), ",", ".")
+			        VAR _XMaxS = SUBSTITUTE(FORMAT(_XMax, "0.0"), ",", ".")
+			        VAR _XMeanS = SUBSTITUTE(FORMAT(_XMean, "0.0"), ",", ".")
+			        VAR _XMedS = SUBSTITUTE(FORMAT(_XMed, "0.0"), ",", ".")
+			        VAR _XMedL = SUBSTITUTE(FORMAT(_XMed - 7, "0.0"), ",", ".")
+			        VAR _XMedR = SUBSTITUTE(FORMAT(_XMed + 7, "0.0"), ",", ".")
+			        VAR _XBenchS = IF(ISBLANK(_XBench), "", SUBSTITUTE(FORMAT(_XBench, "0.0"), ",", "."))
+			        VAR _XMinLblS = SUBSTITUTE(FORMAT(MAX(26, _XMin - 26), "0.0"), ",", ".")
+			        VAR _XMaxLblS = SUBSTITUTE(FORMAT(MIN(404, _XMax + 26), "0.0"), ",", ".")
+			        VAR _MinText = FORMAT(_Min, IF(_IsTotal, "#,##0", "#,##0.00"))
+			        VAR _MaxText = FORMAT(_Max, IF(_IsTotal, "#,##0", "#,##0.00"))
+			        VAR _TicksSvg =
+			            CONCATENATEX(
+			                GENERATESERIES(0, _TickCount, 1),
+			                VAR _TVal = [Value] * _NiceStep
+			                VAR _TX = _X0 + DIVIDE(_TVal, _DomMax) * _W
+			                VAR _TXS = SUBSTITUTE(FORMAT(_TX, "0.0"), ",", ".")
+			                RETURN
+			                    "<line x1='" & _TXS & "' y1='6' x2='" & _TXS & "' y2='112' stroke='%23D7DEDC' stroke-width='1' stroke-dasharray='2,3'/>" &
+			                    "<text x='" & _TXS & "' y='125' text-anchor='middle' font-family='Segoe UI, sans-serif' font-size='9.5' fill='%23626E6C'>" & FORMAT(_TVal, "#,##0") & "</text>",
+			                "",
+			                [Value],
+			                ASC
+			            )
+			        VAR _BenchSvg =
+			            IF(
+			                ISBLANK(_XBench),
+			                "",
+			                "<circle cx='" & _XBenchS & "' cy='58' r='6.5' fill='%23D9822B' stroke='%230F172A' stroke-width='1.2'/>"
+			            )
+			        RETURN
+			            "data:image/svg+xml;utf8," &
+			            "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 432 162' width='432' height='162'>" &
+			            _TicksSvg &
+			            "<line x1='" & _XMeanS & "' y1='8' x2='" & _XMeanS & "' y2='108' stroke='%23334155' stroke-width='1.4' stroke-dasharray='4,3'/>" &
+			            "<line x1='" & _XMinS & "' y1='58' x2='" & _XMaxS & "' y2='58' stroke='%23BA5706' stroke-width='2.5'/>" &
+			            "<line x1='" & _XMinS & "' y1='51' x2='" & _XMinS & "' y2='65' stroke='%23BA5706' stroke-width='2.5'/>" &
+			            "<line x1='" & _XMaxS & "' y1='51' x2='" & _XMaxS & "' y2='65' stroke='%23BA5706' stroke-width='2.5'/>" &
+			            "<polygon points='" & _XMedS & ",51 " & _XMedR & ",58 " & _XMedS & ",65 " & _XMedL & ",58' fill='%23BA5706' stroke='%230F172A' stroke-width='1.2'/>" &
+			            _BenchSvg &
+			            "<text x='" & _XMinLblS & "' y='54' text-anchor='middle' font-family='Segoe UI Semibold, Segoe UI, sans-serif' font-size='10.5' font-weight='600' fill='%23262E2F'>" & _MinText & "</text>" &
+			            "<text x='" & _XMinLblS & "' y='69' text-anchor='middle' font-family='Segoe UI, sans-serif' font-size='9.5' fill='%23727778'>MIN</text>" &
+			            "<text x='" & _XMaxLblS & "' y='54' text-anchor='middle' font-family='Segoe UI Semibold, Segoe UI, sans-serif' font-size='10.5' font-weight='600' fill='%23262E2F'>" & _MaxText & "</text>" &
+			            "<text x='" & _XMaxLblS & "' y='69' text-anchor='middle' font-family='Segoe UI, sans-serif' font-size='9.5' fill='%23727778'>MAX</text>" &
+			            "<text x='215' y='147' text-anchor='middle' font-family='Segoe UI Semibold, Segoe UI, sans-serif' font-size='10' font-weight='600' fill='%23262E2F'>" & _AxisTitle & "</text>" &
+			            "</svg>"
+			    )
+			```
+		formatString: @
+		isHidden
+		dataCategory: ImageUrl
 		displayFolder: 04 Approved Projects
 
 	/// Row membership filter (1 = row belongs to selected/drilled histogram bin; works for both Benchmark left-click and Detail Table drillthrough!)
@@ -2275,11 +2573,109 @@ table _Measures
 		formatString: #,##0
 		displayFolder: 05 Market Listings
 
-	/// Average peer rent inside histogram bin for Deneb tooltips
+	/// Average peer rent inside histogram bin for Deneb tooltips (single-pass without DimRentVariantDetail fallback)
 	measure 'Listings Hist Bin Mean' = ```
-			CALCULATE([Listings Detail Avg Rent], REMOVEFILTERS(DimRentVariantDetail))
+			VAR _Lo = [Listings Hist Bin Low]
+			VAR _Hi = [Listings Hist Bin High]
+			VAR _IsLast = SELECTEDVALUE(DimListingsHistBin[BinIndex]) = [Listings Histogram Class Count]
+			RETURN
+			    IF(
+			        NOT ISBLANK(_Lo),
+			        VAR _Peers =
+			            ADDCOLUMNS(
+			                CALCULATETABLE(VALUES(FactMarketListings[ListingID]), REMOVEFILTERS(DimListingsHistBin)),
+			                "@Val", CALCULATE([Listings Selected Rent], REMOVEFILTERS(DimRentVariantDetail))
+			            )
+			        RETURN
+			            AVERAGEX(
+			                FILTER(_Peers, NOT ISBLANK([@Val]) && [@Val] >= _Lo && IF(_IsLast, [@Val] <= _Hi, [@Val] < _Hi)),
+			                [@Val]
+			            )
+			    )
 			```
 		formatString: #,##0.00
+		displayFolder: 05 Market Listings
+
+	/// Native SVG Dumbbell Range Plot rendered inside cardVisual for instant zero-iframe loading
+	measure 'Listings Dumbbell SVG' = ```
+			VAR _Min = [Listings Min Rent]
+			VAR _Max = [Listings Max Rent]
+			VAR _Mean = [Listings Avg Rent]
+			VAR _Med = [Listings Median Rent]
+			VAR _Bench = [Benchmark Location Rent]
+			VAR _IsTotal = [Active Rent Variant] = "Total Monthly Rent"
+			VAR _AxisTitle = [Active Rent Axis Label]
+			RETURN
+			    IF(
+			        ISBLANK(_Min) || ISBLANK(_Max),
+			        "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 432 162' width='432' height='162'><text x='216' y='81' text-anchor='middle' dominant-baseline='middle' font-family='Segoe UI, sans-serif' font-size='11' fill='%23727778'>No peers match these filters</text></svg>",
+			        VAR _Hi = MAX(_Max, COALESCE(_Bench, _Max))
+			        VAR _RawMax = MAX(1, _Hi * 1.24)
+			        VAR _RoughStep = DIVIDE(_RawMax, 6)
+			        VAR _Mag = POWER(10, INT(LOG10(MAX(0.001, _RoughStep))))
+			        VAR _Norm = DIVIDE(_RoughStep, _Mag)
+			        VAR _NiceStep = SWITCH(TRUE(), _Norm <= 1, 1, _Norm <= 2, 2, _Norm <= 2.5, 2.5, _Norm <= 5, 5, 10) * _Mag
+			        VAR _DomMax = MAX(_NiceStep, CEILING(_RawMax, _NiceStep))
+			        VAR _TickCount = MIN(10, MAX(1, INT(ROUND(DIVIDE(_DomMax, _NiceStep), 0))))
+			        VAR _X0 = 18
+			        VAR _W = 394
+			        VAR _YMid = 58
+			        VAR _XMin = _X0 + DIVIDE(_Min, _DomMax) * _W
+			        VAR _XMax = _X0 + DIVIDE(_Max, _DomMax) * _W
+			        VAR _XMean = _X0 + DIVIDE(_Mean, _DomMax) * _W
+			        VAR _XMed = _X0 + DIVIDE(_Med, _DomMax) * _W
+			        VAR _XBench = IF(ISBLANK(_Bench), BLANK(), _X0 + DIVIDE(_Bench, _DomMax) * _W)
+			        VAR _XMinS = SUBSTITUTE(FORMAT(_XMin, "0.0"), ",", ".")
+			        VAR _XMaxS = SUBSTITUTE(FORMAT(_XMax, "0.0"), ",", ".")
+			        VAR _XMeanS = SUBSTITUTE(FORMAT(_XMean, "0.0"), ",", ".")
+			        VAR _XMedS = SUBSTITUTE(FORMAT(_XMed, "0.0"), ",", ".")
+			        VAR _XMedL = SUBSTITUTE(FORMAT(_XMed - 7, "0.0"), ",", ".")
+			        VAR _XMedR = SUBSTITUTE(FORMAT(_XMed + 7, "0.0"), ",", ".")
+			        VAR _XBenchS = IF(ISBLANK(_XBench), "", SUBSTITUTE(FORMAT(_XBench, "0.0"), ",", "."))
+			        VAR _XMinLblS = SUBSTITUTE(FORMAT(MAX(26, _XMin - 26), "0.0"), ",", ".")
+			        VAR _XMaxLblS = SUBSTITUTE(FORMAT(MIN(404, _XMax + 26), "0.0"), ",", ".")
+			        VAR _MinText = FORMAT(_Min, IF(_IsTotal, "#,##0", "#,##0.00"))
+			        VAR _MaxText = FORMAT(_Max, IF(_IsTotal, "#,##0", "#,##0.00"))
+			        VAR _TicksSvg =
+			            CONCATENATEX(
+			                GENERATESERIES(0, _TickCount, 1),
+			                VAR _TVal = [Value] * _NiceStep
+			                VAR _TX = _X0 + DIVIDE(_TVal, _DomMax) * _W
+			                VAR _TXS = SUBSTITUTE(FORMAT(_TX, "0.0"), ",", ".")
+			                RETURN
+			                    "<line x1='" & _TXS & "' y1='6' x2='" & _TXS & "' y2='112' stroke='%23D7DEDC' stroke-width='1' stroke-dasharray='2,3'/>" &
+			                    "<text x='" & _TXS & "' y='125' text-anchor='middle' font-family='Segoe UI, sans-serif' font-size='9.5' fill='%23626E6C'>" & FORMAT(_TVal, "#,##0") & "</text>",
+			                "",
+			                [Value],
+			                ASC
+			            )
+			        VAR _BenchSvg =
+			            IF(
+			                ISBLANK(_XBench),
+			                "",
+			                "<circle cx='" & _XBenchS & "' cy='58' r='6.5' fill='%23D9822B' stroke='%230F172A' stroke-width='1.2'/>"
+			            )
+			        RETURN
+			            "data:image/svg+xml;utf8," &
+			            "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 432 162' width='432' height='162'>" &
+			            _TicksSvg &
+			            "<line x1='" & _XMeanS & "' y1='8' x2='" & _XMeanS & "' y2='108' stroke='%23334155' stroke-width='1.4' stroke-dasharray='4,3'/>" &
+			            "<line x1='" & _XMinS & "' y1='58' x2='" & _XMaxS & "' y2='58' stroke='%2362C4DF' stroke-width='2.5'/>" &
+			            "<line x1='" & _XMinS & "' y1='51' x2='" & _XMinS & "' y2='65' stroke='%2362C4DF' stroke-width='2.5'/>" &
+			            "<line x1='" & _XMaxS & "' y1='51' x2='" & _XMaxS & "' y2='65' stroke='%2362C4DF' stroke-width='2.5'/>" &
+			            "<polygon points='" & _XMedS & ",51 " & _XMedR & ",58 " & _XMedS & ",65 " & _XMedL & ",58' fill='%2362C4DF' stroke='%230F172A' stroke-width='1.2'/>" &
+			            _BenchSvg &
+			            "<text x='" & _XMinLblS & "' y='54' text-anchor='middle' font-family='Segoe UI Semibold, Segoe UI, sans-serif' font-size='10.5' font-weight='600' fill='%23262E2F'>" & _MinText & "</text>" &
+			            "<text x='" & _XMinLblS & "' y='69' text-anchor='middle' font-family='Segoe UI, sans-serif' font-size='9.5' fill='%23727778'>MIN</text>" &
+			            "<text x='" & _XMaxLblS & "' y='54' text-anchor='middle' font-family='Segoe UI Semibold, Segoe UI, sans-serif' font-size='10.5' font-weight='600' fill='%23262E2F'>" & _MaxText & "</text>" &
+			            "<text x='" & _XMaxLblS & "' y='69' text-anchor='middle' font-family='Segoe UI, sans-serif' font-size='9.5' fill='%23727778'>MAX</text>" &
+			            "<text x='215' y='147' text-anchor='middle' font-family='Segoe UI Semibold, Segoe UI, sans-serif' font-size='10' font-weight='600' fill='%23262E2F'>" & _AxisTitle & "</text>" &
+			            "</svg>"
+			    )
+			```
+		formatString: @
+		isHidden
+		dataCategory: ImageUrl
 		displayFolder: 05 Market Listings
 
 	/// Row membership filter (1 = row belongs to selected/drilled histogram bin; works for both Benchmark left-click and Detail Table drillthrough!)

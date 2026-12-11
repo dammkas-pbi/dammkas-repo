@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.5.0/schema.json",
   "name": "c000000000000000027f",
   "position": {
-    "x": 1384,
-    "y": 1006,
-    "z": 20410,
-    "width": 214,
-    "height": 40,
-    "tabOrder": 20410
+    "x": 1800,
+    "y": 35,
+    "z": 20400,
+    "width": 84,
+    "height": 38,
+    "tabOrder": 20400
   },
   "visual": {
     "visualType": "actionButton",
@@ -29,7 +29,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Clear Workspace Slicers'"
+                  "Value": "'Close'"
                 }
               }
             },
@@ -52,7 +52,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#262E2F'"
+                      "Value": "'#FFFFFF'"
                     }
                   }
                 }
@@ -159,7 +159,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#F7F8F7'"
+                      "Value": "'#364340'"
                     }
                   }
                 }
@@ -184,7 +184,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#D7DEDC'"
+                      "Value": "'#262E2F'"
                     }
                   }
                 }
@@ -350,14 +350,21 @@
             "type": {
               "expr": {
                 "Literal": {
-                  "Value": "'ClearAllSlicers'"
+                  "Value": "'Bookmark'"
+                }
+              }
+            },
+            "bookmark": {
+              "expr": {
+                "Literal": {
+                  "Value": "'b0000000000000000278'"
                 }
               }
             },
             "tooltip": {
               "expr": {
                 "Literal": {
-                  "Value": "'Clear active slicers across all workspace views'"
+                  "Value": "'Close Detail Table - Approved Projects Filters panel'"
                 }
               }
             }

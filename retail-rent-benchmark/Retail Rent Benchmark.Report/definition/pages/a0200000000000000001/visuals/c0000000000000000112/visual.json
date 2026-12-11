@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.5.0/schema.json",
   "name": "c0000000000000000112",
   "position": {
-    "x": 1641,
-    "y": 336,
-    "z": 20345,
+    "x": 1384,
+    "y": 222,
+    "z": 20320,
     "width": 243,
-    "height": 80,
-    "tabOrder": 20345
+    "height": 104,
+    "tabOrder": 20320
   },
   "visual": {
     "visualType": "slicer",
@@ -20,14 +20,14 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "DimPremisesType"
+                      "Entity": "DimSalesArea"
                     }
                   },
-                  "Property": "PremisesType"
+                  "Property": "SalesAreaSqm"
                 }
               },
-              "queryRef": "DimPremisesType.PremisesType",
-              "nativeQueryRef": "PremisesType"
+              "queryRef": "DimSalesArea.SalesAreaSqm",
+              "nativeQueryRef": "SalesAreaSqm"
             }
           ]
         }
@@ -40,7 +40,7 @@
             "mode": {
               "expr": {
                 "Literal": {
-                  "Value": "'Dropdown'"
+                  "Value": "'Between'"
                 }
               }
             }
@@ -60,27 +60,45 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Peer Premises Type'"
+                  "Value": "'Sales Area (m²)'"
                 }
               }
             }
           }
         }
       ],
-      "selection": [
+      "slider": [
         {
           "properties": {
-            "singleSelect": {
+            "show": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "true"
                 }
               }
             },
-            "strictSingleSelect": {
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#485754'"
+                    }
+                  }
+                }
+              }
+            },
+            "handleWidth": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "3D"
+                }
+              }
+            },
+            "handleHeight": {
+              "expr": {
+                "Literal": {
+                  "Value": "16D"
                 }
               }
             }
@@ -194,7 +212,7 @@
       ]
     },
     "syncGroup": {
-      "groupName": "Sync_PremType",
+      "groupName": "Sync_SalesArea",
       "fieldChanges": true,
       "filterChanges": true
     }

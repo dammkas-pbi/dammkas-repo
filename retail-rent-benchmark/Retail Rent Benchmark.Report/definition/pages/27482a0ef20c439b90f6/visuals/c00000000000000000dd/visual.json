@@ -142,14 +142,14 @@
             "iconSize": {
               "expr": {
                 "Literal": {
-                  "Value": "14D"
+                  "Value": "13D"
                 }
               }
             },
             "rightMargin": {
               "expr": {
                 "Literal": {
-                  "Value": "6L"
+                  "Value": "8L"
                 }
               }
             },
@@ -158,7 +158,7 @@
                 "name": {
                   "expr": {
                     "Literal": {
-                      "Value": "'filter-funnel.png'"
+                      "Value": "'icon_funnel_sage_1712000007.png'"
                     }
                   }
                 },

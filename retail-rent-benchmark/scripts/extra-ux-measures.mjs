@@ -18,7 +18,8 @@ export function buildExtraUxMeasuresTmdl() {
       totalRentExpr: `IF(COALESCE(SELECTEDVALUE(DimRentSource[RentSource]), "Indexed Contract Rent") = "Indexed Contract Rent", AVERAGE(FactOpenStores[ContractRentTotal]), AVERAGE(FactOpenStores[L6MAvgRentTotal]))`,
       maxTotalRentExpr: `IF(COALESCE(SELECTEDVALUE(DimRentSource[RentSource]), "Indexed Contract Rent") = "Indexed Contract Rent", MAX(FactOpenStores[ContractRentTotal]), MAX(FactOpenStores[L6MAvgRentTotal]))`,
       prefix: 'Open Stores',
-      panelLabel: 'Open Stores'
+      panelLabel: 'Open Stores',
+      colorHex: '#14245A'
     },
     {
       key: 'Similar Stores',
@@ -35,7 +36,8 @@ export function buildExtraUxMeasuresTmdl() {
       totalRentExpr: `IF(COALESCE(SELECTEDVALUE(DimRentSource[RentSource]), "Indexed Contract Rent") = "Indexed Contract Rent", AVERAGE(FactSimilarStores[ContractRentTotal]), AVERAGE(FactSimilarStores[L6MAvgRentTotal]))`,
       maxTotalRentExpr: `IF(COALESCE(SELECTEDVALUE(DimRentSource[RentSource]), "Indexed Contract Rent") = "Indexed Contract Rent", MAX(FactSimilarStores[ContractRentTotal]), MAX(FactSimilarStores[L6MAvgRentTotal]))`,
       prefix: 'Similar Stores',
-      panelLabel: 'Similar Stores'
+      panelLabel: 'Similar Stores',
+      colorHex: '#49B685'
     },
     {
       key: 'Approved Projects',
@@ -52,7 +54,8 @@ export function buildExtraUxMeasuresTmdl() {
       totalRentExpr: `AVERAGE(FactApprovedProjects[ContractRentTotal])`,
       maxTotalRentExpr: `MAX(FactApprovedProjects[ContractRentTotal])`,
       prefix: 'Projects',
-      panelLabel: 'Approved Projects'
+      panelLabel: 'Approved Projects',
+      colorHex: '#BA5706'
     },
     {
       key: 'Market Listings',
@@ -69,7 +72,8 @@ export function buildExtraUxMeasuresTmdl() {
       totalRentExpr: `AVERAGE(FactMarketListings[AskingRentTotal])`,
       maxTotalRentExpr: `MAX(FactMarketListings[AskingRentTotal])`,
       prefix: 'Listings',
-      panelLabel: 'Market Listings'
+      panelLabel: 'Market Listings',
+      colorHex: '#62C4DF'
     }
   ];
 
@@ -101,7 +105,7 @@ export function buildExtraUxMeasuresTmdl() {
 \t\tdisplayFolder: 07 Dynamic Labels
 
 \t/// Static hover badge label wired to Tooltip - Rent Metrics Info
-\tmeasure 'Metrics Guide Badge' = "ⓘ Metrics Guide"
+\tmeasure 'Metrics Guide Badge' = "ⓘ Guide"
 \t\tformatString: @
 \t\tdisplayFolder: 07 Dynamic Labels
 
@@ -150,17 +154,21 @@ export function buildExtraUxMeasuresTmdl() {
 \t\tdisplayFolder: 07 Dynamic Labels
 
 \t/// Count of active slicers in Location Filters drawer (unaffected by table row clicks via NoFilter interaction)
-\tmeasure 'Location Filters Button Label' = \`\`\`
-\t\t\tVAR _Cnt =
-\t\t\t    INT(ISFILTERED(DimLocation[City])) +
-\t\t\t    INT(ISFILTERED(DimLocation[Voivodeship])) +
-\t\t\t    INT(ISFILTERED(DimLocation[LocationType])) +
-\t\t\t    INT(ISFILTERED(DimLocation[PremisesType])) +
-\t\t\t    INT(ISFILTERED(DimLocation[ExpansionManager])) +
-\t\t\t    INT(ISFILTERED(DimLocation[StoreStatus])) +
-\t\t\t    INT(ISFILTERED(DimLocation[LocationIDText]))
-\t\t\tRETURN "Location Filters (" & _Cnt & ")"
+\tmeasure 'Location Filter Count' = \`\`\`
+\t\t\tINT(ISFILTERED(DimLocation[City])) +
+\t\t\tINT(ISFILTERED(DimLocation[Voivodeship])) +
+\t\t\tINT(ISFILTERED(DimLocation[LocationType])) +
+\t\t\tINT(ISFILTERED(DimLocation[PremisesType])) +
+\t\t\tINT(ISFILTERED(DimLocation[ExpansionManager])) +
+\t\t\tINT(ISFILTERED(DimLocation[StoreStatus])) +
+\t\t\tINT(ISFILTERED(DimLocation[LocationIDText]))
 \t\t\t\`\`\`
+\t\tformatString: 0
+\t\tisHidden
+\t\tdisplayFolder: 07 Dynamic Labels
+
+\t/// Dynamic label for Location Filters drawer button
+\tmeasure 'Location Filters Button Label' = "Location Filters (" & [Location Filter Count] & ")"
 \t\tformatString: @
 \t\tdisplayFolder: 07 Dynamic Labels
 
@@ -335,6 +343,8 @@ export function buildExtraUxMeasuresTmdl() {
     const maxSource = `CALCULATE([${p} Max Rent], REMOVEFILTERS(${g.binTable}), REMOVEFILTERS(DimRentVariantDetail))`;
     const classesRef = `[${p} Histogram Class Count]`;
 
+    const colorUrl = g.colorHex.replace('#', '%23');
+
     out += `
 \t/// Dynamic panel header for ${g.panelLabel} showing live peer count
 \tmeasure '${p} Panel Title' = "${g.panelLabel} (" & COALESCE(FORMAT([${p} Count], "#,##0"), "0") & ")"
@@ -486,11 +496,109 @@ export function buildExtraUxMeasuresTmdl() {
 \t\tformatString: #,##0
 \t\tdisplayFolder: ${g.folder}
 
-\t/// Average peer rent inside histogram bin for Deneb tooltips
+\t/// Average peer rent inside histogram bin for Deneb tooltips (single-pass without DimRentVariantDetail fallback)
 \tmeasure '${p} Hist Bin Mean' = \`\`\`
-\t\t\tCALCULATE([${p} Detail Avg Rent], REMOVEFILTERS(DimRentVariantDetail))
+\t\t\tVAR _Lo = [${p} Hist Bin Low]
+\t\t\tVAR _Hi = [${p} Hist Bin High]
+\t\t\tVAR _IsLast = SELECTEDVALUE(${item}) = ${classesRef}
+\t\t\tRETURN
+\t\t\t    IF(
+\t\t\t        NOT ISBLANK(_Lo),
+\t\t\t        VAR _Peers =
+\t\t\t            ADDCOLUMNS(
+\t\t\t                CALCULATETABLE(${ids}, REMOVEFILTERS(${g.binTable})),
+\t\t\t                "@Val", ${sourceRent}
+\t\t\t            )
+\t\t\t        RETURN
+\t\t\t            AVERAGEX(
+\t\t\t                FILTER(_Peers, NOT ISBLANK([@Val]) && [@Val] >= _Lo && IF(_IsLast, [@Val] <= _Hi, [@Val] < _Hi)),
+\t\t\t                [@Val]
+\t\t\t            )
+\t\t\t    )
 \t\t\t\`\`\`
 \t\tformatString: #,##0.00
+\t\tdisplayFolder: ${g.folder}
+
+\t/// Native SVG Dumbbell Range Plot rendered inside cardVisual for instant zero-iframe loading
+\tmeasure '${p} Dumbbell SVG' = \`\`\`
+\t\t\tVAR _Min = [${p} Min Rent]
+\t\t\tVAR _Max = [${p} Max Rent]
+\t\t\tVAR _Mean = [${p} Avg Rent]
+\t\t\tVAR _Med = [${p} Median Rent]
+\t\t\tVAR _Bench = [Benchmark Location Rent]
+\t\t\tVAR _IsTotal = [Active Rent Variant] = "Total Monthly Rent"
+\t\t\tVAR _AxisTitle = [Active Rent Axis Label]
+\t\t\tRETURN
+\t\t\t    IF(
+\t\t\t        ISBLANK(_Min) || ISBLANK(_Max),
+\t\t\t        "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 432 162' width='432' height='162'><text x='216' y='81' text-anchor='middle' dominant-baseline='middle' font-family='Segoe UI, sans-serif' font-size='11' fill='%23727778'>No peers match these filters</text></svg>",
+\t\t\t        VAR _Hi = MAX(_Max, COALESCE(_Bench, _Max))
+\t\t\t        VAR _RawMax = MAX(1, _Hi * 1.24)
+\t\t\t        VAR _RoughStep = DIVIDE(_RawMax, 6)
+\t\t\t        VAR _Mag = POWER(10, INT(LOG10(MAX(0.001, _RoughStep))))
+\t\t\t        VAR _Norm = DIVIDE(_RoughStep, _Mag)
+\t\t\t        VAR _NiceStep = SWITCH(TRUE(), _Norm <= 1, 1, _Norm <= 2, 2, _Norm <= 2.5, 2.5, _Norm <= 5, 5, 10) * _Mag
+\t\t\t        VAR _DomMax = MAX(_NiceStep, CEILING(_RawMax, _NiceStep))
+\t\t\t        VAR _TickCount = MIN(10, MAX(1, INT(ROUND(DIVIDE(_DomMax, _NiceStep), 0))))
+\t\t\t        VAR _X0 = 18
+\t\t\t        VAR _W = 394
+\t\t\t        VAR _YMid = 58
+\t\t\t        VAR _XMin = _X0 + DIVIDE(_Min, _DomMax) * _W
+\t\t\t        VAR _XMax = _X0 + DIVIDE(_Max, _DomMax) * _W
+\t\t\t        VAR _XMean = _X0 + DIVIDE(_Mean, _DomMax) * _W
+\t\t\t        VAR _XMed = _X0 + DIVIDE(_Med, _DomMax) * _W
+\t\t\t        VAR _XBench = IF(ISBLANK(_Bench), BLANK(), _X0 + DIVIDE(_Bench, _DomMax) * _W)
+\t\t\t        VAR _XMinS = SUBSTITUTE(FORMAT(_XMin, "0.0"), ",", ".")
+\t\t\t        VAR _XMaxS = SUBSTITUTE(FORMAT(_XMax, "0.0"), ",", ".")
+\t\t\t        VAR _XMeanS = SUBSTITUTE(FORMAT(_XMean, "0.0"), ",", ".")
+\t\t\t        VAR _XMedS = SUBSTITUTE(FORMAT(_XMed, "0.0"), ",", ".")
+\t\t\t        VAR _XMedL = SUBSTITUTE(FORMAT(_XMed - 7, "0.0"), ",", ".")
+\t\t\t        VAR _XMedR = SUBSTITUTE(FORMAT(_XMed + 7, "0.0"), ",", ".")
+\t\t\t        VAR _XBenchS = IF(ISBLANK(_XBench), "", SUBSTITUTE(FORMAT(_XBench, "0.0"), ",", "."))
+\t\t\t        VAR _XMinLblS = SUBSTITUTE(FORMAT(MAX(26, _XMin - 26), "0.0"), ",", ".")
+\t\t\t        VAR _XMaxLblS = SUBSTITUTE(FORMAT(MIN(404, _XMax + 26), "0.0"), ",", ".")
+\t\t\t        VAR _MinText = FORMAT(_Min, IF(_IsTotal, "#,##0", "#,##0.00"))
+\t\t\t        VAR _MaxText = FORMAT(_Max, IF(_IsTotal, "#,##0", "#,##0.00"))
+\t\t\t        VAR _TicksSvg =
+\t\t\t            CONCATENATEX(
+\t\t\t                GENERATESERIES(0, _TickCount, 1),
+\t\t\t                VAR _TVal = [Value] * _NiceStep
+\t\t\t                VAR _TX = _X0 + DIVIDE(_TVal, _DomMax) * _W
+\t\t\t                VAR _TXS = SUBSTITUTE(FORMAT(_TX, "0.0"), ",", ".")
+\t\t\t                RETURN
+\t\t\t                    "<line x1='" & _TXS & "' y1='6' x2='" & _TXS & "' y2='112' stroke='%23D7DEDC' stroke-width='1' stroke-dasharray='2,3'/>" &
+\t\t\t                    "<text x='" & _TXS & "' y='125' text-anchor='middle' font-family='Segoe UI, sans-serif' font-size='9.5' fill='%23626E6C'>" & FORMAT(_TVal, "#,##0") & "</text>",
+\t\t\t                "",
+\t\t\t                [Value],
+\t\t\t                ASC
+\t\t\t            )
+\t\t\t        VAR _BenchSvg =
+\t\t\t            IF(
+\t\t\t                ISBLANK(_XBench),
+\t\t\t                "",
+\t\t\t                "<circle cx='" & _XBenchS & "' cy='58' r='6.5' fill='%23D9822B' stroke='%230F172A' stroke-width='1.2'/>"
+\t\t\t            )
+\t\t\t        RETURN
+\t\t\t            "data:image/svg+xml;utf8," &
+\t\t\t            "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 432 162' width='432' height='162'>" &
+\t\t\t            _TicksSvg &
+\t\t\t            "<line x1='" & _XMeanS & "' y1='8' x2='" & _XMeanS & "' y2='108' stroke='%23334155' stroke-width='1.4' stroke-dasharray='4,3'/>" &
+\t\t\t            "<line x1='" & _XMinS & "' y1='58' x2='" & _XMaxS & "' y2='58' stroke='${colorUrl}' stroke-width='2.5'/>" &
+\t\t\t            "<line x1='" & _XMinS & "' y1='51' x2='" & _XMinS & "' y2='65' stroke='${colorUrl}' stroke-width='2.5'/>" &
+\t\t\t            "<line x1='" & _XMaxS & "' y1='51' x2='" & _XMaxS & "' y2='65' stroke='${colorUrl}' stroke-width='2.5'/>" &
+\t\t\t            "<polygon points='" & _XMedS & ",51 " & _XMedR & ",58 " & _XMedS & ",65 " & _XMedL & ",58' fill='${colorUrl}' stroke='%230F172A' stroke-width='1.2'/>" &
+\t\t\t            _BenchSvg &
+\t\t\t            "<text x='" & _XMinLblS & "' y='54' text-anchor='middle' font-family='Segoe UI Semibold, Segoe UI, sans-serif' font-size='10.5' font-weight='600' fill='%23262E2F'>" & _MinText & "</text>" &
+\t\t\t            "<text x='" & _XMinLblS & "' y='69' text-anchor='middle' font-family='Segoe UI, sans-serif' font-size='9.5' fill='%23727778'>MIN</text>" &
+\t\t\t            "<text x='" & _XMaxLblS & "' y='54' text-anchor='middle' font-family='Segoe UI Semibold, Segoe UI, sans-serif' font-size='10.5' font-weight='600' fill='%23262E2F'>" & _MaxText & "</text>" &
+\t\t\t            "<text x='" & _XMaxLblS & "' y='69' text-anchor='middle' font-family='Segoe UI, sans-serif' font-size='9.5' fill='%23727778'>MAX</text>" &
+\t\t\t            "<text x='215' y='147' text-anchor='middle' font-family='Segoe UI Semibold, Segoe UI, sans-serif' font-size='10' font-weight='600' fill='%23262E2F'>" & _AxisTitle & "</text>" &
+\t\t\t            "</svg>"
+\t\t\t    )
+\t\t\t\`\`\`
+\t\tformatString: @
+\t\tisHidden
+\t\tdataCategory: ImageUrl
 \t\tdisplayFolder: ${g.folder}
 
 \t/// Row membership filter (1 = row belongs to selected/drilled histogram bin; works for both Benchmark left-click and Detail Table drillthrough!)
@@ -701,7 +809,9 @@ export function buildExtraUxMeasuresTmdl() {
 `;
 
     for (const stat of ['Avg', 'Median', 'Min', 'Max']) {
-      out += `
+      const colorUrl = g.colorHex.replace('#', '%23');
+
+    out += `
 \t/// Signed rent difference (${stat} minus Selected Site) for conditional formatting pills
 \tmeasure '${p} ${stat} Diff' = \`\`\`
 \t\t\tVAR _Peer = [${p} ${stat} Rent]

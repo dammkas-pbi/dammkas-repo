@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.5.0/schema.json",
   "name": "c000000000000000010a",
   "position": {
-    "x": 1365,
-    "y": 83,
-    "z": 20110,
-    "width": 538,
-    "height": 10,
-    "tabOrder": 20110
+    "x": 0,
+    "y": 0,
+    "z": 19500,
+    "width": 1920,
+    "height": 1080,
+    "tabOrder": 19500
   },
   "visual": {
     "visualType": "shape",
@@ -40,7 +40,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#485754'"
+                      "Value": "'#262E2F'"
                     }
                   }
                 }
@@ -49,7 +49,7 @@
             "transparency": {
               "expr": {
                 "Literal": {
-                  "Value": "0D"
+                  "Value": "66D"
                 }
               }
             }

@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.5.0/schema.json",
   "name": "c0000000000000000111",
   "position": {
-    "x": 1384,
-    "y": 336,
-    "z": 20340,
+    "x": 1641,
+    "y": 108,
+    "z": 20305,
     "width": 243,
-    "height": 80,
-    "tabOrder": 20340
+    "height": 104,
+    "tabOrder": 20305
   },
   "visual": {
     "visualType": "slicer",
@@ -20,14 +20,14 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "DimLocationType"
+                      "Entity": "DimStoreAge"
                     }
                   },
-                  "Property": "LocationType"
+                  "Property": "StoreAgeMonths"
                 }
               },
-              "queryRef": "DimLocationType.LocationType",
-              "nativeQueryRef": "LocationType"
+              "queryRef": "DimStoreAge.StoreAgeMonths",
+              "nativeQueryRef": "StoreAgeMonths"
             }
           ]
         }
@@ -40,7 +40,7 @@
             "mode": {
               "expr": {
                 "Literal": {
-                  "Value": "'Dropdown'"
+                  "Value": "'Between'"
                 }
               }
             }
@@ -60,27 +60,45 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Peer Location Type'"
+                  "Value": "'Store Age (Months)'"
                 }
               }
             }
           }
         }
       ],
-      "selection": [
+      "slider": [
         {
           "properties": {
-            "singleSelect": {
+            "show": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "true"
                 }
               }
             },
-            "strictSingleSelect": {
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#485754'"
+                    }
+                  }
+                }
+              }
+            },
+            "handleWidth": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "3D"
+                }
+              }
+            },
+            "handleHeight": {
+              "expr": {
+                "Literal": {
+                  "Value": "16D"
                 }
               }
             }
@@ -194,7 +212,7 @@
       ]
     },
     "syncGroup": {
-      "groupName": "Sync_LocType",
+      "groupName": "Sync_StoreAge",
       "fieldChanges": true,
       "filterChanges": true
     }
