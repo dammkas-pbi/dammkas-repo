@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#edede9">
-  <meta name="description" content="Explore Damian Kasperski’s Power BI portfolio, from financial controlling to sales and operations analytics.">
+  <meta name="description" content="Explore Damian Kasperski's business intelligence portfolio. Follow a retail lease negotiation case or open interactive Power BI reports in finance, sales, and operations.">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Damian Kasperski | BI &amp; Analytics">
-  <meta property="og:description" content="Interactive Power BI work in financial controlling, sales analytics, and operations.">
+  <meta property="og:description" content="Business cases and interactive Power BI reports for retail expansion, finance, sales, and operations.">
   <title>Damian Kasperski | BI &amp; Analytics</title>
   <link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAIESURBVHhe7ZetTgNREEZ5CAQJBofDkJAQBAJTgQCBqEBUkKBJ8IQX6AOAJsGS4FAYDAZHggWLR0E+0eRy7rC73Z+bkhlxRL+Zve2e3t3ZXfr4Ovn2zBIDb4QABt4IAQy8EQIYeCMEMPBGCGDgjRDAwBshgIE3QgADb4QABt4IAQy8EQIYtOHh+aiSt89JdowFj2NdPL2OG/U1pRcBK6vLjTi/2K78wexnXSfPnun1XtY3D0UFzJAIa1ewj/XxZONXfXSwnvXMyyAC9ENnsJb21K2T1q5uR1n95f04W2NeBhHAura9/i326aSarKMTZe3mfj/7njYUESC05Slha2et0TrcSadnm9n6bSkmQGgnsFc3tqp19E+nmaRZ94+2FBUgdAJpb3oZcB2dKLOqKdKG4gK4ndMxxnU0Lf7q7YuFFkD6uOuThRbAXmt0dqW4AE6CqnuA9eTH0dmVogKseV43BbRDmKfHdKWoAM3vtK/pcwB3jT73NQqLCbD+ST7NsT7LrUvhcrqbfUcbBhGQvqrqmuXsFxpxdeukNUtgH88Egwiowzp5a520pi1viex6KRQXUHUXZy/r1qN01/eCXgSkr78W2r53j4fZcYTHsS60Fvu6TIVeBPxnQgADb4QABt4IAQy8EQIYeCMEMPBGCGDgjRDAwBshgIE3QgADb4QABt5wL+AHRQejzhopJ4cAAAAASUVORK5CYII=">
   <style>
@@ -147,8 +147,17 @@
       font-size: clamp(.99rem, 1.45vw, 1.16rem);
       line-height: 1.45;
     }
-    .hero-cta { margin-block-start: 1.45rem; padding-inline: 1.1rem; background: var(--paper); }
-    .hero-cta:hover { background: white; border-color: var(--ink); }
+    .hero-actions, .case-actions, .about-actions {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: .55rem;
+    }
+    .hero-actions { margin-block-start: 1.45rem; }
+    .hero-cta { padding-inline: 1.1rem; background: var(--ink); color: var(--paper); }
+    .hero-cta:hover { background: #33382a; }
+    .hero-secondary { border-color: #828b43; background: transparent; }
+    .hero-secondary:hover { border-color: #555d2d; background: #f0fbab; }
     .hero-feature {
       display: flex;
       flex-direction: column;
@@ -202,7 +211,7 @@
     }
     .hero-feature:hover .arrow-circle { background: var(--lime); }
 
-    .reports, .about {
+    .cases, .reports, .about {
       margin-inline: clamp(0rem, 2vw, 1.35rem);
       padding-block: clamp(3rem, 6.5vw, 6.2rem);
       scroll-margin-block-start: 1rem;
@@ -218,6 +227,45 @@
       color: var(--muted);
       font-size: clamp(.95rem, 1.4vw, 1.1rem);
     }
+    .cases { border-block-end: 1px solid var(--stroke); }
+    .case-feature {
+      display: grid;
+      grid-template-columns: minmax(0, .86fr) minmax(0, 1.14fr);
+      align-items: center;
+      overflow: hidden;
+      margin-block-start: 1.35rem;
+      border: 1px solid var(--stroke);
+      border-radius: var(--radius);
+      background: #f1f2eb;
+    }
+    .case-copy { padding: clamp(1.3rem, 3.2vw, 3.1rem); }
+    .case-title {
+      max-inline-size: 19ch;
+      font: 745 clamp(1.65rem, 3vw, 3.1rem)/1.07 system-ui, sans-serif;
+      letter-spacing: -.05em;
+      text-wrap: balance;
+    }
+    .case-copy p { margin-block-start: .85rem; max-inline-size: 45ch; color: var(--muted); }
+    .case-actions { margin-block-start: 1.25rem; }
+    .case-main { background: var(--ink); color: var(--paper); }
+    .case-main:hover { background: #383d30; }
+    .case-report { border-color: #b7bdaf; background: transparent; }
+    .case-art {
+      display: grid;
+      place-items: center;
+      align-self: stretch;
+      margin: 0;
+      padding: clamp(.85rem, 2.4vw, 2.2rem);
+      background: #d3ddd7;
+    }
+    .case-art img {
+      width: 100%;
+      height: auto;
+      border-radius: .45rem;
+      box-shadow: 0 .7rem 1.8rem #26392d24;
+    }
+    .about-actions { margin-block-start: 1.15rem; }
+    .about-text .about-actions .pill { margin: 0; }
     .report-toolbar {
       display: flex;
       justify-content: space-between;
@@ -384,7 +432,7 @@
       .hero-feature { padding: clamp(.85rem, 2.7vw, 1.75rem); }
     }
     @media (max-width: 42rem) {
-      .hero, .report-grid, .about-grid { grid-template-columns: minmax(0, 1fr); }
+      .hero, .report-grid, .about-grid, .case-feature { grid-template-columns: minmax(0, 1fr); }
       .hero-copy { min-block-size: 20rem; }
       .hero-feature { min-block-size: auto; }
       .hero h1 { font-size: clamp(3.15rem, 10vw, 5rem); }
@@ -415,6 +463,7 @@
     <header class="site-header">
       <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true">DK</span> Damian Kasperski</a>
       <nav class="navigation" aria-label="Main navigation">
+        <a class="pill" href="#business-cases">Business cases</a>
         <a class="pill" href="#reports">Reports</a>
         <a class="pill" href="#about">About me</a>
         <a class="pill pill-outlined" href="https://www.linkedin.com/in/damian-kasperski-2b4ba0177/" target="_blank" rel="noopener noreferrer">LinkedIn <span class="arrow" aria-hidden="true">↗</span></a>
@@ -426,8 +475,11 @@
         <div class="hero-copy">
           <h1 id="name">Damian <span>Kasperski</span></h1>
           <p class="hero-role">BI &amp; Analytics</p>
-          <p class="hero-description">I build end-to-end analytics, from data integration and semantic models to Power BI reports.</p>
-          <a class="pill hero-cta" href="#reports">Explore reports <span class="arrow" aria-hidden="true">↓</span></a>
+          <p class="hero-description">I build Power BI tools for retail expansion and financial controlling, from preparing the data to helping teams evaluate a lease or explain a variance.</p>
+          <div class="hero-actions">
+            <a class="pill hero-cta" href="#business-cases">Explore business cases</a>
+            <a class="pill hero-secondary" href="#reports">Browse interactive reports</a>
+          </div>
         </div>
         <a class="hero-feature report-open" href="https://app.powerbi.com/view?r=eyJrIjoiNjdjNTlhMGItYmUwOS00MTg2LWI5ODQtZmFlODVhZmY0MDZiIiwidCI6Ijk4ZWY0ZDJhLTNkMjItNDkxMy05MjJlLWY3NTQwYTc5YjNkYSJ9" target="_blank" rel="noopener noreferrer" data-report-title="IBCS Financial Controlling" aria-label="Explore report: IBCS Financial Controlling">
           <span class="hero-mount">
@@ -437,12 +489,30 @@
         </a>
       </section>
 
+      <section class="cases" id="business-cases" aria-labelledby="cases-title">
+        <h2 class="section-heading" id="cases-title">Business cases</h2>
+        <article class="case-feature" aria-labelledby="lease-question">
+          <div class="case-copy">
+            <h3 class="case-title" id="lease-question">Should we accept the proposed rent for a new store?</h3>
+            <p>In this synthetic example, a Warsaw landlord asks for PLN 174.53 per m² a month. Thirty stores within 10 km pay an average of PLN 148.16. I built the tool so negotiators can narrow the radius and inspect the leases behind a counteroffer.</p>
+            <div class="case-actions">
+              <a class="pill case-main" href="case-studies/retail-rent-benchmark/index.html">Read the case study</a>
+              <a class="pill case-report report-open" href="https://app.powerbi.com/view?r=eyJrIjoiMjUxMWU1YTQtZTQ5My00NDZhLTliMzAtMWY2N2UwMDc5MjBhIiwidCI6Ijk4ZWY0ZDJhLTNkMjItNDkxMy05MjJlLWY3NTQwYTc5YjNkYSJ9" target="_blank" rel="noopener noreferrer" data-report-title="Retail Rent Benchmark">Open live report</a>
+            </div>
+          </div>
+          <figure class="case-art">
+            <img src="retail-rent-benchmark/docs/screenshots/02_executive_one_pager.png" width="4130" height="2324" alt="The Executive One-Pager compares the Warsaw offer with operating stores, similar stores, market listings and approved projects." loading="lazy" decoding="async">
+          </figure>
+        </article>
+      </section>
+
       <section class="reports" id="reports" aria-labelledby="reports-title">
         <h2 class="section-heading" id="reports-title">Interactive reports</h2>
         <p class="section-description">Filter by topic and choose a report to explore it in Power BI.</p>
         <div class="report-toolbar" id="report-toolbar" hidden>
           <div class="filters" role="group" aria-label="Filter reports by topic">
             <button class="pill filter" type="button" data-filter="all" aria-pressed="true" aria-controls="report-grid">All reports</button>
+            <button class="pill filter" type="button" data-filter="expansion" aria-pressed="false" aria-controls="report-grid">Retail expansion</button>
             <button class="pill filter" type="button" data-filter="finance" aria-pressed="false" aria-controls="report-grid">Finance</button>
             <button class="pill filter" type="button" data-filter="sales" aria-pressed="false" aria-controls="report-grid">Sales</button>
             <button class="pill filter" type="button" data-filter="operations" aria-pressed="false" aria-controls="report-grid">Operations</button>
@@ -450,6 +520,20 @@
           <p class="filter-status" id="filter-status" role="status"></p>
         </div>
         <div class="report-grid" id="report-grid">
+          <article class="report-card" id="retail-rent-benchmark" data-category="expansion" aria-labelledby="retail-rent-benchmark-title">
+            <a class="report-link report-open" href="https://app.powerbi.com/view?r=eyJrIjoiMjUxMWU1YTQtZTQ5My00NDZhLTliMzAtMWY2N2UwMDc5MjBhIiwidCI6Ijk4ZWY0ZDJhLTNkMjItNDkxMy05MjJlLWY3NTQwYTc5YjNkYSJ9" target="_blank" rel="noopener noreferrer" aria-label="Open report: Retail Rent Benchmark">
+              <span class="report-mount">
+                <img class="report-image" src="retail-rent-benchmark/docs/screenshots/02_executive_one_pager.png" width="4130" height="2324" loading="lazy" decoding="async" alt="">
+              </span>
+              <div class="report-body">
+                <h3 class="report-title" id="retail-rent-benchmark-title">Retail Rent Benchmark</h3>
+                <p class="report-description">Select a candidate site, adjust the search radius and inspect the stores, listings and projects behind its rent benchmark.</p>
+                <ul class="tags"><li>Retail expansion</li><li>Lease negotiation</li></ul>
+                <span class="pill report-cta">Open report <span class="arrow" aria-hidden="true">↗</span></span>
+              </div>
+            </a>
+          </article>
+
           <article class="report-card" id="ibcs-financial-controlling" data-category="finance" aria-labelledby="ibcs-financial-controlling-title">
             <a class="report-link report-open" href="https://app.powerbi.com/view?r=eyJrIjoiNjdjNTlhMGItYmUwOS00MTg2LWI5ODQtZmFlODVhZmY0MDZiIiwidCI6Ijk4ZWY0ZDJhLTNkMjItNDkxMy05MjJlLWY3NTQwYTc5YjNkYSJ9" target="_blank" rel="noopener noreferrer" aria-label="Explore report: IBCS Financial Controlling">
               <span class="report-mount">
@@ -573,7 +657,11 @@
             </div>
             <p>I’m an Expansion Data Analyst at Żabka Polska. I build analytics for retail expansion, including rent and location benchmarking, new-store performance, and expansion KPIs. My background in financial controlling helps me connect each metric to the business decision it supports.</p>
             <p>My work spans data integration in Microsoft Fabric and Snowflake, semantic modeling and DAX, and Power BI delivery. I use Azure DevOps and Git to manage changes and make report releases repeatable.</p>
-            <a class="pill pill-outlined" href="https://www.linkedin.com/in/damian-kasperski-2b4ba0177/" target="_blank" rel="noopener noreferrer">Connect on LinkedIn <span class="arrow" aria-hidden="true">↗</span></a>
+            <div class="about-actions">
+              <a class="pill pill-outlined" href="https://www.linkedin.com/in/damian-kasperski-2b4ba0177/" target="_blank" rel="noopener noreferrer">Connect on LinkedIn <span class="arrow" aria-hidden="true">↗</span></a>
+              <a class="pill" href="#business-cases">Business cases</a>
+              <a class="pill" href="#reports">Interactive reports</a>
+            </div>
           </div>
           <div class="experience">
             <h3 class="experience-heading">Experience</h3>
