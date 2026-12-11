@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#edede9">
-  <meta name="description" content="Explore Damian Kasperski's business intelligence portfolio. Follow a retail lease negotiation case or open interactive Power BI reports in finance, sales, and operations.">
+  <meta name="description" content="Explore Damian Kasperski's Power BI portfolio. Evaluate a retail lease, explain a revenue variance, or browse interactive reports in finance, sales, and operations.">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Damian Kasperski | BI &amp; Analytics">
-  <meta property="og:description" content="Business cases and interactive Power BI reports for retail expansion, finance, sales, and operations.">
+  <meta property="og:description" content="Explore a Warsaw lease negotiation and two ways to explain a revenue variance, with interactive Power BI reports for each case.">
   <title>Damian Kasperski | BI &amp; Analytics</title>
   <link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAIESURBVHhe7ZetTgNREEZ5CAQJBofDkJAQBAJTgQCBqEBUkKBJ8IQX6AOAJsGS4FAYDAZHggWLR0E+0eRy7rC73Z+bkhlxRL+Zve2e3t3ZXfr4Ovn2zBIDb4QABt4IAQy8EQIYeCMEMPBGCGDgjRDAwBshgIE3QgADb4QABt4IAQy8EQIYtOHh+aiSt89JdowFj2NdPL2OG/U1pRcBK6vLjTi/2K78wexnXSfPnun1XtY3D0UFzJAIa1ewj/XxZONXfXSwnvXMyyAC9ENnsJb21K2T1q5uR1n95f04W2NeBhHAura9/i326aSarKMTZe3mfj/7njYUESC05Slha2et0TrcSadnm9n6bSkmQGgnsFc3tqp19E+nmaRZ94+2FBUgdAJpb3oZcB2dKLOqKdKG4gK4ndMxxnU0Lf7q7YuFFkD6uOuThRbAXmt0dqW4AE6CqnuA9eTH0dmVogKseV43BbRDmKfHdKWoAM3vtK/pcwB3jT73NQqLCbD+ST7NsT7LrUvhcrqbfUcbBhGQvqrqmuXsFxpxdeukNUtgH88Egwiowzp5a520pi1viex6KRQXUHUXZy/r1qN01/eCXgSkr78W2r53j4fZcYTHsS60Fvu6TIVeBPxnQgADb4QABt4IAQy8EQIYeCMEMPBGCGDgjRDAwBshgIE3QgADb4QABt5wL+AHRQejzhopJ4cAAAAASUVORK5CYII=">
   <style>
@@ -264,6 +264,16 @@
       border-radius: .45rem;
       box-shadow: 0 .7rem 1.8rem #26392d24;
     }
+    .case-pair {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      align-content: center;
+      gap: .85rem;
+      background: #e0e1dc;
+    }
+    .case-pair figure { flex: 1 1 10.5rem; min-inline-size: 0; margin: 0; }
+    .case-pair figcaption { margin-top: .65rem; font-size: .85rem; font-weight: 690; }
     .about-actions { margin-block-start: 1.15rem; }
     .about-text .about-actions .pill { margin: 0; }
     .report-toolbar {
@@ -286,6 +296,8 @@
       margin-block-start: 1.25rem;
     }
     .report-card {
+      display: flex;
+      flex-direction: column;
       min-inline-size: 0;
       overflow-wrap: anywhere;
       border-radius: var(--radius);
@@ -295,12 +307,21 @@
     .report-link {
       display: flex;
       flex-direction: column;
-      min-block-size: 100%;
+      flex: 1;
       padding: clamp(.65rem, 1.5vw, 1.05rem);
       border-radius: var(--radius);
       text-decoration: none;
     }
     .report-link:focus-visible { outline-offset: 2px; }
+    .related-case {
+      align-self: flex-start;
+      margin: 0 calc(clamp(.65rem, 1.5vw, 1.05rem) + .25rem) .6rem;
+      padding-block: .45rem;
+      color: var(--muted);
+      font-size: .9rem;
+      font-weight: 650;
+      text-underline-offset: .2em;
+    }
     .report-mount {
       display: block;
       padding: .3rem;
@@ -504,6 +525,25 @@
             <img src="retail-rent-benchmark/docs/screenshots/02_executive_one_pager.png" width="4130" height="2324" alt="The Executive One-Pager compares the Warsaw offer with operating stores, similar stores, market listings and approved projects." loading="lazy" decoding="async">
           </figure>
         </article>
+        <article class="case-feature" aria-labelledby="controlling-question">
+          <div class="case-copy">
+            <h3 class="case-title" id="controlling-question">Why is revenue $48.5m ahead of plan?</h3>
+            <p>Through October FY2026, the Enterprise and Consumer business units account for about 73% of that gap. I built an IBCS view to trace the variance and an executive view to brief management using the same figures.</p>
+            <div class="case-actions">
+              <a class="pill case-main" href="case-studies/financial-controlling/index.html">Explore the controlling case</a>
+            </div>
+          </div>
+          <div class="case-art case-pair">
+            <figure>
+              <img src="ibcs.jpg" width="1440" height="810" alt="Monthly revenue comparisons and a bar chart ranking business units by variance to plan." loading="lazy" decoding="async">
+              <figcaption>IBCS Financial Controlling</figcaption>
+            </figure>
+            <figure>
+              <img src="executive.jpg" width="1440" height="810" alt="Executive overview with KPI cards, margin trends and a regional performance table." loading="lazy" decoding="async">
+              <figcaption>Modern Executive Controlling</figcaption>
+            </figure>
+          </div>
+        </article>
       </section>
 
       <section class="reports" id="reports" aria-labelledby="reports-title">
@@ -546,6 +586,7 @@
                 <span class="pill report-cta">Explore report <span class="arrow" aria-hidden="true">↗</span></span>
               </div>
             </a>
+            <a class="related-case" href="case-studies/financial-controlling/index.html">Read the controlling case study</a>
           </article>
 
           <article class="report-card" id="modern-executive-controlling" data-category="finance" aria-labelledby="modern-executive-controlling-title">
@@ -560,6 +601,7 @@
                 <span class="pill report-cta">Explore report <span class="arrow" aria-hidden="true">↗</span></span>
               </div>
             </a>
+            <a class="related-case" href="case-studies/financial-controlling/index.html">Read the controlling case study</a>
           </article>
 
           <article class="report-card" id="profit-and-loss" data-category="finance" aria-labelledby="profit-and-loss-title">
