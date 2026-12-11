@@ -162,11 +162,43 @@
       display: flex;
       flex-direction: column;
       justify-content: center;
-      gap: clamp(.9rem, 2vw, 1.5rem);
-      padding: clamp(1.4rem, 3vw, 3rem);
+      gap: .75rem;
+      padding: clamp(1rem, 2.4vw, 2.35rem);
       background: var(--sage);
       color: var(--ink);
-      text-decoration: none;
+    }
+    .reel-link { display: grid; gap: .75rem; min-inline-size: 0; border-radius: .75rem; touch-action: pan-y pinch-zoom; text-decoration: none; }
+    .reel-tools, .reel-controls { display: flex; align-items: center; }
+    .reel-tools { justify-content: space-between; gap: .5rem; }
+    .reel-count { font-size: .83rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+    .reel-controls { gap: .2rem; }
+    .reel-control {
+      display: grid;
+      place-items: center;
+      inline-size: 2.75rem;
+      block-size: 2.75rem;
+      border: 1px solid #acb39f;
+      border-radius: 50%;
+      background: transparent;
+      color: var(--ink);
+      font: 650 1.05rem/1 system-ui, sans-serif;
+      cursor: pointer;
+    }
+    .reel-control:hover, .reel-control:focus-visible { background: var(--paper); }
+    .reel-toggle { margin-inline-end: .25rem; }
+    .reel-toggle::before { content: ''; width: .62rem; height: .75rem; border-inline: .19rem solid currentColor; }
+    .reel-toggle[data-playing="false"]::before { width: 0; height: 0; border: .4rem solid transparent; border-right: 0; border-left: .64rem solid currentColor; }
+    .reel-window { display: block; overflow: hidden; border-radius: .45rem; }
+    .reel-track { display: flex; inline-size: max-content; }
+    .reel-thumb { flex: none; inline-size: clamp(4.5rem, 8.5vw, 7rem); padding-inline-end: .4rem; }
+    .reel-thumb img { inline-size: 100%; aspect-ratio: 16 / 9; object-fit: contain; border-radius: .45rem; padding: 2px; border: 2px solid transparent; background: #f9faf5; }
+    .reel-thumb[data-active] img { border-color: var(--ink); }
+    .reel-announcement {
+      position: absolute;
+      width: 1px; height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
     }
     .hero-mount {
       display: block;
@@ -177,7 +209,7 @@
       box-shadow: 0 .85rem 2.25rem #33402b20;
       transition: box-shadow 160ms;
     }
-    .hero-feature:hover .hero-mount { box-shadow: 0 .95rem 2.75rem #33402b35; }
+    .reel-link:hover .hero-mount { box-shadow: 0 .95rem 2.75rem #33402b35; }
     .report-image {
       inline-size: 100%;
       block-size: auto;
@@ -195,6 +227,7 @@
       font-weight: 735;
       line-height: 1.22;
       letter-spacing: -.02em;
+      min-block-size: max(2.75rem, 2.44em);
     }
     .arrow-circle {
       display: grid;
@@ -209,7 +242,7 @@
       font-weight: 500;
       transition: background-color 160ms;
     }
-    .hero-feature:hover .arrow-circle { background: var(--lime); }
+    .reel-link:hover .arrow-circle, .reel-link:focus-visible .arrow-circle { background: var(--lime); }
 
     .cases, .reports, .about {
       margin-inline: clamp(0rem, 2vw, 1.35rem);
@@ -471,6 +504,7 @@
       .site-header { gap: .1rem; }
       .navigation .pill, .filter { padding-inline: .7rem; }
       .report-toolbar { gap: .3rem; }
+      .featured-caption { min-block-size: 3.66em; }
     }
     @media (prefers-reduced-motion: reduce) {
       :root { scroll-behavior: auto; }
@@ -502,12 +536,22 @@
             <a class="pill hero-secondary" href="#reports">Browse interactive reports</a>
           </div>
         </div>
-        <a class="hero-feature report-open" href="https://app.powerbi.com/view?r=eyJrIjoiNjdjNTlhMGItYmUwOS00MTg2LWI5ODQtZmFlODVhZmY0MDZiIiwidCI6Ijk4ZWY0ZDJhLTNkMjItNDkxMy05MjJlLWY3NTQwYTc5YjNkYSJ9" target="_blank" rel="noopener noreferrer" data-report-title="IBCS Financial Controlling" aria-label="Explore report: IBCS Financial Controlling">
-          <span class="hero-mount">
-            <img class="report-image" src="ibcs.jpg" width="1440" height="810" alt="" fetchpriority="high">
-          </span>
-          <span class="featured-caption">IBCS Financial Controlling <span class="arrow-circle" aria-hidden="true">↗</span></span>
-        </a>
+        <section class="hero-feature" id="report-previews" aria-label="Report previews">
+          <div class="reel-tools" hidden>
+            <span class="reel-count" aria-hidden="true"></span>
+            <div class="reel-controls">
+              <button class="reel-control reel-toggle" type="button" aria-label="Pause automatic previews" title="Pause automatic previews"></button>
+              <button class="reel-control reel-previous" type="button" aria-label="Previous report" title="Previous report"><span aria-hidden="true">←</span></button>
+              <button class="reel-control reel-next" type="button" aria-label="Next report" title="Next report"><span aria-hidden="true">→</span></button>
+            </div>
+          </div>
+          <a class="reel-link" href="#reports">
+            <span class="hero-mount"><img class="report-image" src="retail-rent-benchmark/docs/screenshots/02_executive_one_pager.png" width="4130" height="2324" alt="" fetchpriority="high"></span>
+            <span class="featured-caption"><span class="reel-title">Browse interactive reports</span><span class="arrow-circle" aria-hidden="true">↗</span></span>
+            <span class="reel-window" aria-hidden="true" hidden><span class="reel-track"></span></span>
+          </a>
+          <span class="reel-announcement" role="status"></span>
+        </section>
       </section>
 
       <section class="cases" id="business-cases" aria-labelledby="cases-title">
@@ -793,6 +837,215 @@
       }, { once: true });
       frameMount.replaceChildren(frame);
     }
+
+    function setupPreviews() {
+      const reports = cards.map(card => ({
+        title: card.querySelector('.report-title').textContent.trim(),
+        image: card.querySelector('.report-image').getAttribute('src'),
+        url: card.querySelector('.report-link').href
+      }));
+      if (!reports.length) return;
+
+      const reel = document.querySelector('#report-previews');
+      const link = reel.querySelector('.reel-link');
+      const preview = link.querySelector('.report-image');
+      const title = link.querySelector('.reel-title');
+      const track = reel.querySelector('.reel-track');
+      const count = reel.querySelector('.reel-count');
+      const toggle = reel.querySelector('.reel-toggle');
+      const announcement = reel.querySelector('.reel-announcement');
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+      const total = reports.length;
+      const msPerThumbnail = 4800;
+      let selected = -1;
+      let position = 0;
+      let automatic = !reducedMotion.matches;
+      let hovering = window.matchMedia('(hover: hover)').matches && reel.matches(':hover');
+      let holdingTouch = false;
+      let visible = false;
+      let frame = 0;
+      let lastTime = 0;
+      let touchStart = null;
+      let lastSwipe = -Infinity;
+      let suppressClick = false;
+
+      // The second copy follows the first at exactly the same spacing for the wrap.
+      const thumbs = [...reports, ...reports].map((report, index) => {
+        const thumb = document.createElement('span');
+        thumb.className = 'reel-thumb';
+        thumb.dataset.index = index % total;
+        const image = new Image();
+        image.alt = '';
+        image.draggable = false;
+        image.decoding = 'async';
+        image.loading = 'lazy';
+        image.src = report.image;
+        thumb.append(image);
+        track.append(thumb);
+        return thumb;
+      });
+
+      function showLoadedImage() {
+        const ready = preview.complete && preview.naturalWidth && preview.currentSrc === preview.src;
+        preview.style.visibility = ready ? '' : 'hidden';
+      }
+
+      function select(index, announce = false) {
+        if (index === selected) return;
+        selected = index;
+        const report = reports[index];
+        preview.src = report.image;
+        // A pending request can leave the preceding bitmap on screen.
+        showLoadedImage();
+        title.textContent = report.title;
+        link.href = report.url;
+        link.dataset.reportTitle = report.title;
+        link.setAttribute('aria-label', 'Open report: ' + report.title);
+        count.textContent = 'Report ' + (index + 1) + ' of ' + total;
+        for (const thumb of thumbs) thumb.toggleAttribute('data-active', Number(thumb.dataset.index) === index);
+        if (announce) announcement.textContent = report.title + ', ' + count.textContent.toLowerCase();
+      }
+
+      function paintTrack() {
+        track.style.transform = 'translateX(' + (-50 * position / total) + '%)';
+      }
+
+      function tick(time) {
+        const elapsed = lastTime ? Math.min(time - lastTime, 100) : 0;
+        lastTime = time;
+        const previous = Math.floor(position);
+        position = (position + elapsed / msPerThumbnail) % total;
+        paintTrack();
+        if (Math.floor(position) !== previous) select(Math.floor(position));
+        frame = requestAnimationFrame(tick);
+      }
+
+      function syncMotion() {
+        const running = automatic && !hovering && !holdingTouch && visible && !document.hidden && !dialog.open;
+        if (running && !frame) {
+          if (selected !== Math.floor(position)) {
+            position = selected;
+            paintTrack();
+          }
+          frame = requestAnimationFrame(tick);
+        } else if (!running && frame) {
+          cancelAnimationFrame(frame);
+          frame = 0;
+          lastTime = 0;
+        }
+      }
+
+      function setAutomatic(enabled) {
+        automatic = enabled;
+        const label = automatic ? 'Pause automatic previews' : 'Play automatic previews';
+        toggle.dataset.playing = String(automatic);
+        toggle.setAttribute('aria-label', label);
+        toggle.title = label;
+        syncMotion();
+      }
+
+      function step(direction) {
+        position = (selected + direction + total) % total;
+        select(position, true);
+        paintTrack();
+      }
+
+      function pointAt(target) {
+        const thumb = target.closest('.reel-thumb');
+        if (thumb) select(Number(thumb.dataset.index));
+      }
+
+      preview.addEventListener('load', showLoadedImage);
+      preview.addEventListener('error', showLoadedImage);
+      select(0);
+      link.classList.add('report-open');
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      if (total < 2) return;
+      reel.setAttribute('aria-roledescription', 'carousel');
+      reel.querySelector('.reel-tools').hidden = false;
+      reel.querySelector('.reel-window').hidden = false;
+      setAutomatic(automatic);
+
+      reel.addEventListener('pointerenter', event => {
+        if (event.pointerType === 'touch') return;
+        hovering = true;
+        syncMotion();
+      });
+      reel.addEventListener('pointerleave', () => {
+        hovering = false;
+        syncMotion();
+      });
+      link.addEventListener('pointerover', event => {
+        if (event.pointerType !== 'touch') pointAt(event.target);
+      });
+      reel.addEventListener('focusin', event => {
+        if (event.target.matches(':focus-visible')) setAutomatic(false);
+      });
+      reel.addEventListener('keydown', event => {
+        if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+          event.preventDefault();
+          setAutomatic(false);
+          step(event.key === 'ArrowLeft' ? -1 : 1);
+        }
+      });
+      reel.querySelector('.reel-previous').addEventListener('click', () => step(-1));
+      reel.querySelector('.reel-next').addEventListener('click', () => step(1));
+      toggle.addEventListener('click', () => setAutomatic(!automatic));
+
+      link.addEventListener('pointerdown', event => {
+        suppressClick = false;
+        pointAt(event.target);
+        if (event.pointerType === 'touch' && event.isPrimary) {
+          touchStart = { x: event.clientX, y: event.clientY };
+          holdingTouch = true;
+          syncMotion();
+        }
+      });
+      link.addEventListener('pointerup', event => {
+        if (!touchStart || !event.isPrimary) return;
+        const dx = event.clientX - touchStart.x;
+        const dy = event.clientY - touchStart.y;
+        if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) {
+          suppressClick = true;
+          lastSwipe = performance.now();
+          setAutomatic(false);
+          step(dx < 0 ? 1 : -1);
+        } else if (Math.hypot(dx, dy) < 10 && performance.now() - lastSwipe < 500) {
+          // Touch browsers can suppress the click from a quick tap following a swipe.
+          lastSwipe = -Infinity;
+          link.click();
+          suppressClick = true;
+        }
+        touchStart = null;
+        holdingTouch = false;
+        syncMotion();
+      });
+      link.addEventListener('pointercancel', () => {
+        touchStart = null;
+        holdingTouch = false;
+        syncMotion();
+      });
+      link.addEventListener('click', event => {
+        if (suppressClick && event.detail) {
+          event.preventDefault();
+          event.stopImmediatePropagation();
+        } else {
+          pointAt(event.target);
+        }
+        suppressClick = false;
+      });
+      document.addEventListener('visibilitychange', syncMotion);
+      reducedMotion.addEventListener('change', () => setAutomatic(!reducedMotion.matches));
+      dialog.addEventListener('close', syncMotion);
+      new MutationObserver(syncMotion).observe(dialog, { attributes: true, attributeFilter: ['open'] });
+      new IntersectionObserver(([entry]) => {
+        visible = entry.isIntersecting;
+        syncMotion();
+      }).observe(reel);
+    }
+
+    setupPreviews();
 
     if (typeof dialog.showModal === 'function') {
       for (const link of document.querySelectorAll('.report-open')) {
