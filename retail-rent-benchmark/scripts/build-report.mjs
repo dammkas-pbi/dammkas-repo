@@ -3004,7 +3004,7 @@ const previewOpenTbl = makeTable({
   x: 32,
   y: 576,
   w: 448,
-  h: 470,
+  h: 460,
   title: 'Open Stores (Nearby)',
   altText: 'Conditionally formatted preview of nearby open stores; populates once one candidate location is selected',
   showTotals: false,
@@ -3031,7 +3031,7 @@ const previewSimilarTbl = makeTable({
   x: 496,
   y: 576,
   w: 448,
-  h: 470,
+  h: 460,
   title: 'Similar Stores (Lookalikes)',
   altText: 'Conditionally formatted preview of similar lookalike stores; populates once one candidate location is selected',
   showTotals: false,
@@ -3058,7 +3058,7 @@ const previewListingsTbl = makeTable({
   x: 960,
   y: 576,
   w: 448,
-  h: 470,
+  h: 460,
   title: 'Market Listings (Commercial)',
   altText: 'Conditionally formatted preview of nearby commercial listings; populates once one candidate location is selected',
   showTotals: false,
@@ -3085,7 +3085,7 @@ const previewProjectsTbl = makeTable({
   x: 1424,
   y: 576,
   w: 464,
-  h: 470,
+  h: 460,
   title: 'Approved Projects (Post-IC)',
   altText: 'Conditionally formatted preview of approved pipeline projects; populates once one candidate location is selected',
   showTotals: false,
@@ -3361,7 +3361,7 @@ for (const panel of onePagerPanels) {
   const pw = 448;
   onePagerVisuals.push(
     // Crisp 5px pixel-rounded white card container
-    makeShape({ x: px, y: 182, w: pw, h: 866, z: 500, fillHex: COLORS.surface, borderHex: COLORS.border, borderWeight: 1, radiusPx: 5 }),
+    makeShape({ x: px, y: 182, w: pw, h: 854, z: 500, fillHex: COLORS.surface, borderHex: COLORS.border, borderWeight: 1, radiusPx: 5 }),
 
     // 1) Dynamic Panel Header ("Open Stores (24)") + 1:1 Cohort Vector Icon on top-right
     makeSimpleCard({
@@ -3459,7 +3459,7 @@ for (const panel of onePagerPanels) {
       x: px + 8,
       y: 682,
       w: pw - 16,
-      h: 312,
+      h: 300,
       z: 1600,
       binTable: panel.binTable,
       prefix: panel.prefix,
@@ -3473,7 +3473,7 @@ for (const panel of onePagerPanels) {
     // 7) 1-Click Bookmark Deep-Dive Button (switches to Benchmark view on Page 2 preserving exact LOC-xxxxx!)
     makeActionButton({
       x: px + 14,
-      y: 1002,
+      y: 990,
       w: pw - 28,
       h: 36,
       z: 2500,
@@ -3812,12 +3812,12 @@ for (const cfg of benchmarkConfigs) {
       altText: `Conditionally formatted cross-filtering Azure Map showing peers cheaper (red) or pricier (green) than selected location (orange)`
     }),
 
-    // Row 4 (y=652..1048, h=396): Unified Cross-Filtering Scatter Chart (LEFT) + Peer Comparison Ranking Table (RIGHT)
+    // Row 4 (y=652..1036, h=384): Unified Cross-Filtering Scatter Chart (LEFT) + Peer Comparison Ranking Table (RIGHT)
     makeSingleCrossFilterScatter({
       x: 32,
       y: 652,
       w: 920,
-      h: 396,
+      h: 384,
       title: 'Monthly Rent vs. Total Area (m²) - Peers & Selected Site',
       mapTable: cfg.mapTable,
       xMeasure: `${p} Scatter X Area`,
@@ -3831,7 +3831,7 @@ for (const cfg of benchmarkConfigs) {
       x: 968,
       y: 652,
       w: 920,
-      h: 396,
+      h: 384,
       title: p === 'Similar Stores' ? 'Peer Comparison Ranking (Sorted by Similarity Rank)' : 'Peer Comparison Ranking (Sorted by Distance)',
       altText: `Conditionally formatted table ranking peers by ${cfg.extraLabel} with diverging Var % data bars; responds to left-click on Deneb histogram bars`,
       headerBgHex: COLORS.frame,
@@ -4091,7 +4091,7 @@ function buildDetailBodyVisuals(d, p, openBtn = null, headerLeftX = 162, headerW
       x: 32,
       y: 222,
       w: 1856,
-      h: 826,
+      h: 814,
       title: openBtn ? `${d.displayName} (Full Peer Records)` : `${d.displayName} (Source Histogram Bin Records)`,
       altText: `Conditionally formatted row-level peer directory for ${d.displayName}`,
       showTotals: false,
