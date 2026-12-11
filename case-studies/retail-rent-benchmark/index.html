@@ -1,0 +1,412 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#edede9">
+  <meta name="description" content="How Damian Kasperski built a Power BI rent benchmark for retail lease negotiations. Explore a Warsaw offer, four comparison groups and the records behind the decision.">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Should we accept the proposed rent for a new store?">
+  <meta property="og:description" content="A retail expansion case study by Damian Kasperski, rebuilt with synthetic data.">
+  <meta property="og:image" content="https://dammkas-pbi.github.io/dammkas-repo/retail-rent-benchmark/docs/screenshots/02_executive_one_pager.png">
+  <title>Retail Rent Benchmark · Damian Kasperski</title>
+  <style>
+:root {
+  color-scheme: light;
+  --page: #edede9;
+  --paper: #fbfaf6;
+  --ink: #181b14;
+  --muted: #4d5047;
+  --stroke: #d9d9d0;
+  --card: #f3f2ed;
+  --sage: #dadfd3;
+  --lime: #e5f965;
+  --focus: #3b5707;
+  --radius: 1.35rem;
+  --pad: clamp(.75rem, 2.6vw, 2.35rem);
+  --gutter: clamp(.25rem, 2.15vw, 1.85rem);
+  font-family: Aptos, "Segoe UI", system-ui, sans-serif;
+  line-height: 1.5;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--ink); }
+h1, h2, p, figure, dl, dd { margin: 0; }
+a { color: inherit; text-underline-offset: .22em; }
+a:hover { text-decoration-thickness: 2px; }
+img { display: block; inline-size: 100%; block-size: auto; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 4px; }
+::selection { background: var(--lime); color: var(--ink); }
+.skip-link {
+  position: fixed;
+  inset: .6rem auto auto .6rem;
+  z-index: 1;
+  padding: .7rem 1rem;
+  border-radius: 2rem;
+  background: var(--lime);
+  transform: translateY(-180%);
+}
+.skip-link:focus { transform: none; }
+.site {
+  inline-size: min(85rem, calc(100% - 2 * clamp(.5rem, 2vw, 1.75rem)));
+  margin: clamp(.5rem, 2vw, 1.75rem) auto;
+  padding-inline: var(--pad);
+  border: 1px solid #e1e0da;
+  border-radius: clamp(1rem, 2vw, 1.85rem);
+  background: var(--paper);
+}
+.site-header, .site-footer, .navigation, .resource-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.site-header, .site-footer { justify-content: space-between; gap: .55rem 1rem; }
+.site-header { min-block-size: 4.75rem; padding-block: .6rem; }
+.brand {
+  display: inline-flex;
+  gap: .65rem;
+  align-items: center;
+  min-block-size: 2.75rem;
+  font-weight: 750;
+  text-decoration: none;
+  letter-spacing: -.015em;
+}
+.brand-mark {
+  display: grid;
+  place-items: center;
+  inline-size: 2.35rem;
+  aspect-ratio: 1;
+  border-radius: .7rem;
+  background: var(--ink);
+  color: var(--paper);
+  font-size: .85rem;
+  letter-spacing: -.065em;
+}
+.navigation { gap: .35rem; }
+.pill {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: .55rem;
+  min-block-size: 2.75rem;
+  padding: .48rem .95rem;
+  border: 1px solid transparent;
+  border-radius: 10rem;
+  background: var(--card);
+  color: var(--ink);
+  text-decoration: none;
+  font-size: .9rem;
+  font-weight: 690;
+  line-height: 1.25;
+}
+.outlined { border-color: #b7bbb0; background: transparent; }
+.pill:hover { background: #e8e8df; border-color: #888d7e; }
+.primary { background: var(--lime); }
+.primary:hover { background: #d8ed51; border-color: #829023; }
+.case-hero {
+  display: grid;
+  grid-template-columns: minmax(0, .86fr) minmax(0, 1.14fr);
+  gap: .85rem;
+}
+.hero-copy, .report-figure, .resources, .decision-result { border-radius: var(--radius); }
+.hero-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  justify-content: center;
+  padding: clamp(1.35rem, 3.15vw, 3rem);
+  background: #e4e9dc;
+}
+.project-name { font-size: .92rem; font-weight: 690; color: #3c493d; }
+h1, h2 {
+  font-family: system-ui, sans-serif;
+  font-weight: 760;
+  line-height: 1.03;
+  letter-spacing: -.056em;
+  overflow-wrap: break-word;
+}
+h1 { margin-block: .8rem 1rem; font-size: clamp(2.4rem, 3.95vw, 3.9rem); }
+.lede, .section-copy p, .resources p, dd { font-size: clamp(1rem, 1.28vw, 1.11rem); }
+.lede { max-inline-size: 44ch; color: #3e453c; }
+.hero-copy .primary { margin-block-start: 1.45rem; }
+.report-figure {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: .8rem;
+  min-inline-size: 0;
+  padding: clamp(.85rem, 2vw, 1.85rem);
+  background: #d2dacf;
+}
+.image-link {
+  display: block;
+  overflow: hidden;
+  border: 1px solid #c1c9bd;
+  border-radius: .47rem;
+  box-shadow: 0 .45rem 1.2rem #223d2919;
+}
+.image-link:hover { border-color: #717e6e; }
+figcaption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .25rem .6rem;
+  font-size: .9rem;
+  font-weight: 680;
+}
+figcaption a { font-size: .82rem; font-weight: 580; }
+.section {
+  display: grid;
+  grid-template-columns: minmax(0, .84fr) minmax(0, 1.16fr);
+  gap: clamp(1.4rem, 4.5vw, 4.5rem);
+  align-items: start;
+  margin-inline: var(--gutter);
+  padding-block: clamp(2.75rem, 5.3vw, 5rem);
+}
+.section + .section { border-block-start: 1px solid var(--stroke); }
+h2 { font-size: clamp(2.05rem, 3.6vw, 3.8rem); }
+.section-copy p, .resources p, dd { color: var(--muted); line-height: 1.58; }
+.section-copy p { margin-block-start: .95rem; max-inline-size: 58ch; }
+strong { color: var(--ink); }
+.decision { align-items: center; }
+.decision-result {
+  padding: clamp(1.4rem, 3vw, 2.85rem);
+  background: #25352e;
+  color: var(--paper);
+}
+.decision-result p:first-child { font-size: .96rem; font-weight: 660; }
+.decision-result strong {
+  display: block;
+  margin-block: .4rem .8rem;
+  color: var(--lime);
+  font-size: clamp(3.2rem, 6.4vw, 6.1rem);
+  font-weight: 730;
+  letter-spacing: -.066em;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.decision-result strong span { font-size: .35em; letter-spacing: -.01em; }
+.decision-result p:last-child { color: #e0e7dc; max-inline-size: 56ch; }
+.table-wrap { min-inline-size: 0; }
+table { inline-size: 100%; border-collapse: collapse; }
+caption {
+  text-align: start;
+  font-size: 1.04rem;
+  font-weight: 720;
+  padding-block-end: .75rem;
+}
+th, td { padding: .8rem .35rem; vertical-align: middle; text-align: start; }
+th:first-child, td:first-child { padding-inline-start: 0; }
+th:last-child, td:last-child { padding-inline-end: 0; }
+thead {
+  border-block: 1px solid var(--stroke);
+  color: var(--muted);
+  font-size: .83rem;
+  font-weight: 650;
+}
+thead th { vertical-align: bottom; }
+th small { display: block; color: var(--muted); font-weight: 450; font-size: .81rem; }
+tbody small { margin-block-start: .14rem; }
+tbody tr { border-block-end: 1px solid var(--stroke); }
+tbody .num { font-variant-numeric: tabular-nums; }
+tbody td:last-child { font-weight: 730; }
+.num { text-align: end; }
+.series { display: flex; align-items: baseline; gap: .4rem; }
+.series::before {
+  content: "";
+  flex: none;
+  display: inline-block;
+  inline-size: .56rem;
+  block-size: .56rem;
+  border-radius: .14rem;
+}
+.open::before { background: #14245a; }
+.similar::before { background: #439672; }
+.listing::before { background: #2a8099; }
+.project::before { background: #b45309; }
+.walkthrough { padding-inline-start: 1rem; border-inline-start: 3px solid #87a180; }
+.count { padding-inline-start: 1rem; }
+.sample {
+  display: grid;
+  grid-template-columns: 2ch minmax(1.2rem, 8rem);
+  align-items: center;
+  gap: .65rem;
+  font-variant-numeric: tabular-nums;
+}
+.sample i { display: block; height: .55rem; background: var(--sage); border-radius: .35rem; }
+.sample i::before { content: ""; display: block; width: var(--share); height: 100%; background: #425f49; border-radius: inherit; }
+.method { display: block; }
+.method-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr);
+  align-items: center;
+  gap: clamp(1.5rem, 4vw, 4rem);
+  margin-block-start: clamp(1.45rem, 3vw, 2.6rem);
+}
+.method-figure { background: #e7e9e1; }
+.choices dt {
+  font-size: clamp(1.1rem, 1.6vw, 1.35rem);
+  font-weight: 730;
+  letter-spacing: -.023em;
+}
+.choices dd { margin-block-start: .22rem; }
+.choices dd + dt { margin-block-start: 1.18rem; }
+.resources { background: var(--card); padding: clamp(1.4rem, 3.3vw, 3.15rem); }
+.resources p { max-inline-size: 68ch; margin-block: .82rem 1.25rem; }
+.resource-links { gap: .5rem; }
+.site-footer { padding-block: 1.3rem; font-size: .93rem; font-weight: 620; }
+.site-footer a { display: inline-flex; align-items: center; min-height: 2.75rem; }
+
+@media (max-width: 57rem) {
+  .case-hero { grid-template-columns: 1fr; }
+  .hero-copy { padding: clamp(1.35rem, 5vw, 2.5rem); }
+  h1 { max-inline-size: 19ch; }
+  .lede { max-inline-size: 60ch; }
+  .hero-figure { padding: clamp(.8rem, 2.8vw, 1.5rem); }
+}
+@media (max-width: 44rem) {
+  .section, .method-grid { grid-template-columns: 1fr; }
+  .site-header { padding-block: .65rem 1rem; }
+  .section { padding-block: 2.35rem; }
+  .method-figure { order: 0; }
+  .decision-result { padding: 1.35rem; }
+  .sample { grid-template-columns: 2ch minmax(.8rem, 4.5rem); gap: .35rem; }
+}
+@media (max-width: 27rem) {
+  .navigation { gap: .2rem; }
+  .navigation .pill { font-size: .81rem; padding-inline: .62rem; }
+  .num { min-inline-size: 3ch; }
+  .sample { grid-template-columns: 2ch 2.8rem; }
+  .count { padding-inline-start: .3rem; }
+}
+@media print {
+  .site { inline-size: 100%; margin: 0; border: 0; }
+  .site-header nav, .site-footer, .skip-link, .primary { display: none; }
+  .section, .case-hero, .method-grid { display: block; }
+  .section { padding-block: 1rem; }
+  .decision-result { color: var(--ink); background: white; }
+  .decision-result strong, .decision-result p:last-child { color: var(--ink); }
+  figure, table { break-inside: avoid; }
+}
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to case study</a>
+  <div class="site">
+    <header class="site-header">
+      <a class="brand" href="../../index.html"><span class="brand-mark" aria-hidden="true">DK</span> Damian Kasperski</a>
+      <nav class="navigation" aria-label="Main navigation">
+        <a class="pill" href="../../index.html#business-cases">Business cases</a>
+        <a class="pill" href="../../index.html#reports">Reports</a>
+        <a class="pill" href="../../index.html#about">About me</a>
+        <a class="pill outlined" href="https://www.linkedin.com/in/damian-kasperski-2b4ba0177/">LinkedIn <span aria-hidden="true">↗</span></a>
+      </nav>
+    </header>
+
+    <main id="main">
+      <header class="case-hero">
+        <div class="hero-copy">
+          <p class="project-name">Retail Rent Benchmark</p>
+          <h1>Should we accept the proposed rent for a new store?</h1>
+          <p class="lede">Before a lease goes to the investment committee, the expansion team needs to know what comparable stores pay and what landlords are asking locally.</p>
+          <a class="pill primary" href="https://app.powerbi.com/view?r=eyJrIjoiMjUxMWU1YTQtZTQ5My00NDZhLTliMzAtMWY2N2UwMDc5MjBhIiwidCI6Ijk4ZWY0ZDJhLTNkMjItNDkxMy05MjJlLWY3NTQwYTc5YjNkYSJ9">Open live report <span aria-hidden="true">↗</span></a>
+        </div>
+        <figure class="report-figure hero-figure">
+          <a class="image-link" href="../../retail-rent-benchmark/docs/screenshots/02_executive_one_pager.png" aria-label="View the full-size executive report screenshot">
+            <img src="../../retail-rent-benchmark/docs/screenshots/02_executive_one_pager.png" width="4130" height="2324" alt="Power BI executive view comparing a Warsaw lease offer with stores, listings and approved projects.">
+          </a>
+          <figcaption>Executive One-Pager <a href="../../retail-rent-benchmark/docs/screenshots/02_executive_one_pager.png">View full size <span aria-hidden="true">↗</span></a></figcaption>
+        </figure>
+      </header>
+
+      <section class="section decision" aria-labelledby="decision">
+        <div class="section-copy">
+          <h2 id="decision">A Warsaw lease under review</h2>
+          <p>A landlord is asking <strong>174.53&nbsp;PLN/m² per month</strong> for a 92.19&nbsp;m² high-street unit. The expansion manager has to decide whether to take the offer forward or go back to the landlord.</p>
+          <p>I designed the original tool for this decision in my retail expansion work. For this public version, I rebuilt the comparison on synthetic MetroFresh Express data. The example uses candidate <strong>LOC-10001</strong> in the 1&nbsp;November&nbsp;2026 snapshot.</p>
+        </div>
+        <aside class="decision-result" aria-label="Illustrative negotiation scenario">
+          <p>Monthly difference at the local benchmark</p>
+          <strong>2,431 <span>PLN</span></strong>
+          <p>If the landlord matched the 148.16&nbsp;PLN/m² average paid by 30 stores within 10&nbsp;km, the monthly rent on this unit would fall by about this amount. The figure illustrates the size of a possible negotiation.</p>
+        </aside>
+      </section>
+
+      <section class="section evidence" aria-labelledby="evidence">
+        <div class="section-copy">
+          <h2 id="evidence">Which rents can we compare?</h2>
+          <p>The proposed rate is above all four group averages. Each group answers a different question, so the report keeps the four comparisons visible side by side.</p>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <caption>Warsaw offer compared with peer rents</caption>
+            <thead>
+              <tr><th scope="col">Comparison group</th><th scope="col" class="num">Peers</th><th scope="col" class="num">Mean rent <small>PLN/m² per month</small></th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row"><span class="series open">Nearby open stores</span><small>Indexed contract rents within 10 km</small></th><td class="num">30</td><td class="num">148.16</td></tr>
+              <tr><th scope="row"><span class="series similar">Similar stores nationwide</span><small>Indexed rents for the closest matches by store characteristics</small></th><td class="num">25</td><td class="num">123.80</td></tr>
+              <tr><th scope="row"><span class="series listing">Market listings</span><small>Advertised asking rents within 10 km</small></th><td class="num">30</td><td class="num">155.27</td></tr>
+              <tr><th scope="row"><span class="series project">Approved projects</span><small>Approved or signed rents within 10 km, depending on project stage</small></th><td class="num">21</td><td class="num">150.16</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="section radius" aria-labelledby="radius">
+        <div class="section-copy">
+          <h2 id="radius">How local is local enough?</h2>
+          <p>Within five kilometres the benchmark rises. Within one kilometre it falls, and just three stores determine the mean. Before choosing a counteroffer, the negotiator can inspect those three leases and decide how comparable they are to the candidate.</p>
+          <p class="walkthrough">To reproduce this comparison, select <strong>LOC-10001</strong>, open the <strong>Executive One-Pager</strong>, then <strong>Open Stores Deep Dive</strong>. Change the radius under <strong>Filters</strong>.</p>
+        </div>
+        <div class="table-wrap radius-table">
+          <table>
+            <caption>Nearby open stores by search radius</caption>
+            <thead><tr><th scope="col">Radius</th><th scope="col" class="count">Stores</th><th scope="col" class="num">Mean rent <small>PLN/m² per month</small></th></tr></thead>
+            <tbody>
+              <tr><th scope="row">10 km</th><td class="count"><span class="sample"><span>30</span><i aria-hidden="true" style="--share:100%"></i></span></td><td class="num">148.16</td></tr>
+              <tr><th scope="row">5 km</th><td class="count"><span class="sample"><span>16</span><i aria-hidden="true" style="--share:53.33%"></i></span></td><td class="num">154.77</td></tr>
+              <tr><th scope="row">1 km</th><td class="count"><span class="sample"><span>3</span><i aria-hidden="true" style="--share:10%"></i></span></td><td class="num">140.17</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="section method" aria-labelledby="method">
+        <h2 id="method">What I designed and why</h2>
+        <div class="method-grid">
+          <figure class="report-figure method-figure">
+            <a class="image-link" href="../../retail-rent-benchmark/docs/screenshots/03_benchmark_open_stores.png" aria-label="View the full-size nearby-store analysis">
+              <img src="../../retail-rent-benchmark/docs/screenshots/03_benchmark_open_stores.png" loading="lazy" decoding="async" width="4130" height="2324" alt="Nearby-store analysis with a rent histogram, a map, a scatter plot and a ranked list of store leases.">
+            </a>
+            <figcaption>Nearby-store analysis <a href="../../retail-rent-benchmark/docs/screenshots/03_benchmark_open_stores.png">View full size <span aria-hidden="true">↗</span></a></figcaption>
+          </figure>
+          <dl class="choices">
+            <dt>A rent basis for each stage</dt>
+            <dd>A landlord’s asking price, a rent approved by the investment committee and a signed rent carry different weight. I made the source visible so a negotiator knows what each figure represents.</dd>
+            <dt>Similarity independent of rent</dt>
+            <dd>I ranked operating stores by floor area, sales area and site characteristics. Keeping price out of that ranking makes differences in rent worth investigating.</dd>
+            <dt>A path from an average to a lease</dt>
+            <dd>I connected the map, rent distribution and store ranking. Selecting a histogram band reveals the records behind it, so a negotiator can explain an unusual figure in a committee meeting.</dd>
+          </dl>
+        </div>
+      </section>
+
+      <section class="resources" aria-labelledby="resources">
+        <h2 id="resources">Explore the project</h2>
+        <p>The public Power BI model runs on an embedded synthetic snapshot. The repository includes the model, DAX checks and reference Snowflake SQL for the warehouse implementation.</p>
+        <div class="resource-links">
+          <a class="pill primary" href="https://app.powerbi.com/view?r=eyJrIjoiMjUxMWU1YTQtZTQ5My00NDZhLTliMzAtMWY2N2UwMDc5MjBhIiwidCI6Ijk4ZWY0ZDJhLTNkMjItNDkxMy05MjJlLWY3NTQwYTc5YjNkYSJ9">Open live report <span aria-hidden="true">↗</span></a>
+          <a class="pill outlined" href="https://github.com/dammkas-pbi/dammkas-repo/tree/main/retail-rent-benchmark">View project on GitHub <span aria-hidden="true">↗</span></a>
+          <a class="pill outlined" href="../../retail-rent-benchmark/docs/MetroFresh_Retail_Rent_Benchmark_Case_Study.pptx" download>Download the case study (PPTX) <span aria-hidden="true">↓</span></a>
+        </div>
+      </section>
+    </main>
+    <footer class="site-footer">
+      <a href="../../index.html#business-cases">← Back to business cases</a>
+      <a href="../../index.html#reports">Browse interactive reports</a>
+    </footer>
+  </div>
+</body>
+</html>
