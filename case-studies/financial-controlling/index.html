@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#edede9">
+  <meta name="description" content="Follow an October management review through two Power BI reports. Damian Kasperski explains the same revenue and operating profit variances using an IBCS view and an executive dashboard.">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="What drove the gap to plan, and how should we explain it?">
+  <meta property="og:description" content="Two Power BI reports for one management review, informed by Damian Kasperski's experience in group controlling.">
+  <meta property="og:image" content="https://dammkas-pbi.github.io/dammkas-repo/executive.jpg">
+  <title>Financial Controlling · Damian Kasperski</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --page: #edede9;
+      --paper: #fbfaf6;
+      --ink: #181b14;
+      --muted: #4d544c;
+      --stroke: #d7dad0;
+      --lime: #e5f965;
+      --radius: 1.35rem;
+      font-family: Aptos, "Segoe UI", system-ui, sans-serif;
+      line-height: 1.5;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; background: var(--page); color: var(--ink); }
+    h1, h2, h3, p, figure, dl, dd { margin: 0; }
+    a { color: inherit; text-underline-offset: .22em; }
+    a:hover { text-decoration-thickness: 2px; }
+    img { display: block; width: 100%; height: auto; }
+    :focus-visible { outline: 3px solid #556c16; outline-offset: 4px; }
+    ::selection { background: var(--lime); color: var(--ink); }
+    .skip { position: fixed; top: .7rem; left: .7rem; z-index: 1; transform: translateY(-180%); padding: .65rem 1rem; border-radius: 2rem; background: var(--lime); }
+    .skip:focus { transform: none; }
+    .site {
+      width: min(85rem, calc(100% - 2 * clamp(.5rem, 2vw, 1.75rem)));
+      margin: clamp(.5rem, 2vw, 1.75rem) auto;
+      padding-inline: clamp(.75rem, 2.6vw, 2.35rem);
+      border: 1px solid #e1e0da;
+      border-radius: clamp(1rem, 2vw, 1.85rem);
+      background: var(--paper);
+    }
+    .site-header, .site-footer, nav, .brand, .pill, .figure-links {
+      display: flex; flex-wrap: wrap; align-items: center;
+    }
+    .site-header, .site-footer { justify-content: space-between; gap: .55rem 1rem; }
+    .site-header { min-height: 4.75rem; padding-block: .6rem; }
+    .brand { gap: .65rem; min-height: 2.75rem; font-weight: 750; text-decoration: none; }
+    .brand-mark { display: grid; place-items: center; width: 2.35rem; aspect-ratio: 1; border-radius: .7rem; background: var(--ink); color: var(--paper); font-size: .85rem; letter-spacing: -.065em; }
+    nav { gap: .35rem; }
+    .pill { justify-content: center; gap: .55rem; min-height: 2.75rem; padding: .48rem .95rem; border: 1px solid transparent; border-radius: 10rem; background: #f0f0e9; text-decoration: none; font-size: .9rem; font-weight: 690; line-height: 1.25; }
+    .outline { border-color: #b7bbb0; background: transparent; }
+    .pill:hover { background: #e6e8df; border-color: #888d7e; }
+    .primary { background: var(--lime); }
+    .primary:hover { background: #d8ed51; border-color: #829023; }
+    .hero, .reports, .context, .reading { display: grid; gap: clamp(.8rem, 1.4vw, 1.35rem); }
+    .hero { grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); }
+    .hero-copy, .result, .report { border-radius: var(--radius); }
+    .hero-copy, .result { display: flex; flex-direction: column; justify-content: center; padding: clamp(1.35rem, 3.75vw, 3.7rem); }
+    .hero-copy { align-items: flex-start; background: #e4e9dc; }
+    h1, h2, h3 { font-family: system-ui, sans-serif; font-weight: 750; line-height: 1.07; letter-spacing: -.045em; overflow-wrap: break-word; }
+    h1 { font-size: clamp(2.4rem, 4.15vw, 4.1rem); max-width: 17ch; margin-block: .7rem 1rem; }
+    h2 { font-size: clamp(1.9rem, 3.1vw, 3.2rem); }
+    h3 { font-size: clamp(1.4rem, 2.2vw, 2rem); }
+    .project { font-size: .92rem; color: #40503d; font-weight: 680; }
+    .lead { max-width: 48ch; font-size: clamp(1.02rem, 1.4vw, 1.16rem); color: #3c493d; }
+    .hero-copy .pill { margin-top: 1.3rem; }
+    .result { background: #21382f; color: #f8faf2; }
+    .period { margin-bottom: clamp(.9rem, 2vw, 1.65rem); color: #d5e0d1; font-weight: 640; }
+    .result dt { color: #e5eadf; }
+    .result dd { color: var(--lime); font-size: clamp(2.85rem, 6vw, 5.85rem); font-weight: 730; letter-spacing: -.065em; line-height: 1.13; }
+    .result .other { border-top: 1px solid #66796a; margin-top: 1rem; padding-top: .9rem; }
+    .result .other + dd { font-size: clamp(1.8rem, 3vw, 2.6rem); color: #f8faf2; }
+    .context, .comparison, .reading { padding: clamp(2.3rem, 4.6vw, 4.6rem) clamp(.25rem, 2vw, 1.8rem); }
+    .context, .reading { grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(1rem, 4vw, 4rem); }
+    .text p, .intro, .report-body p, .reading li { font-size: clamp(1rem, 1.22vw, 1.1rem); line-height: 1.55; color: var(--muted); }
+    .text p + p { margin-top: .75rem; }
+    .text, .intro { max-width: 70ch; }
+    strong { color: var(--ink); }
+    .comparison, .reading { border-top: 1px solid var(--stroke); }
+    .intro { margin-block: .8rem 1.4rem; }
+    .reports { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .report { display: flex; flex-direction: column; overflow: hidden; min-width: 0; background: #eeeee7; border: 1px solid #d5d9cd; }
+    .report.executive { background: #eaf0f3; border-color: #d1dce3; }
+    .report figure { padding: clamp(.7rem, 1.5vw, 1.25rem); background: #dce1d4; }
+    .report.executive figure { background: #cfdde5; }
+    .report figure a { display: block; overflow: hidden; border: 1px solid #aeb8ac; border-radius: .4rem; }
+    .report figure a:hover { outline: 2px solid #657363; }
+    .report-body { display: flex; flex-direction: column; align-items: flex-start; height: 100%; padding: clamp(1rem, 2vw, 1.85rem); }
+    .report-body h3 { margin-bottom: .75rem; }
+    .report-body p + p { margin-top: .75rem; }
+    .figure-links { margin-top: auto; padding-top: 1.25rem; gap: .35rem 1.2rem; }
+    .figure-links .pill { background: var(--ink); color: #fff; }
+    .figure-links .pill:hover { background: #3b4636; }
+    .image-link { display: inline-flex; align-items: center; min-height: 2.75rem; font-size: .87rem; }
+    .reading ol { margin: 0; padding-inline-start: 1.35rem; }
+    .reading li::marker { font-weight: 730; color: var(--ink); }
+    .reading li + li { margin-top: .65rem; }
+    .site-footer { border-top: 1px solid var(--stroke); padding-block: 1.25rem; font-size: .93rem; font-weight: 620; }
+    .site-footer a { display: inline-flex; align-items: center; min-height: 2.75rem; }
+    @media (max-width: 49rem) {
+      .hero, .context, .reading { grid-template-columns: minmax(0, 1fr); }
+      .result dd { font-size: 3.5rem; }
+      .result dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .1rem 1rem; }
+      .result dt { grid-row: 1; }
+      .result dd, .result .other + dd { grid-row: 2; font-size: clamp(1.75rem, 5.3vw, 3rem); }
+      .result .other { border: 0; margin: 0; padding: 0; }
+    }
+    @media (max-width: 40rem) {
+      .reports { grid-template-columns: minmax(0, 1fr); }
+      .site-header { padding-block: .6rem 1rem; }
+      nav { gap: .18rem; }
+      nav .pill { font-size: .82rem; padding-inline: .62rem; }
+    }
+    @media print {
+      .site { width: 100%; margin: 0; padding: 0; border: 0; }
+      nav, .skip, .hero-copy .pill, .figure-links, .site-footer { display: none; }
+      .hero, .reports, .context, .reading { display: block; }
+      .result { background: white; }
+      .result dt, .result dd, .result .other + dd, .period { color: black; }
+      .report { margin-block: 1rem; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to case study</a>
+  <div class="site">
+    <header class="site-header">
+      <a class="brand" href="../../index.html"><span class="brand-mark" aria-hidden="true">DK</span> Damian Kasperski</a>
+      <nav aria-label="Main navigation">
+        <a class="pill" href="../../index.html#business-cases">Business cases</a>
+        <a class="pill" href="../../index.html#reports">Reports</a>
+        <a class="pill" href="../../index.html#about">About me</a>
+        <a class="pill outline" href="https://www.linkedin.com/in/damian-kasperski-2b4ba0177/">LinkedIn <span aria-hidden="true">↗</span></a>
+      </nav>
+    </header>
+    <main id="main">
+      <header class="hero">
+        <div class="hero-copy">
+          <p class="project">Financial controlling</p>
+          <h1>What drove the gap to plan, and how should we explain it?</h1>
+          <p class="lead">With October closed, revenue and operating profit are both ahead of plan. Which business units account for the revenue gain, and how much of the profit gain comes from lower costs?</p>
+          <a class="pill primary" href="#compare">Compare the two reports <span aria-hidden="true">↓</span></a>
+        </div>
+        <aside class="result" aria-label="Group performance in the portfolio dataset">
+          <p class="period">January–October FY 2026 · USD</p>
+          <dl>
+            <dt>Operating profit (EBIT) above plan</dt>
+            <dd>+$46.69m</dd>
+            <dt class="other">Revenue above plan</dt>
+            <dd>+$48.51m</dd>
+          </dl>
+        </aside>
+      </header>
+      <section class="context" aria-labelledby="origin">
+        <h2 id="origin">From the monthly close to the management review</h2>
+        <div class="text">
+          <p>As a Junior Controller at Volkswagen Group Polska, I prepared the consolidated management report in Excel and reported the figures directly to Wolfsburg. The group view brought together Volkswagen Passenger Cars, Volkswagen Commercial Vehicles, SEAT &amp; CUPRA, Porsche, Audi and Škoda.</p>
+          <p>I later built these two Power BI reports for my portfolio. Both use the <strong>Lumel Enterprise Dataset V4</strong>, which supplies the business units and figures in this example. I designed one view for a controller preparing the variance review and the other for an executive deciding where to ask a follow-up question.</p>
+        </div>
+      </section>
+      <section class="comparison" aria-labelledby="compare">
+        <h2 id="compare">Read the October result two ways</h2>
+        <p class="intro">Both summary views show <strong>$1.65bn in revenue</strong> and <strong>$687.65m in EBIT</strong>. Here is how I would use each report to prepare for the same meeting.</p>
+        <div class="reports">
+          <article class="report" aria-labelledby="ibcs">
+            <figure>
+              <a href="../../ibcs.jpg" aria-label="View the full-size IBCS Financial Controlling screenshot"><img src="../../ibcs.jpg" width="1440" height="810" alt="IBCS executive summary with monthly actual, prior-year and plan columns, and revenue variances by business unit."></a>
+            </figure>
+            <div class="report-body">
+              <h3 id="ibcs">IBCS Financial Controlling</h3>
+              <p><strong>Which units contributed most?</strong> On <em>Executive Summary</em>, dark bars show actuals, grey bars show the prior year and outlined bars show plan. The variance charts break the revenue gap down by month and by business unit.</p>
+              <p>Enterprise finished <strong>$18.4m</strong> above revenue plan and Consumer <strong>$17.1m</strong> above. Together they account for about <strong>73%</strong> of the group’s $48.51m uplift. I would start the revenue review with those two unit leads.</p>
+              <div class="figure-links">
+                <a class="pill" href="https://app.powerbi.com/view?r=eyJrIjoiNjdjNTlhMGItYmUwOS00MTg2LWI5ODQtZmFlODVhZmY0MDZiIiwidCI6Ijk4ZWY0ZDJhLTNkMjItNDkxMy05MjJlLWY3NTQwYTc5YjNkYSJ9">Open IBCS report <span aria-hidden="true">↗</span></a>
+                <a class="image-link" href="../../ibcs.jpg">View full-size screenshot</a>
+              </div>
+            </div>
+          </article>
+          <article class="report executive" aria-labelledby="executive">
+            <figure>
+              <a href="../../executive.jpg" aria-label="View the full-size Modern Executive Controlling screenshot"><img src="../../executive.jpg" width="1440" height="810" alt="Executive overview with revenue, gross profit, operating expense and EBIT cards above business unit and regional results."></a>
+            </figure>
+            <div class="report-body">
+              <h3 id="executive">Modern Executive Controlling</h3>
+              <p><strong>How did EBIT finish ahead?</strong> On <em>Executive Overview</em>, four KPI cards compare revenue, gross profit, operating expense and EBIT with plan, forecast and prior year.</p>
+              <p>Gross profit was <strong>$33.7m above plan</strong> and operating expense was <strong>$13.0m below plan</strong>. Together those two movements explain the roughly $46.7m EBIT gain. For management, the next question is whether the lower spending reflects lasting savings or costs that will fall in November and December.</p>
+              <div class="figure-links">
+                <a class="pill" href="https://app.powerbi.com/view?r=eyJrIjoiNjBjZTU0ZTEtNWY1Ni00ZDk2LWE1ODItZGY1Y2U5NzgyNWI0IiwidCI6Ijk4ZWY0ZDJhLTNkMjItNDkxMy05MjJlLWY3NTQwYTc5YjNkYSJ9">Open executive report <span aria-hidden="true">↗</span></a>
+                <a class="image-link" href="../../executive.jpg">View full-size screenshot</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+      <section class="reading" aria-labelledby="repeat">
+        <h2 id="repeat">Reproduce the comparison</h2>
+        <ol>
+          <li>Open either report at <strong>FY 2026</strong>, with all business units and regions included. Actuals run through October. November and December are still open.</li>
+          <li>In the IBCS summary, use <strong>dPL</strong> (actual minus plan) on <em>Revenue Var by BU</em>. Compare Enterprise and Consumer with the group revenue variance at the top.</li>
+          <li>In the modern report, select <strong>Executive Overview</strong> from the landing page. Read the <strong>PL</strong> row on the Gross Profit and Operating Expense cards, then compare their combined effect with Operating Profit (EBIT).</li>
+        </ol>
+      </section>
+    </main>
+    <footer class="site-footer">
+      <a href="../../index.html#business-cases">← Back to business cases</a>
+      <a href="../../index.html#reports">Browse interactive reports</a>
+    </footer>
+  </div>
+</body>
+</html>
