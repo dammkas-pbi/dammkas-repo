@@ -18,5 +18,5 @@ Sieć przekroczyła kwartalny plan o pięć otwarć, ale na Śląsku zabrakło d
 
 ## More business cases
 
-* [Retail Rent Benchmark](https://dammkas-pbi.github.io/dammkas-repo/case-studies/retail-rent-benchmark/) — What rent should a negotiator propose for a Warsaw site? [Project files](retail-rent-benchmark/)
+* [Retail Rent Benchmark](https://dammkas-pbi.github.io/dammkas-repo/case-studies/retail-rent-benchmark/) — What rent should a negotiator propose for a Warsaw site? [Technical documentation](retail-rent-benchmark/) · [Dokumentacja po polsku](retail-rent-benchmark/README.pl.md)
 * [Financial Controlling](https://dammkas-pbi.github.io/dammkas-repo/case-studies/financial-controlling/) — Which business units explain the revenue variance and how should management see it?

@@ -1,0 +1,69 @@
+Test,Expected,Observed,Pass
+"01 LOC-10001 / Under Evaluation / rate",174.53,174.53,True
+"02 LOC-10001 / Under Evaluation / total",16089.92,16089.92,True
+"03 LOC-10006 / IC Approved / rate",154.37,154.37,True
+"04 LOC-10006 / IC Approved / total",19144.97,19144.97,True
+"05 LOC-10002 / Lease Negotiation / rate",138.61,138.61,True
+"06 LOC-10002 / Lease Negotiation / total",18414.34,18414.34,True
+"07 LOC-10003 / Open Store / rate",136.43,136.43,True
+"08 LOC-10003 / Open Store / total",11607.46,11607.46,True
+"09 Open / radius 0",0,0,True
+"10 Open / radius 500",0,0,True
+"11 Open / radius 1000",3,3,True
+"12 Open / radius 5000",16,16,True
+"13 Open / radius 10000",30,30,True
+"14 Open / mean rate",148.164,148.164,True
+"15 Open / median rate",143.3,143.3,True
+"16 Open / mean monthly",15783.03166667,15783.0317,True
+"17 Open / sum of bins",30,30,True
+"18 Open / rightmost bar",221.13,221.13,True
+"19 Open / ranking order blank in Total row",1,1,True
+"20 Similar / radius 0",25,25,True
+"21 Similar / radius 500",25,25,True
+"22 Similar / radius 1000",25,25,True
+"23 Similar / radius 5000",25,25,True
+"24 Similar / radius 10000",25,25,True
+"25 Similar / mean rate",123.8008,123.8008,True
+"26 Similar / median rate",114.67,114.67,True
+"27 Similar / mean monthly",13445.0888,13445.0888,True
+"28 Similar / sum of bins",25,25,True
+"29 Similar / rightmost bar",221.13,221.13,True
+"30 Similar / ranking order blank in Total row",1,1,True
+"31 Projects / radius 0",0,0,True
+"32 Projects / radius 500",1,1,True
+"33 Projects / radius 1000",2,2,True
+"34 Projects / radius 5000",10,10,True
+"35 Projects / radius 10000",21,21,True
+"36 Projects / mean rate",150.16095238,150.161,True
+"37 Projects / median rate",143.66,143.66,True
+"38 Projects / mean monthly",16557.77761905,16557.7776,True
+"39 Projects / sum of bins",21,21,True
+"40 Projects / rightmost bar",209.27,209.27,True
+"41 Projects / ranking order blank in Total row",1,1,True
+"42 Listings / radius 0",0,0,True
+"43 Listings / radius 500",1,1,True
+"44 Listings / radius 1000",2,2,True
+"45 Listings / radius 5000",13,13,True
+"46 Listings / radius 10000",30,30,True
+"47 Listings / mean rate",155.27133333,155.2713,True
+"48 Listings / median rate",152.24,152.24,True
+"49 Listings / mean monthly",17042.06866667,17042.0687,True
+"50 Listings / sum of bins",30,30,True
+"51 Listings / rightmost bar",252.35,252.35,True
+"52 Listings / ranking order blank in Total row",1,1,True
+"53 Open / ledger rate",150.3115,150.3115,True
+"54 Similar / ledger rate",125.178,125.178,True
+"55 Similar / Top 5",5,5,True
+"56 Projects / operating age has no effect",21,21,True
+"57 Open / exact sales area up to 80 m2",11,11,True
+"58 Similar / exact sales area up to 80 m2",14,14,True
+"59 Projects / exact sales area up to 80 m2",7,7,True
+"60 Listings / exact sales area up to 80 m2",30,30,True
+"61 Listing ID alone / drawer count",1,1,True
+"62 Listing ID alone / listings remaining",1,1,True
+"63 Listing ID alone / corresponding mean",133,133,True
+"64 Listing ID alone / Open unaffected",30,30,True
+"65 Open / first bin count",8,8,True
+"66 Open / first bin ranking Total rent",111.5225,111.5225,True
+"67 Open / original bin shown in monthly PLN",12990.985,12990.985,True
+"68 Open / bin 1 symmetric difference",0,0,True
