@@ -1,0 +1,459 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#edede9">
+  <meta name="description" content="How I used two Power BI reports to identify four delayed store projects and explain the cost per opening in a simulated Polish convenience chain.">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="MetroFresh | Expansion &amp; Workforce Analytics">
+  <meta property="og:description" content="Poland beat its target. Where should the expansion director intervene? A Power BI case study by Damian Kasperski.">
+  <meta property="og:image" content="https://dammkas-pbi.github.io/dammkas-repo/field-expansion-analytics/docs/screenshots/Przegl%C4%85d%20ekspansji.png">
+  <title>MetroFresh | Expansion &amp; Workforce Analytics · Damian Kasperski</title>
+  <style>
+:root {
+  color-scheme: light;
+  --page: #edede9;
+  --paper: #fbfaf6;
+  --ink: #181b14;
+  --muted: #4d5047;
+  --stroke: #d9d9d0;
+  --card: #f3f2ed;
+  --sage: #dadfd3;
+  --lime: #e5f965;
+  --focus: #3b5707;
+  --radius: 1.35rem;
+  --pad: clamp(.75rem, 2.6vw, 2.35rem);
+  --gutter: clamp(.25rem, 2.15vw, 1.85rem);
+  font-family: Aptos, "Segoe UI", system-ui, sans-serif;
+  line-height: 1.5;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--ink); }
+h1, h2, p, figure, dl, dd { margin: 0; }
+a { color: inherit; text-underline-offset: .22em; }
+a:hover { text-decoration-thickness: 2px; }
+img { display: block; inline-size: 100%; block-size: auto; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 4px; }
+::selection { background: var(--lime); color: var(--ink); }
+.skip-link {
+  position: fixed;
+  inset: .6rem auto auto .6rem;
+  z-index: 1;
+  padding: .7rem 1rem;
+  border-radius: 2rem;
+  background: var(--lime);
+  transform: translateY(-180%);
+}
+.skip-link:focus { transform: none; }
+.site {
+  inline-size: min(85rem, calc(100% - 2 * clamp(.5rem, 2vw, 1.75rem)));
+  margin: clamp(.5rem, 2vw, 1.75rem) auto;
+  padding-inline: var(--pad);
+  border: 1px solid #e1e0da;
+  border-radius: clamp(1rem, 2vw, 1.85rem);
+  background: var(--paper);
+}
+.site-header, .site-footer, .navigation, .resource-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.site-header, .site-footer { justify-content: space-between; gap: .55rem 1rem; }
+.site-header { min-block-size: 4.75rem; padding-block: .6rem; }
+.brand {
+  display: inline-flex;
+  gap: .65rem;
+  align-items: center;
+  min-block-size: 2.75rem;
+  font-weight: 750;
+  text-decoration: none;
+  letter-spacing: -.015em;
+}
+.brand-mark {
+  display: grid;
+  place-items: center;
+  inline-size: 2.35rem;
+  aspect-ratio: 1;
+  border-radius: .7rem;
+  background: var(--ink);
+  color: var(--paper);
+  font-size: .85rem;
+  letter-spacing: -.065em;
+}
+.navigation { gap: .35rem; }
+.pill {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: .55rem;
+  min-block-size: 2.75rem;
+  padding: .48rem .95rem;
+  border: 1px solid transparent;
+  border-radius: 10rem;
+  background: var(--card);
+  color: var(--ink);
+  text-decoration: none;
+  font-size: .9rem;
+  font-weight: 690;
+  line-height: 1.25;
+}
+.outlined { border-color: #b7bbb0; background: transparent; }
+.pill:hover { background: #e8e8df; border-color: #888d7e; }
+.primary { background: var(--lime); }
+.primary:hover { background: #d8ed51; border-color: #829023; }
+.case-hero {
+  display: grid;
+  grid-template-columns: minmax(0, .86fr) minmax(0, 1.14fr);
+  gap: .85rem;
+}
+.hero-copy, .report-figure, .resources, .decision-result { border-radius: var(--radius); }
+.hero-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  justify-content: center;
+  padding: clamp(1.35rem, 3.15vw, 3rem);
+  background: #e4e9dc;
+}
+.project-name { font-size: .92rem; font-weight: 690; color: #3c493d; }
+h1, h2 {
+  font-family: system-ui, sans-serif;
+  font-weight: 760;
+  line-height: 1.03;
+  letter-spacing: -.056em;
+  overflow-wrap: break-word;
+}
+h1 { margin-block: .8rem 1rem; font-size: clamp(2.4rem, 3.95vw, 3.9rem); }
+.lede, .section-copy p, .resources p, dd { font-size: clamp(1rem, 1.28vw, 1.11rem); }
+.lede { max-inline-size: 44ch; color: #3e453c; }
+.hero-copy .primary { margin-block-start: 1.45rem; }
+.report-figure {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: .8rem;
+  min-inline-size: 0;
+  padding: clamp(.85rem, 2vw, 1.85rem);
+  background: #d2dacf;
+}
+.image-link {
+  display: block;
+  overflow: hidden;
+  border: 1px solid #c1c9bd;
+  border-radius: .47rem;
+  box-shadow: 0 .45rem 1.2rem #223d2919;
+}
+.image-link:hover { border-color: #717e6e; }
+figcaption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .25rem .6rem;
+  font-size: .9rem;
+  font-weight: 680;
+}
+figcaption a { font-size: .82rem; font-weight: 580; }
+.section {
+  display: grid;
+  grid-template-columns: minmax(0, .84fr) minmax(0, 1.16fr);
+  gap: clamp(1.4rem, 4.5vw, 4.5rem);
+  align-items: start;
+  margin-inline: var(--gutter);
+  padding-block: clamp(2.75rem, 5.3vw, 5rem);
+}
+.section + .section { border-block-start: 1px solid var(--stroke); }
+h2 { font-size: clamp(2.05rem, 3.6vw, 3.8rem); }
+.section-copy p, .resources p, dd { color: var(--muted); line-height: 1.58; }
+.section-copy p { margin-block-start: .95rem; max-inline-size: 58ch; }
+strong { color: var(--ink); }
+.decision { align-items: center; }
+.decision-result {
+  padding: clamp(1.4rem, 3vw, 2.85rem);
+  background: #25352e;
+  color: var(--paper);
+}
+.decision-result p:first-child { font-size: .96rem; font-weight: 660; }
+.decision-result strong {
+  display: block;
+  margin-block: .4rem .8rem;
+  color: var(--lime);
+  font-size: clamp(3.2rem, 6.4vw, 6.1rem);
+  font-weight: 730;
+  letter-spacing: -.066em;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.decision-result strong span { font-size: .35em; letter-spacing: -.01em; }
+.decision-result p:last-child { color: #e0e7dc; max-inline-size: 56ch; }
+.table-wrap { min-inline-size: 0; }
+table { inline-size: 100%; border-collapse: collapse; }
+caption {
+  text-align: start;
+  font-size: 1.04rem;
+  font-weight: 720;
+  padding-block-end: .75rem;
+}
+th, td { padding: .8rem .35rem; vertical-align: middle; text-align: start; }
+th:first-child, td:first-child { padding-inline-start: 0; }
+th:last-child, td:last-child { padding-inline-end: 0; }
+thead {
+  border-block: 1px solid var(--stroke);
+  color: var(--muted);
+  font-size: .83rem;
+  font-weight: 650;
+}
+thead th { vertical-align: bottom; }
+th small { display: block; color: var(--muted); font-weight: 450; font-size: .81rem; }
+tbody small { margin-block-start: .14rem; }
+tbody tr { border-block-end: 1px solid var(--stroke); }
+tbody .num { font-variant-numeric: tabular-nums; }
+tbody td:last-child { font-weight: 730; }
+.num { text-align: end; }
+.series { display: flex; align-items: baseline; gap: .4rem; }
+.series::before {
+  content: "";
+  flex: none;
+  display: inline-block;
+  inline-size: .56rem;
+  block-size: .56rem;
+  border-radius: .14rem;
+}
+.open::before { background: #14245a; }
+.similar::before { background: #439672; }
+.listing::before { background: #2a8099; }
+.project::before { background: #b45309; }
+.walkthrough { padding-inline-start: 1rem; border-inline-start: 3px solid #87a180; }
+.count { padding-inline-start: 1rem; }
+.sample {
+  display: grid;
+  grid-template-columns: 2ch minmax(1.2rem, 8rem);
+  align-items: center;
+  gap: .65rem;
+  font-variant-numeric: tabular-nums;
+}
+.sample i { display: block; height: .55rem; background: var(--sage); border-radius: .35rem; }
+.sample i::before { content: ""; display: block; width: var(--share); height: 100%; background: #425f49; border-radius: inherit; }
+.method { display: block; }
+.method-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr);
+  align-items: center;
+  gap: clamp(1.5rem, 4vw, 4rem);
+  margin-block-start: clamp(1.45rem, 3vw, 2.6rem);
+}
+.method-figure { background: #e7e9e1; }
+.choices dt {
+  font-size: clamp(1.1rem, 1.6vw, 1.35rem);
+  font-weight: 730;
+  letter-spacing: -.023em;
+}
+.choices dd { margin-block-start: .22rem; }
+.choices dd + dt { margin-block-start: 1.18rem; }
+.resources { background: var(--card); padding: clamp(1.4rem, 3.3vw, 3.15rem); }
+.resources p { max-inline-size: 68ch; margin-block: .82rem 1.25rem; }
+.resource-links { gap: .5rem; }
+.site-footer { padding-block: 1.3rem; font-size: .93rem; font-weight: 620; }
+.site-footer a { display: inline-flex; align-items: center; min-height: 2.75rem; }
+
+@media (max-width: 57rem) {
+  .case-hero { grid-template-columns: 1fr; }
+  .hero-copy { padding: clamp(1.35rem, 5vw, 2.5rem); }
+  h1 { max-inline-size: 19ch; }
+  .lede { max-inline-size: 60ch; }
+  .hero-figure { padding: clamp(.8rem, 2.8vw, 1.5rem); }
+}
+@media (max-width: 44rem) {
+  .section, .method-grid { grid-template-columns: 1fr; }
+  .site-header { padding-block: .65rem 1rem; }
+  .section { padding-block: 2.35rem; }
+  .method-figure { order: 0; }
+  .decision-result { padding: 1.35rem; }
+  .sample { grid-template-columns: 2ch minmax(.8rem, 4.5rem); gap: .35rem; }
+}
+@media (max-width: 27rem) {
+  .navigation { gap: .2rem; }
+  .navigation .pill { font-size: .81rem; padding-inline: .62rem; }
+  .num { min-inline-size: 3ch; }
+  .sample { grid-template-columns: 2ch 2.8rem; }
+  .count { padding-inline-start: .3rem; }
+}
+@media print {
+  .site { inline-size: 100%; margin: 0; border: 0; }
+  .site-header nav, .site-footer, .skip-link, .primary { display: none; }
+  .section, .case-hero, .method-grid { display: block; }
+  .section { padding-block: 1rem; }
+  .decision-result { color: var(--ink); background: white; }
+  .decision-result strong, .decision-result p:last-child { color: var(--ink); }
+  figure, table { break-inside: avoid; }
+}
+  img[src*="field-expansion-analytics/docs/screenshots/"] { aspect-ratio: 16/9; object-fit: cover !important; object-position: 48.2% center !important; height: auto; }
+.hero-copy .resource-links {margin-top:1.35rem}
+.hero-copy .primary {margin:0}
+.period {display:flex;flex-wrap:wrap;gap:.45rem;margin-bottom:.75rem}
+.period[hidden]{display:none}
+.period button {cursor:pointer;border-color:var(--stroke)}
+.period [aria-pressed=true]{background:var(--lime);border-color:#71804a}
+.loss{color:#943437}
+.gain{color:#20603e}
+.table-wrap small {line-height:1.35}
+.decision-result a{color:inherit}
+.report-figure img {width:100%;display:block}
+.resources .resource-links {flex-wrap:wrap}
+</style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to case study</a>
+  <div class="site">
+    <header class="site-header">
+      <a class="brand" href="../../index.html"><span class="brand-mark" aria-hidden="true">DK</span> Damian Kasperski</a>
+      <nav class="navigation" aria-label="Main navigation">
+        <a class="pill" href="../../index.html#business-cases">Business cases</a>
+        <a class="pill" href="../../index.html#reports">Reports</a>
+        <a class="pill" href="../../index.html#about">About me</a>
+        <a class="pill outlined" href="https://www.linkedin.com/in/damian-kasperski-2b4ba0177/">LinkedIn <span aria-hidden="true">↗</span></a>
+      </nav>
+    </header>
+
+    <main id="main">
+      <header class="case-hero">
+        <div class="hero-copy">
+          <p class="project-name">MetroFresh | Expansion &amp; Workforce Analytics</p>
+          <h1>Poland beat its target. Where should we step in?</h1>
+          <p class="lede">MetroFresh opened 307 convenience stores against a plan of 302 in Q4 2025. I built two Power BI reports to help the expansion director find delays and the finance team understand what each opening costs.</p>
+          <div class="resource-links">
+            <a class="pill primary" href="https://app.powerbi.com/view?r=eyJrIjoiZTAxZGZhNzgtMzU4MS00NTJlLWI5NWQtYmQzMTNjZDYyNzE0IiwidCI6Ijk4ZWY0ZDJhLTNkMjItNDkxMy05MjJlLWY3NTQwYTc5YjNkYSJ9" target="_blank" rel="noopener noreferrer">Open Expansion ↗</a>
+            <a class="pill outlined" href="https://app.powerbi.com/view?r=eyJrIjoiZmQ2OGU5ZGMtMmZmNS00ZmNhLTg4MmMtYTk1Mzg4NTM3NDk2IiwidCI6Ijk4ZWY0ZDJhLTNkMjItNDkxMy05MjJlLWY3NTQwYTc5YjNkYSJ9" target="_blank" rel="noopener noreferrer">Open Workforce ↗</a>
+          </div>
+          <p style="margin-top:1rem;font-size:.9rem">Synthetic data · English / Polish · No sign-in required</p>
+        </div>
+        <figure class="report-figure">
+          <a class="image-link" href="../../field-expansion-analytics/docs/screenshots/Przegl%C4%85d%20ekspansji.png"><img src="../../field-expansion-analytics/docs/screenshots/Przegl%C4%85d%20ekspansji.png" width="2065" height="1162" loading="eager" alt="Monthly openings versus plan with regional gaps and 14 teams in the full-year view."></a>
+          <figcaption>Expansion overview · Full year 2025<a href="../../field-expansion-analytics/docs/screenshots/Przegl%C4%85d%20ekspansji.png">Full size ↗</a></figcaption>
+        </figure>
+      </header>
+      <section class="section evidence" aria-labelledby="gap">
+        <div class="section-copy">
+          <h2 id="gap">Start with Śląsk</h2>
+          <p>In the fourth quarter, the other 13 teams together exceeded plan by 14 stores. That covered a shortfall of nine in Śląsk. Switch to the full year to see whether the gap extends beyond one quarter.</p>
+          <p>For stores opened in Q4, the median time from submission to opening was <strong>149 days in Śląsk</strong> and 109 days nationwide. I’d look at the sites still waiting before asking the team to submit more locations.</p>
+        </div>
+        <div class="table-wrap">
+          <div class="period" role="group" aria-label="Period for openings table" hidden>
+            <button type="button" class="pill" aria-pressed="true">Q4 2025</button>
+            <button type="button" class="pill" aria-pressed="false">Full year 2025</button>
+          </div>
+          <table id="volumes" aria-live="polite">
+            <caption>Store openings · Q4 2025</caption>
+            <thead><tr><th scope="col">Team</th><th scope="col" class="num">Actual</th><th scope="col" class="num">Plan</th><th scope="col" class="num">Gap</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Śląsk</th><td class="num">16</td><td class="num">25</td><td class="num loss">−9</td></tr>
+              <tr><th scope="row">Other teams</th><td class="num">291</td><td class="num">277</td><td class="num gain">+14</td></tr>
+              <tr><th scope="row">Poland</th><td class="num">307</td><td class="num">302</td><td class="num gain">+5</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+      <section class="section decision" aria-labelledby="age">
+        <div class="section-copy">
+          <h2 id="age">Which sites need a call?</h2>
+          <p>On 31 December, 34 sites in Śląsk were in preparation. Four had spent more than 90 days <strong>in that stage alone</strong>. They made up 12% of the team’s preparation workload and 40% of all overdue preparations nationwide.</p>
+          <p>The team had enough potential sites to cover about twice its quarterly target under the scenario weights. A large pipeline says little about when a contractor or utility can deliver.</p>
+        </div>
+        <aside class="decision-result" aria-label="Overdue sites">
+          <p>Share of all preparations over 90 days · Śląsk</p>
+          <strong>4 <span>of 10 sites</span></strong>
+          <p>In <a href="https://app.powerbi.com/view?r=eyJrIjoiZTAxZGZhNzgtMzU4MS00NTJlLWI5NWQtYmQzMTNjZDYyNzE0IiwidCI6Ijk4ZWY0ZDJhLTNkMjItNDkxMy05MjJlLWY3NTQwYTc5YjNkYSJ9">Expansion</a>, open the overview and set October–December 2025 in Filters. Select Śląsk under the southern region. Go to Site pipeline and select the preparation bar for cases over 90 days.</p>
+        </aside>
+      </section>
+      <section class="section evidence" aria-labelledby="action">
+        <div class="section-copy">
+          <h2 id="action">The next review starts with four commitments</h2>
+          <p>I’d ask each site owner to agree on a next step and a date with the relevant partner. In 30 days, review which of these four cases moved forward and how many new ones crossed the threshold.</p>
+          <p>The data ends on 31 December 2025. We can identify the delays and propose actions. Their impact remains unmeasured.</p>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <caption>Śląsk · 31 December 2025</caption>
+            <thead><tr><th scope="col">Site</th><th scope="col">Days</th><th scope="col">Blocker and proposed action</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">L04746</th><td>139</td><td>Power connection<small>Confirm the grid operator’s connection date.</small></td></tr>
+              <tr><th scope="row">L04349</th><td>137</td><td>Fit-out crew<small>Reserve a crew or agree on an alternative.</small></td></tr>
+              <tr><th scope="row">L04554</th><td>109</td><td>Permits<small>Check outstanding documents and inspection dates.</small></td></tr>
+              <tr><th scope="row">L04753</th><td>94</td><td>Lease terms<small>Resolve technical responsibilities with the landlord.</small></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+      <section class="section method" aria-labelledby="pay">
+        <h2 id="pay">What did each opening cost in payroll?</h2>
+        <div class="method-grid">
+          <figure class="report-figure">
+          <a class="image-link" href="../../field-expansion-analytics/docs/screenshots/Wynagrodzenia%20i%20efektywno%C5%9B%C4%87.png"><img src="../../field-expansion-analytics/docs/screenshots/Wynagrodzenia%20i%20efektywno%C5%9B%C4%87.png" width="2065" height="1162" loading="lazy" alt="Gross pay, bonuses, payroll per opening and team productivity."></a>
+          <figcaption>Workforce · Full year 2025<a href="../../field-expansion-analytics/docs/screenshots/Wynagrodzenia%20i%20efektywno%C5%9B%C4%87.png">Full size ↗</a></figcaption>
+        </figure>
+          <dl class="choices">
+            <dt>PLN 17,839 per opening in Śląsk</dt>
+            <dd>Open <a href="https://app.powerbi.com/view?r=eyJrIjoiZmQ2OGU5ZGMtMmZmNS00ZmNhLTg4MmMtYTk1Mzg4NTM3NDk2IiwidCI6Ijk4ZWY0ZDJhLTNkMjItNDkxMy05MjJlLWY3NTQwYTc5YjNkYSJ9">Workforce</a> for 2025 and select the Śląsk dot. Divide PLN 1,014,690 in base pay plus PLN 144,860 in earned bonuses by 65 openings. The PLN 150,290 paid during the year follows a different calendar.</dd>
+            <dt>Compare teams on the same basis</dt>
+            <dd>Team rows include representatives and their manager. The national KPI of PLN 12,886 also includes directors. For a fair comparison, use other team rows. Fewer openings can raise cost per opening even at unchanged pay.</dd>
+            <dt>Check local constraints before reviewing an individual</dt>
+            <dd>In People &amp; territories, choose Anna Sikora (PE053) and open her profile. She recorded 8 openings per 12 full-time equivalent months against a median of 13 among 45 peers. Two delayed sites on the list are hers, including the grid connection.</dd>
+          </dl>
+        </div>
+      </section>
+      <section class="section decision" aria-labelledby="quality">
+        <div class="section-copy">
+          <h2 id="quality">Did new stores meet expectations?</h2>
+          <p>In Expansion, clear the territory filter and use all of 2025. Only 12 fourth-quarter openings had 90 days of history by year-end. The full year gives us 989 stores with a third month of sales.</p>
+          <p>Combined sales reached 100.4% of the investment committee forecast. Overestimates and underestimates can cancel out. Across individual stores, absolute errors totalled 7.2% of actual sales. I’d investigate which markets and lead sources account for the largest misses.</p>
+        </div>
+        <figure class="report-figure">
+          <a class="image-link" href="../../field-expansion-analytics/docs/screenshots/Lejek%20i%20komitet.png"><img src="../../field-expansion-analytics/docs/screenshots/Lejek%20i%20komitet.png" width="2065" height="1162" loading="lazy" alt="Qualification rates by lead source and third-month sales compared with investment forecasts."></a>
+          <figcaption>Acquisition and sales · Full year 2025<a href="../../field-expansion-analytics/docs/screenshots/Lejek%20i%20komitet.png">Full size ↗</a></figcaption>
+        </figure>
+      </section>
+      <section class="resources" aria-labelledby="resources">
+        <h2 id="resources">Explore the reports and technical documentation</h2>
+        <p>I generated the fictional sites, teams and payroll in Python, built a shared Power BI model and designed two bilingual reports with DAX and Deneb. Explore the data model, selected code and test results in English or Polish. Both reports contain synthetic data only.</p>
+        <div class="resource-links">
+            <a class="pill primary" href="https://app.powerbi.com/view?r=eyJrIjoiZTAxZGZhNzgtMzU4MS00NTJlLWI5NWQtYmQzMTNjZDYyNzE0IiwidCI6Ijk4ZWY0ZDJhLTNkMjItNDkxMy05MjJlLWY3NTQwYTc5YjNkYSJ9" target="_blank" rel="noopener noreferrer">Open Expansion ↗</a>
+            <a class="pill outlined" href="https://app.powerbi.com/view?r=eyJrIjoiZmQ2OGU5ZGMtMmZmNS00ZmNhLTg4MmMtYTk1Mzg4NTM3NDk2IiwidCI6Ijk4ZWY0ZDJhLTNkMjItNDkxMy05MjJlLWY3NTQwYTc5YjNkYSJ9" target="_blank" rel="noopener noreferrer">Open Workforce ↗</a>
+          </div>
+        <div class="resource-links" style="margin-top:.65rem">
+          <a class="pill outlined" href="https://github.com/dammkas-pbi/dammkas-repo/blob/main/field-expansion-analytics/docs/guide.md">Guided tour ↗</a>
+          <a class="pill outlined" href="https://github.com/dammkas-pbi/dammkas-repo/blob/main/field-expansion-analytics/docs/kpi-glossary.md">KPI glossary ↗</a>
+          <a class="pill outlined" href="https://github.com/dammkas-pbi/dammkas-repo/blob/main/field-expansion-analytics/docs/engineering.md">Engineering notes &amp; tests ↗</a>
+          <a class="pill outlined" href="https://github.com/dammkas-pbi/dammkas-repo/blob/main/field-expansion-analytics/README.pl.md" lang="pl">Opis po polsku ↗</a>
+        </div>
+      </section>
+    </main>
+    <script>
+      const switcher = document.querySelector('.period');
+      const table = document.querySelector('#volumes');
+      const periods = [[[16,25],[291,277]], [[65,101],[1219,1072]]];
+      const fmt = new Intl.NumberFormat('en-GB');
+      const buttons = Array.from(switcher.children);
+      buttons.forEach((button, index) => button.addEventListener('click', () => {
+        buttons.forEach(item => item.setAttribute('aria-pressed',String(item === button)));
+        const [team,others] = periods[index];
+        const country = team.map((n,i) => n + others[i]);
+        [team,others,country].forEach(([actual,plan],row) => {
+          const cells = table.tBodies[0].rows[row].cells;
+          cells[1].textContent = fmt.format(actual);
+          cells[2].textContent = fmt.format(plan);
+          cells[3].textContent = (actual < plan ? '−' : '+') + Math.abs(actual - plan);
+        });
+        table.caption.textContent = 'Store openings · ' + button.textContent;
+      }));
+      switcher.hidden = false;
+    </script>
+    <footer class="site-footer">
+      <a href="../../index.html#business-cases">← Back to business cases</a>
+      <a href="../../index.html#reports">Browse interactive reports</a>
+    </footer>
+  </div>
+</body>
+</html>

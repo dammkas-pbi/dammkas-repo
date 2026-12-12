@@ -1,0 +1,22 @@
+# Damian Kasperski · BI & Analytics
+
+[Portfolio](https://dammkas-pbi.github.io/dammkas-repo/) · [All interactive reports](https://dammkas-pbi.github.io/dammkas-repo/#reports)
+
+I build Power BI tools for retail expansion and financial controlling. Each case starts with a decision and shows how to verify the numbers behind it.
+
+## MetroFresh | Expansion & Workforce Analytics
+
+Poland beat its quarterly target by five stores. One team missed by nine. Follow the review from the national result to four delayed sites, then check team workload and payroll per opening. The two reports share one model with synthetic data.
+
+**[Read the case study](https://dammkas-pbi.github.io/dammkas-repo/case-studies/field-expansion-analytics/)** · [Open Expansion](https://app.powerbi.com/view?r=eyJrIjoiZTAxZGZhNzgtMzU4MS00NTJlLWI5NWQtYmQzMTNjZDYyNzE0IiwidCI6Ijk4ZWY0ZDJhLTNkMjItNDkxMy05MjJlLWY3NTQwYTc5YjNkYSJ9) · [Open Workforce](https://app.powerbi.com/view?r=eyJrIjoiZmQ2OGU5ZGMtMmZmNS00ZmNhLTg4MmMtYTk1Mzg4NTM3NDk2IiwidCI6Ijk4ZWY0ZDJhLTNkMjItNDkxMy05MjJlLWY3NTQwYTc5YjNkYSJ9) · [Technical documentation and tests](field-expansion-analytics/) · [Polski](field-expansion-analytics/README.pl.md)
+
+### MetroFresh po polsku
+
+Sieć przekroczyła kwartalny plan o pięć otwarć, ale na Śląsku zabrakło dziewięciu. W obu raportach możesz wybrać PL i przejść od wyniku sieci do opóźnionych lokali oraz kosztów zespołu.
+
+[Opis projektu](field-expansion-analytics/README.pl.md) · [Architektura i przykłady kodu](field-expansion-analytics/docs/engineering.pl.md) · [Definicje miar](field-expansion-analytics/docs/metric-contract.md)
+
+## More business cases
+
+* [Retail Rent Benchmark](https://dammkas-pbi.github.io/dammkas-repo/case-studies/retail-rent-benchmark/) — What rent should a negotiator propose for a Warsaw site? [Project files](retail-rent-benchmark/)
+* [Financial Controlling](https://dammkas-pbi.github.io/dammkas-repo/case-studies/financial-controlling/) — Which business units explain the revenue variance and how should management see it?
