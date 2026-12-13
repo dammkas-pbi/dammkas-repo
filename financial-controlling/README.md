@@ -6,6 +6,8 @@
 
 I built this demonstration around a task I knew from controlling at Volkswagen Group Polska. When a number in the consolidated report looked wrong, I needed to get back to the records quickly. The figures here come from a portfolio dataset and do not describe Volkswagen’s operations.
 
+**[Watch the Modern and IBCS walkthrough (58s)](https://dammkas-pbi.github.io/dammkas-repo/case-studies/financial-controlling/#film)**<br>English audio · optional English and Polish subtitles
+
 [![Modern P&L Flow showing how revenue becomes net profit](docs/screenshots/pnl-flow.png)](https://app.powerbi.com/view?r=eyJrIjoiNjBjZTU0ZTEtNWY1Ni00ZDk2LWE1ODItZGY1Y2U5NzgyNWI0IiwidCI6Ijk4ZWY0ZDJhLTNkMjItNDkxMy05MjJlLWY3NTQwYTc5YjNkYSJ9)
 
 ## 1. Start with the management question

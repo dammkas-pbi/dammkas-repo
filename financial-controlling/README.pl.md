@@ -6,6 +6,8 @@
 
 Projekt nawiązuje do mojej pracy w controllingu Volkswagen Group Polska. Kiedy w skonsolidowanym raporcie widziałem kwotę wymagającą wyjaśnienia, potrzebowałem szybkiego dostępu do zapisów źródłowych. W portfolio odtworzyłem ten proces na danych demonstracyjnych. Podane wyniki nie dotyczą Volkswagena.
 
+**[Obejrzyj film o raportach Modern i IBCS (58 s)](https://dammkas-pbi.github.io/dammkas-repo/case-studies/financial-controlling/#film)**<br>Angielski lektor · opcjonalne napisy PL i EN
+
 [![Modern P&L Flow pokazuje drogę od przychodów do zysku netto](docs/screenshots/pnl-flow.png)](https://app.powerbi.com/view?r=eyJrIjoiNjBjZTU0ZTEtNWY1Ni00ZDk2LWE1ODItZGY1Y2U5NzgyNWI0IiwidCI6Ijk4ZWY0ZDJhLTNkMjItNDkxMy05MjJlLWY3NTQwYTc5YjNkYSJ9)
 
 ## 1. Pytanie na spotkanie z zarządem
