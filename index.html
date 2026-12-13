@@ -648,6 +648,34 @@
       .site-header .navigation .pill { justify-content:center; text-align:center; font-size:.84rem; padding-inline:.2rem; min-height:2.6rem }
     }
   </style>
+  <script>
+    // If a preview fails to decode, try a different size and then the original screenshot.
+    const originalReports = {
+      'metrofresh-expansion': 'field-expansion-analytics/docs/screenshots/metrofresh-expansion-4k.png',
+      'metrofresh-workforce': 'field-expansion-analytics/docs/screenshots/metrofresh-workforce-4k.png',
+      'retail-rent-benchmark': 'retail-rent-benchmark/docs/screenshots/01_location_selector.png',
+      'modern-executive-controlling': 'executive.jpg',
+      'ibcs-financial-controlling': 'ibcs.jpg',
+      'profit-and-loss': 'pnl.jpg',
+      'accounts-receivable': 'receivable.jpg',
+      'it-service-desk-scorecard': 'scorecard.jpg'
+    };
+    document.addEventListener('error', event => {
+      const img = event.target;
+      if (!(img instanceof HTMLImageElement) || !img.complete || img.naturalWidth) return;
+      const failed = new URL(img.currentSrc || img.src, document.baseURI);
+      const match = failed.pathname.match(/\/previews\/([a-z0-9-]+)-(240|760|1440)\.webp$/);
+      if (!match || !Object.hasOwn(originalReports, match[1])) return;
+      const [, id, size] = match;
+      const featured = ['metrofresh-expansion','metrofresh-workforce','retail-rent-benchmark',
+        'modern-executive-controlling','ibcs-financial-controlling'].includes(id);
+      const alternate = size === '760' ? '1440' : '760';
+      img.removeAttribute('srcset');
+      img.src = featured && !failed.searchParams.has('fallback')
+        ? 'previews/' + id + '-' + alternate + '.webp?fallback=1'
+        : originalReports[id];
+    }, true);
+  </script>
 </head>
 <body id="top">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -1085,7 +1113,7 @@
         id: card.id,
         study: card.querySelector('.related-case').href,
         title: card.querySelector('.report-title').textContent.trim(),
-        image: card.querySelector('.report-image').getAttribute('src'),
+        image: 'previews/' + card.id + '-1440.webp',
         url: card.querySelector('.report-link').href
       }));
       if (!reports.length) return;
