@@ -464,7 +464,7 @@
     @media (min-width: 42.01rem) {
       .workflow-steps strong { display: flow-root; max-width: 8.8rem; min-height: 4.95rem; }
     }
-    .workflow-steps p { font-size: .94rem; line-height: 1.4; margin-top: .55rem; text-wrap: pretty; }
+    .workflow-steps .step-cap { font-size: .94rem; line-height: 1.4; margin-top: .55rem; text-wrap: pretty; }
     .workflow-note { color: var(--ink); background: var(--card); padding: 1.15rem 1.4rem; border-radius: .95rem; text-align: center; text-wrap: balance; }
     .workflow-note strong { box-shadow: inset 0 -.32em var(--lime); }
     @media (hover: hover) and (prefers-reduced-motion: no-preference) {
@@ -486,8 +486,43 @@
       .workflow-steps li:not(:last-child)::before { display: block; top: calc(var(--node) + .35rem); bottom: .55rem; left: calc(var(--node) / 2); border-top: none; border-left: 1px solid; }
       .workflow-steps li:not(:last-child)::after { display: block; top: auto; bottom: .55rem; left: calc(var(--node) / 2); transform: translateX(-45%) rotate(135deg); }
       .workflow-steps strong span { display: inline; margin-right: .55rem; }
-      .workflow-steps p { margin-top: .3rem; }
+      .workflow-steps .step-cap { margin-top: .3rem; }
     }
+    .workflow-steps { margin-top:1.55rem; }
+    .workflow-steps .step-cap { display:block; }
+    #step-title:focus { outline:none; }
+    .workflow-steps button {background:none;cursor:pointer;padding:0;color:inherit;border:0;text-align:left;display:block;width:100%;border-radius:.5rem}
+    .workflow-steps li:before, .workflow-steps li:after{pointer-events:none}
+    .workflow-node {position:relative}
+    .workflow-node:after{content:"+";display:grid;place-items:center;position:absolute;bottom:-1px;right:-3px;border-radius:50%;width:1.16rem;height:1.16rem;color:var(--paper);background:var(--ink);font:500 1rem/1 system-ui;border:2px solid var(--paper)}
+    .workflow-steps button:is(:hover,:focus-visible) .workflow-node{background:var(--lime)}
+    .workflow-steps button:is(:hover,:focus-visible) strong{ text-decoration:underline;text-underline-offset:.18em }
+    .workflow-steps button strong span{text-decoration:none}
+    .workflow-steps li:has(button:focus-visible) .workflow-node{outline:2px solid var(--focus);outline-offset:3px}
+    .wf-guide{font-size:.94rem;border-top:1px solid var(--stroke);margin-top:2rem;padding-top:1.1rem}
+    html:has(#step-view[open]){overflow:hidden}
+    #step-view{border:0;padding:0;max-height:92dvh;width:min(42rem,94%);max-width:96vw;color:var(--ink);background:var(--paper);border-radius:1.5rem;box-shadow:0 28px 140px #15190a40;overscroll-behavior:contain}
+    #step-view::backdrop{background:#1b20169c;backdrop-filter:blur(4px)}
+    .wf-body{padding:clamp(1.25rem,4vw,2.4rem)}
+    .wf-head,.wf-nav{display:flex;align-items:center;justify-content:space-between;gap:.45rem}
+    .wf-head span{font-size:.91rem; font-weight:650;letter-spacing:.02em}
+    #step-view button{background:transparent;color:inherit;border-radius:2rem;cursor:pointer;height:2.8rem;border:1px solid #c9cbbf;min-width:2.8rem;font-weight:600;display:inline-flex;align-items:center;justify-content:center}
+    #step-view .wf-close{font-size:1.7rem;font-weight:400}
+    #step-view h2{line-height:1.05;font-size:clamp(1.85rem,4.2vw,2.65rem);letter-spacing:-.05em;margin:.9rem 0 1.4rem}
+    #step-view h3{line-height:1.25;font-size:clamp(1.12rem,2vw,1.35rem);letter-spacing:-.02em}
+    #step-view p{line-height:1.54;margin-top:.5rem;color:#414539;font-size:1.04rem}
+    .wf-case{background:#edefe7;padding:1.15rem 1.3rem;border-radius:1rem;margin-top:1.45rem}
+    .wf-case span{display:block;color:#545748;font-size:.81rem;margin-bottom:.3rem}
+    .wf-case a{display:inline-block;margin:.75rem 0 .1rem;font-weight:650;text-underline-offset:.22em}
+    #step-view .wf-nav{margin-top:1.6rem}
+    #step-view .wf-nav button {padding:0 1rem;font-size:.93rem}
+    #step-view .wf-nav button:last-child,#step-view button:hover{background:var(--lime);border-color:#bcca5e}
+    #step-view button[hidden]{display:none}
+    #step-view .wf-nav button:only-child,#step-view .wf-nav button:last-child{margin-left:auto}
+    @media (max-width:42rem){.workflow-steps li{padding-left:0}.workflow-steps button{padding-left:calc(var(--node) + .95rem)}.workflow-node{position:absolute}.wf-case{padding:1rem}.wf-body{padding:1rem}#step-view p{font-size:.97rem}#step-view .wf-nav button{padding:0 .82rem}}
+    @media(prefers-reduced-motion:no-preference){#step-view[open]{animation:raise .2s ease-out}@keyframes raise{from{transform:translateY(.6rem);opacity:0}}}
+
+
     .site-footer {
       min-block-size: 4.4rem;
       padding-block: .6rem;
@@ -852,8 +887,9 @@
               <img class="portrait" src="portrait.jpg" width="144" height="144" loading="lazy" decoding="async" alt="Damian Kasperski">
               <h2 class="section-heading" id="about-title">About me</h2>
             </div>
-            <p>I’m an Expansion Data Analyst at Żabka Polska. I build analytics for retail expansion, including rent and location benchmarking, new-store performance, and expansion KPIs.</p>
-            <p>I integrate data from Microsoft Fabric and Snowflake. I use Azure DevOps and Git to manage changes and make report releases repeatable.</p>
+            <p>I’m an Expansion Data Analyst at Żabka Polska, specializing in business intelligence for retail expansion.</p>
+            <p>I work closely with business stakeholders to build analytics solutions that support location assessment, rental negotiations, store opening performance and expansion planning.</p>
+            <p>My strength lies in connecting business context, data architecture and analytical design. I take ownership of the entire journey, from understanding the business problem to delivering reliable tools that support everyday decisions.</p>
             <div class="about-actions">
               <a class="pill pill-outlined" href="https://www.linkedin.com/in/damian-kasperski-2b4ba0177/" target="_blank" rel="noopener noreferrer">Connect on LinkedIn <span class="arrow" aria-hidden="true">↗</span></a>
               <a class="pill" href="#business-cases">Business cases</a>
@@ -883,37 +919,38 @@
               <p>This approach allows me to iterate faster and dedicate more time to understanding business problems, refining analytical logic and improving the user experience.</p>
             </div>
           </div>
+          <p class="wf-guide">Explore each step through a portfolio example.</p>
           <ol class="workflow-steps" aria-label="My development workflow" role="list">
-            <li>
+            <li><button type="button" aria-haspopup="dialog" aria-controls="step-view" aria-label="Business discovery">
               <span class="workflow-node" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="6.8"/><path d="m15 15 6 6M7 11l2-2 2 1 2-3"/></svg></span>
               <strong><span aria-hidden="true">01</span>Business discovery</strong>
-              <p>Business questions, stakeholders and KPIs</p>
-            </li>
-            <li>
+              <span class="step-cap">Business questions, stakeholders and KPIs</span>
+            </button></li>
+            <li><button type="button" aria-haspopup="dialog" aria-controls="step-view" aria-label="Solution architecture">
               <span class="workflow-node" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 10 5-10 5L2 7zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg></span>
               <strong><span aria-hidden="true">02</span>Solution architecture</strong>
-              <p>Data sources, integration and modeling</p>
-            </li>
-            <li class="workflow-ai">
+              <span class="step-cap">Data sources, integration and modeling</span>
+            </button></li>
+            <li class="workflow-ai"><button type="button" aria-haspopup="dialog" aria-controls="step-view" aria-label="AI-assisted development">
               <span class="workflow-node" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m7 6-5 6 5 6m10-12 5 6-5 6M14 3l-4 18"/></svg></span>
               <strong><span aria-hidden="true">03</span>AI-assisted development</strong>
-              <p>Pipelines, SQL, DAX and visualizations</p>
-            </li>
-            <li>
+              <span class="step-cap">Pipelines, SQL, DAX and visualizations</span>
+            </button></li>
+            <li><button type="button" aria-haspopup="dialog" aria-controls="step-view" aria-label="Testing &amp; reconciliation">
               <span class="workflow-node" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 8 3v6q0 7-8 11-8-4-8-11V5zM8 11l3 3 5-6"/></svg></span>
               <strong><span aria-hidden="true">04</span>Testing &amp; reconciliation</strong>
-              <p>Source checks, business rules and performance</p>
-            </li>
-            <li>
+              <span class="step-cap">Source checks, business rules and performance</span>
+            </button></li>
+            <li><button type="button" aria-haspopup="dialog" aria-controls="step-view" aria-label="Deployment &amp; monitoring">
               <span class="workflow-node" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M5 11h3l2-4 3 7 2-4h4M9 21h6m-3 0v-4"/></svg></span>
               <strong><span aria-hidden="true">05</span>Deployment &amp; monitoring</strong>
-              <p>Releases, refresh and reliability</p>
-            </li>
-            <li>
+              <span class="step-cap">Releases, refresh and reliability</span>
+            </button></li>
+            <li><button type="button" aria-haspopup="dialog" aria-controls="step-view" aria-label="Feedback &amp; improvement">
               <span class="workflow-node" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11a9 9 0 0 1 15-6l2 2M20 2v5h-5m6 6a9 9 0 0 1-15 6l-2-2m0 5v-5h5"/><path d="M9 12h.01M12 12h.01M15 12h.01" stroke-width="2.4"/></svg></span>
               <strong><span aria-hidden="true">06</span>Feedback &amp; improvement</strong>
-              <p>User feedback and continuous refinement</p>
-            </li>
+              <span class="step-cap">User feedback and continuous refinement</span>
+            </button></li>
           </ol>
           <p class="workflow-note">AI supports implementation. <strong>I own the decisions, validation and outcomes.</strong></p>
         </section>
@@ -1221,6 +1258,96 @@
         opener?.focus({ preventScroll: true });
       });
     }
+  </script>
+  <dialog id="step-view" aria-labelledby="step-title">
+  <div class="wf-body">
+  <div class="wf-head"><span id="step-count"></span><button class="wf-close" type="button" aria-label="Close dialog">×</button></div>
+  <h2 id="step-title" tabindex="-1"></h2>
+  <h3 id="step-question"></h3>
+  <p id="step-description"></p>
+  <div class="wf-case"><span>Portfolio example · Demo data</span>
+  <h3 id="step-case"></h3><p id="step-proof"></p><a id="step-link" href="#" target="_blank" rel="noopener noreferrer"></a></div>
+  <div class="wf-nav"><button id="step-prev" type="button">← Previous</button><button id="step-next" type="button">Next step →</button></div>
+  </div></dialog>
+  <script>
+  (()=>{
+  const steps=[
+    [
+      "Which decision will this change?",
+      "I ask who will use the analysis, what choices they have and what evidence would change their mind. We agree on the comparison, the time frame and what would justify action.",
+      "Retail Rent Benchmark",
+      "A landlord asks for PLN 174.53 per m². I compare the offer with indexed rents at 30 nearby stores. The gap gives the leasing team a starting point for negotiations. Any savings still depend on the deal.",
+      "retail-rent-benchmark/",
+      "Explore the lease decision"
+    ],
+    [
+      "Where should the definition of a KPI live?",
+      "I map each metric back to its source, define what one row represents and check how tables relate. I keep shared calculations in the semantic model so that a change reaches every report that uses them.",
+      "Financial Controlling",
+      "An executive follows profit in a flow diagram. A controller checks the same result in an IBCS statement. Both reports use one semantic model, so they share the definition of operating profit.",
+      "financial-controlling/",
+      "Compare the two reports"
+    ],
+    [
+      "What do I delegate to AI?",
+      "I specify the business rule, the available fields and the expected result. I use Codex to implement the change, then review the logic and test cases where a plausible answer could be misleading.",
+      "Financial Controlling",
+      "Sales department spending of $313.30M is $2.49M below plan but $0.56M above forecast. I check that switching the benchmark changes the variance and its color while actual spending stays fixed.",
+      "financial-controlling/",
+      "See the variance analysis"
+    ],
+    [
+      "Could two errors cancel each other out?",
+      "I check totals first, then compare smaller groups against source records. If two reports disagree on store openings, I compare regional totals, query the data in Snowflake and check individual locations in the source system.",
+      "Financial Controlling",
+      "I reconciled revenue and cost of sales against invoice data across 36,340 groups. Both measures matched to the cent in every group.",
+      "financial-controlling/docs/validation.md",
+      "Review the reconciliation"
+    ],
+    [
+      "Will the published report work for its users?",
+      "I use Git and Azure DevOps to track changes. After release, I verify key results and test the paths users rely on. If a refresh fails, I check credentials, source changes and duplicate keys.",
+      "Financial Controlling",
+      "All 13 control queries agreed between Power BI Desktop and the published model. I also checked that drilling into Customer Support kept the department filter on the detail page.",
+      "financial-controlling/docs/validation.md",
+      "See the release checks"
+    ],
+    [
+      "Where does the user still have to stop and ask?",
+      "I ask users to walk me through a decision and show me where they leave the report to look for more information. That tells me which comparison, filter or detail view to improve next.",
+      "MetroFresh Expansion",
+      "Poland beat its Q4 target by five openings, yet Śląsk delivered 16 of 25. A regional review leads to four sites that spent over 90 days in preparation. Those are the cases I would investigate first.",
+      "field-expansion-analytics/",
+      "Follow the regional review"
+    ]
+  ];
+  const byId=id=>document.getElementById('step-'+id);
+  const buttons=Array.from(document.querySelectorAll('.workflow-steps button')),view=byId('view');
+  let index=0,source;
+  function show(i){
+   if(i<0||i>=steps.length)return;
+   index=i;
+   let [q,d,name,example,path,caption]=steps[i];
+   byId('count').textContent='How I work   /   Step '+(i+1)+' of '+steps.length;
+   byId('title').textContent=buttons[i].getAttribute('aria-label');
+   byId('question').textContent=q;
+   byId('description').textContent=d;
+   byId('case').textContent=name;
+   byId('proof').textContent=example;
+   byId('link').href=(path.endsWith('.md')?'https://github.com/dammkas-pbi/dammkas-repo/blob/main/':'https://dammkas-pbi.github.io/dammkas-repo/case-studies/')+path;
+   byId('link').textContent=caption+' ↗';
+   byId('prev').hidden=i===0;byId('next').textContent=i===steps.length-1?'Done':'Next step →';
+   if(!view.open)view.showModal();
+   byId('title').focus({preventScroll:true});view.scrollTop=0;
+  }
+  buttons.forEach((b,i)=>b.onclick=()=>{source=b;show(i)});
+  byId('prev').onclick=()=>show(index-1);
+  byId('next').onclick=()=>index===steps.length-1?view.close():show(index+1);
+  view.querySelector('.wf-close').onclick=()=>view.close();
+  view.onkeydown=e=>{if(e.key==='ArrowRight')show(index+1);if(e.key==='ArrowLeft')show(index-1)};
+  view.onclose=()=>{if(!view.open&&document.activeElement===document.body)source?.focus({preventScroll:true})};
+  view.onclick=e=>{if(e.target===view)view.close()};
+  })();
   </script>
 </body>
 </html>
