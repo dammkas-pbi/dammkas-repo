@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#edede9">
-  <meta name="description" content="Follow an October management review through two Power BI reports. Damian Kasperski explains the same revenue and operating profit variances using an IBCS view and an executive dashboard.">
+  <meta name="description" content="Follow a $1.09m commission variance to 525 financial records in two Power BI reports. See how sales growth affects the decision to change rates.">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="What drove the gap to plan, and how should we explain it?">
+  <meta property="og:title" content="Should we cut sales commissions in Germany?">
   <meta property="og:description" content="Two Power BI reports for one management review, informed by Damian Kasperski's experience in group controlling.">
   <meta property="og:image" content="https://dammkas-pbi.github.io/dammkas-repo/executive.jpg">
   <title>Financial Controlling · Damian Kasperski</title>
@@ -121,6 +121,39 @@
       .result dt, .result dd, .result .other + dd, .period { color: black; }
       .report { margin-block: 1rem; break-inside: avoid; }
     }
+    .review { border-top: 1px solid var(--stroke); }
+    .review h2 { margin-bottom: 1rem; }
+    .period-choice { display: flex; flex-wrap: wrap; gap: .45rem; margin-top: 1.15rem; }
+    .period-choice[hidden] { display: none; }
+    .period-choice button { font-family: inherit; color: var(--ink); cursor: pointer; border-color: #b7bbb0; }
+    .period-choice [aria-pressed=true] { background: #21382f; color: white; border-color: #21382f; }
+    .analysis { align-self: center; }
+    .analysis h3 { font-size: 1.15rem; letter-spacing: -.02em; margin: .25rem 0 .55rem; }
+    .breakdown { font-variant-numeric: tabular-nums; }
+    .breakdown div { display: flex; justify-content: space-between; align-items: baseline; gap: .6rem; padding: .6rem 0; border-top: 1px solid var(--stroke); }
+    .breakdown dd { font-weight: 680; white-space: nowrap; }
+    .breakdown .total { border-top: 2px solid #21382f; font-weight: 750; }
+    .analysis small { display: block; color: var(--muted); line-height: 1.5; margin-top: .5rem; }
+    .resources { border-top: 1px solid var(--stroke); }
+    .resources .figure-links { padding-top: .9rem; gap: .6rem; }
+    .resources .figure-links .outline { background: transparent; color: var(--ink); }
+    .resources .figure-links .outline:hover { background: #e4e9dc; }
+    .reading h2 { max-width: 16ch; }
+    @media (max-width: 26rem) { .breakdown { font-size: .91rem; } .period-choice .pill { font-size: .84rem; } }
+    @media print { .period-choice { display: none; } }
+    @media (max-width: 27rem) {
+      nav { display: grid; width: 100%; gap: .35rem; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      nav .pill { font-size: .88rem; padding-inline: .4rem; }
+      .result dd, .result .other + dd { font-size: clamp(1.31rem, 6.6vw, 1.75rem); }
+      .result dt { font-size: .94rem; }
+      .result { padding-inline: 1rem; }
+      h1 { font-size: clamp(1.95rem, 9.2vw, 2.4rem); text-wrap: balance; }
+    }
+    @media (max-width: 22rem) {
+      .result dl { display: block; }
+      .result .other { margin-top: .75rem; border-top: 1px solid #66796a; padding-top: .75rem; }
+      .result dd, .result .other + dd { font-size: 1.75rem; }
+    }
   </style>
 </head>
 <body>
@@ -139,68 +172,99 @@
       <header class="hero">
         <div class="hero-copy">
           <p class="project">Financial controlling</p>
-          <h1>What drove the gap to plan, and how should we explain it?</h1>
-          <p class="lead">With October closed, revenue and operating profit are both ahead of plan. Which business units account for the revenue gain, and how much of the profit gain comes from lower costs?</p>
-          <a class="pill primary" href="#compare">Compare the two reports <span aria-hidden="true">↓</span></a>
+          <h1>Should we cut sales commissions in Germany?</h1>
+          <p class="lead">Group operating profit beat plan, yet one cost stood out. Before changing the commission scheme, I wanted to know how much more we would have paid simply because sales grew.</p>
+          <a class="pill primary" href="#decision">Check the numbers <span aria-hidden="true">↓</span></a>
         </div>
-        <aside class="result" aria-label="Group performance in the portfolio dataset">
-          <p class="period">January–October FY 2026 · USD</p>
+        <aside class="result" aria-label="Actual less plan">
+          <p class="period">January–October 2026 · USD</p>
           <dl>
-            <dt>Operating profit (EBIT) above plan</dt>
+            <dt>Group EBIT above plan</dt>
             <dd>+$46.69m</dd>
-            <dt class="other">Revenue above plan</dt>
-            <dd>+$48.51m</dd>
+            <dt class="other">German commissions over budget</dt>
+            <dd>+$1.09m</dd>
           </dl>
         </aside>
       </header>
-      <section class="context" aria-labelledby="origin">
-        <h2 id="origin">From the monthly close to the management review</h2>
-        <div class="text">
-          <p>As a Junior Controller at Volkswagen Group Polska, I prepared the consolidated management report in Excel and reported the figures directly to Wolfsburg. The group view brought together Volkswagen Passenger Cars, Volkswagen Commercial Vehicles, SEAT &amp; CUPRA, Porsche, Audi and Škoda.</p>
-          <p>I later built these two Power BI reports for my portfolio. Both use the same dataset. I designed one view for a controller preparing the variance review and the other for an executive deciding where to ask a follow-up question.</p>
+      <section class="context" id="decision" aria-labelledby="answer">
+        <div class="review-copy">
+          <h2 id="answer">I would keep the rates for now.</h2>
+          <div class="period-choice" role="group" aria-label="Commission review period" hidden>
+            <button type="button" class="pill" aria-pressed="true" data-window="ytd">Jan–Oct 2026</button>
+            <button type="button" class="pill" aria-pressed="false" data-window="oct">October only</button>
+          </div>
+        </div>
+        <div class="analysis" aria-live="polite" aria-atomic="true">
+          <h3 id="scope">Germany · Sales · Jan–Oct 2026 · 525 actual records</h3>
+          <dl class="breakdown">
+            <div><dt>Actual commissions</dt><dd id="actual">$8,088,274.07</dd></div>
+            <div><dt>Planned commissions</dt><dd id="plan">$6,996,977.54</dd></div>
+            <div class="total"><dt>Over budget</dt><dd id="gap">+$1,091,296.53</dd></div>
+            <div><dt>Higher sales at the planned rate</dt><dd id="effect">+$1,620,362.70</dd></div>
+            <div><dt>Remaining variance</dt><dd id="rest">−$529,066.17</dd></div>
+          </dl>
+          <small>Figures from the Power BI demo. The last two rows explain the overrun.</small>
+          <div class="text" style="margin-top:1rem">
+            <p>Commissions absorbed <strong id="rate">4.49% of sales against a planned 4.78%</strong>. At the planned rate, higher sales alone would have cost more than the entire overrun.</p>
+            <p>I would ask Sales to check the mix of deals and the timing of accruals before revising the forecast. These records alone cannot tell us why the effective rate fell.</p>
+          </div>
         </div>
       </section>
       <section class="comparison" aria-labelledby="compare">
-        <h2 id="compare">Read the October result two ways</h2>
-        <p class="intro">Both summary views show <strong>$1.65bn in revenue</strong> and <strong>$687.65m in EBIT</strong>. Here is how I would use each report to prepare for the same meeting.</p>
+        <h2 id="compare">One close, two views of the result</h2>
+        <p class="intro">Both reports use the same Power BI semantic model. The executive view explains the group result. The controller’s view shows which teams to call before the next forecast.</p>
         <div class="reports">
-          <article class="report" aria-labelledby="ibcs">
-            <figure>
-              <a href="../../ibcs.jpg" aria-label="View the full-size IBCS Financial Controlling screenshot"><img src="../../ibcs.jpg" width="1440" height="810" alt="IBCS executive summary with monthly actual, prior-year and plan columns, and revenue variances by business unit."></a>
-            </figure>
+          <article class="report executive" aria-labelledby="executive">
+            <figure><a href="../../financial-controlling/docs/screenshots/pnl-flow.png"><img src="../../executive.jpg" width="1440" height="810" alt="P&amp;L Flow from $1.65bn revenue to $446.18m net profit. Open full size." loading="lazy"></a></figure>
             <div class="report-body">
-              <h3 id="ibcs">IBCS Financial Controlling</h3>
-              <p><strong>Which units contributed most?</strong> On <em>Executive Summary</em>, dark bars show actuals, grey bars show the prior year and outlined bars show plan. The variance charts break the revenue gap down by month and by business unit.</p>
-              <p>Enterprise finished <strong>$18.4m</strong> above revenue plan and Consumer <strong>$17.1m</strong> above. Together they account for about <strong>73%</strong> of the group’s $48.51m uplift. I would start the revenue review with those two unit leads.</p>
+              <h3 id="executive">Modern Executive Controlling</h3>
+              <p>In <strong>P&amp;L Flow</strong>, gross profit beat plan by $33.69m. Lower operating expenses added another $12.99m to EBIT. EBIT reached <strong>$687.65m</strong>, beating plan by $46.69m. Each figure is rounded separately.</p>
+              <p>After financing and tax, net profit finished $40.11m ahead. Income tax was $6.89m above plan, partly offset by $0.31m lower net financing costs.</p>
               <div class="figure-links">
-                <a class="pill" href="https://app.powerbi.com/view?r=eyJrIjoiNjdjNTlhMGItYmUwOS00MTg2LWI5ODQtZmFlODVhZmY0MDZiIiwidCI6Ijk4ZWY0ZDJhLTNkMjItNDkxMy05MjJlLWY3NTQwYTc5YjNkYSJ9">Open IBCS report <span aria-hidden="true">↗</span></a>
-                <a class="image-link" href="../../ibcs.jpg">View full-size screenshot</a>
+                <a class="pill" href="https://app.powerbi.com/view?r=eyJrIjoiNjBjZTU0ZTEtNWY1Ni00ZDk2LWE1ODItZGY1Y2U5NzgyNWI0IiwidCI6Ijk4ZWY0ZDJhLTNkMjItNDkxMy05MjJlLWY3NTQwYTc5YjNkYSJ9">Open Modern report <span aria-hidden="true">↗</span></a>
+                <a class="image-link" href="../../financial-controlling/docs/screenshots/pnl-flow.png">View full-size screenshot</a>
               </div>
             </div>
           </article>
-          <article class="report executive" aria-labelledby="executive">
-            <figure>
-              <a href="../../executive.jpg" aria-label="View the full-size Modern Executive Controlling screenshot"><img src="../../executive.jpg" width="1440" height="810" alt="Executive overview with revenue, gross profit, operating expense and EBIT cards above business unit and regional results."></a>
-            </figure>
+          <article class="report" aria-labelledby="ibcs">
+            <figure><a href="../../financial-controlling/docs/screenshots/cost-controlling.png"><img src="../../ibcs.jpg" width="1440" height="810" alt="IBCS Cost Controlling compares spending by department with plan. Open full size." loading="lazy"></a></figure>
             <div class="report-body">
-              <h3 id="executive">Modern Executive Controlling</h3>
-              <p><strong>How did EBIT finish ahead?</strong> On <em>Executive Overview</em>, four KPI cards compare revenue, gross profit, operating expense and EBIT with plan, forecast and prior year.</p>
-              <p>Gross profit was <strong>$33.7m above plan</strong> and operating expense was <strong>$13.0m below plan</strong>. Together those two movements explain the roughly $46.7m EBIT gain. For management, the next question is whether the lower spending reflects lasting savings or costs that will fall in November and December.</p>
+              <h3 id="ibcs">IBCS Financial Controlling</h3>
+              <p>On <strong>03 Cost Controlling</strong>, Customer Support spent <strong>$8.05m less than planned</strong>. That accounts for 62% of the group’s operating expense underspend. I would check for deferred work before treating it as recurring.</p>
+              <p>Sales came in $2.49m under plan but $0.56m above forecast. Switch from <strong>dPL</strong> to <strong>dFC</strong> to see why the comparison matters.</p>
               <div class="figure-links">
-                <a class="pill" href="https://app.powerbi.com/view?r=eyJrIjoiNjBjZTU0ZTEtNWY1Ni00ZDk2LWE1ODItZGY1Y2U5NzgyNWI0IiwidCI6Ijk4ZWY0ZDJhLTNkMjItNDkxMy05MjJlLWY3NTQwYTc5YjNkYSJ9">Open executive report <span aria-hidden="true">↗</span></a>
-                <a class="image-link" href="../../executive.jpg">View full-size screenshot</a>
+                <a class="pill" href="https://app.powerbi.com/view?r=eyJrIjoiNjdjNTlhMGItYmUwOS00MTg2LWI5ODQtZmFlODVhZmY0MDZiIiwidCI6Ijk4ZWY0ZDJhLTNkMjItNDkxMy05MjJlLWY3NTQwYTc5YjNkYSJ9">Open IBCS report <span aria-hidden="true">↗</span></a>
+                <a class="image-link" href="../../financial-controlling/docs/screenshots/cost-controlling.png">View full-size screenshot</a>
               </div>
             </div>
           </article>
         </div>
       </section>
-      <section class="reading" aria-labelledby="repeat">
-        <h2 id="repeat">Reproduce the comparison</h2>
+      <section class="reading" aria-labelledby="trace">
+        <h2 id="trace">Find the 50 records behind October</h2>
         <ol>
-          <li>Open either report at <strong>FY 2026</strong>, with all business units and regions included. Actuals run through October. November and December are still open.</li>
-          <li>In the IBCS summary, use <strong>dPL</strong> (actual minus plan) on <em>Revenue Var by BU</em>. Compare Enterprise and Consumer with the group revenue variance at the top.</li>
-          <li>In the modern report, select <strong>Executive Overview</strong> from the landing page. Read the <strong>PL</strong> row on the Gross Profit and Operating Expense cards, then compare their combined effect with Operating Profit (EBIT).</li>
+          <li>In Modern, open <strong>OpEx &amp; Cost Centers</strong>. Keep FY 2026 and all business units.</li>
+          <li>In <strong>Cost variance by market</strong>, right-click the Germany / Sales / Sales Commissions row. Choose <strong>Drill through → Financial Records</strong>.</li>
+          <li>Select <strong>Oct</strong> under Month. The 50 records total $778,777.65 against $533,427.20 planned. <a href="../../financial-controlling/docs/screenshots/commission-records.png">Check the October screenshot</a>.</li>
         </ol>
+      </section>
+      <section class="context review" aria-labelledby="origin">
+        <h2 id="origin">Why I built the drillthrough</h2>
+        <div class="text">
+          <p>As a Junior Controller at Volkswagen Group Polska, I prepared consolidated management reports in Excel for Wolfsburg. When the management result differed from the accounting result, I would double-click a pivot table value to see the underlying entries.</p>
+          <p>I rebuilt that investigation path in Power BI with demonstration data. The reports trace financial records and reconcile sales with invoice lines. A full accounting reconciliation would also need journal entries, account mappings and management adjustments.</p>
+        </div>
+      </section>
+      <section class="context resources" aria-labelledby="resources">
+        <h2 id="resources">Explore the project</h2>
+        <div class="text">
+          <p>See how the shared model handles closed months, cost signs and product margins. The documentation includes DAX examples, reconciliation tests and a proposed access model. Both public demos run without row-level security.</p>
+          <div class="figure-links">
+            <a class="pill" href="https://github.com/dammkas-pbi/dammkas-repo/tree/main/financial-controlling">English documentation ↗</a>
+            <a class="pill outline" lang="pl" href="https://github.com/dammkas-pbi/dammkas-repo/blob/main/financial-controlling/README.pl.md">Dokumentacja po polsku ↗</a>
+            <a class="image-link" href="https://github.com/dammkas-pbi/dammkas-repo/blob/main/financial-controlling/docs/validation.md">View test results ↗</a>
+          </div>
+        </div>
       </section>
     </main>
     <footer class="site-footer">
@@ -208,5 +272,30 @@
       <a href="../../index.html#reports">Browse interactive reports</a>
     </footer>
   </div>
+  <script>
+    // Values in cents from the two fixed review periods in the published model.
+    const windows = {
+      ytd: ['Jan–Oct 2026', 525, 808827407, 699697754, 162036270, '4.49%', '4.78%'],
+      oct: ['Oct 2026', 50, 77877765, 53342720, 28979495, '4.54%', '4.80%']
+    };
+    const currency = new Intl.NumberFormat('en-US', {style:'currency', currency:'USD'});
+    const money = n => currency.format(n / 100);
+    const signed = n => (n < 0 ? '−' : '+') + money(Math.abs(n));
+    const choice = document.querySelector('.period-choice');
+    choice.hidden = false;
+    choice.addEventListener('click', event => {
+      const selected = event.target.closest('button');
+      if (!selected) return;
+      const [period, rows, ac, pl, effect, rate, target] = windows[selected.dataset.window];
+      const values = {
+        scope: 'Germany · Sales · ' + period + ' · ' + rows + ' actual records',
+        actual: money(ac), plan: money(pl), gap: signed(ac - pl),
+        effect: signed(effect), rest: signed(ac - pl - effect),
+        rate: rate + ' of sales against a planned ' + target
+      };
+      for (const [id, text] of Object.entries(values)) document.getElementById(id).textContent = text;
+      for (const button of choice.children) button.setAttribute('aria-pressed', String(button === selected));
+    });
+  </script>
 </body>
 </html>
