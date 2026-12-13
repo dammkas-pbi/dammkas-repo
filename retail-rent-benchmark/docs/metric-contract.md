@@ -25,3 +25,18 @@ The decision table uses the **group mean** as its reference. In the detail cards
 - Monthly gap at the same area isolates rate. Actual-size monthly gap compares budgets. Neither proves profitability. Review fit-out, incentives, service charges and the margin forecast before signing.
 
 [Power BI](https://app.powerbi.com/view?r=eyJrIjoiMjUxMWU1YTQtZTQ5My00NDZhLTliMzAtMWY2N2UwMDc5MjBhIiwidCI6Ijk4ZWY0ZDJhLTNkMjItNDkxMy05MjJlLWY3NTQwYTc5YjNkYSJ9) · [DAX](engineering.md) · [CSV](dax-results.csv)
+
+## What does one selling metre cost?
+
+Divide each monthly bill by that store’s selling area. Take the unweighted mean of valid ratios. A valid area is positive and cannot exceed total area. Selling share is averaged the same way. The site uses PLN 18,414.34 / 108.67 m². At 10 km the 32 indexed leases yield PLN 188.83 per selling m². The other area is 24.18 m² against 23.95 m². Compute differences before rounding.
+
+A ±10% band includes 90% through 110% of site selling area, applied within each existing group. National matches keep their original rank and are never replenished. Market listings lack selling area. An empty group has no mean.
+
+The landlord asks PLN 19,981.97 per month, PLN 1,567.63 above the investment application. Multiplying by twelve gives PLN 18,811.56 of annual negotiation exposure at constant terms. The PLN 2,857.15 monthly budget gap uses the local average bill instead. Neither amount represents realised savings.
+
+| Selling area vs site | Stores | Mean monthly rent (PLN) | Site vs mean | Mean rent / selling m² (PLN) | Site vs mean |
+|---|---:|---:|---:|---:|---:|
+| All | 32 | 15,557.19 | +18.4% | 188.83 | -10.3% |
+| ±10% | 8 | 19,081.18 | -3.5% | 184.82 | -8.3% |
+| ±15% | 15 | 17,012.62 | +8.2% | 170.93 | -0.9% |
+| ±20% | 18 | 17,229.77 | +6.9% | 176.27 | -3.9% |

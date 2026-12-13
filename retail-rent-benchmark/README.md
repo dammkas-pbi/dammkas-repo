@@ -6,7 +6,20 @@
 
 The investment application for **LOC-10002** assumes PLN 138.61/m² a month in Warsaw. That is **5.5% below** the indexed rate at 32 nearby stores. The proposed unit is 25.15 m² larger than their average. Its monthly rent comes out **18.4% higher**.
 
-I would keep negotiating. At 132.85 m², using the proposed rate instead of the local mean reduces the scenario cost by PLN 1,068 a month. But the team needs to budget PLN 18,414 against an average bill of PLN 15,557. Before signing, I would ask how much additional margin the larger unit could generate and compare it with the **PLN 2,857 monthly gap**.
+**I would take the site to a full appraisal.** The extra PLN 2,857 per month buys almost entirely selling space. Of 25.15 additional square metres, 24.92 are on the sales floor. At **PLN 169.45 per selling m²**, the proposal is **10.3% below** the local mean. I would negotiate toward the application amount, then check demand, projected sales, contribution margin and occupancy costs as a share of sales before signing.
+
+## Does the choice of stores change the answer?
+
+The proposed unit has 108.67 m² of selling space out of 132.85 m² in total. The local averages are 83.75 and 107.70 m². Comparing only stores within 10% of the proposed selling area reverses the budget gap. That leaves eight stores. Widening the band to 15% reverses it again. The cost per selling m² stays below the local mean across all four samples. The national group puts it **4.6% above** its own mean. The demo contains no sales results.
+
+| Selling area vs site | Stores | Mean monthly rent (PLN) | Site vs mean | Mean rent / selling m² (PLN) | Site vs mean |
+|---|---:|---:|---:|---:|---:|
+| All | 32 | 15,557.19 | +18.4% | 188.83 | -10.3% |
+| ±10% | 8 | 19,081.18 | -3.5% | 184.82 | -8.3% |
+| ±15% | 15 | 17,012.62 | +8.2% | 170.93 | -0.9% |
+| ±20% | 18 | 17,229.77 | +6.9% | 176.27 | -3.9% |
+
+[![Selling area](docs/screenshots/09_selling_area.png)](docs/screenshots/09_selling_area.png)
 
 [![LOC-10002 · Monthly rent](docs/screenshots/02_executive_one_pager.png)](https://app.powerbi.com/view?r=eyJrIjoiMjUxMWU1YTQtZTQ5My00NDZhLTliMzAtMWY2N2UwMDc5MjBhIiwidCI6Ijk4ZWY0ZDJhLTNkMjItNDkxMy05MjJlLWY3NTQwYTc5YjNkYSJ9)
 

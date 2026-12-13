@@ -48,8 +48,9 @@ img { display: block; inline-size: 100%; block-size: auto; }
   border-radius: 2rem;
   background: var(--lime);
   transform: translateY(-180%);
+  clip-path: inset(50%);
 }
-.skip-link:focus { transform: none; }
+.skip-link:focus { transform: none; clip-path: none; }
 .site {
   inline-size: min(85rem, calc(100% - 2 * clamp(.5rem, 2vw, 1.75rem)));
   margin: clamp(.5rem, 2vw, 1.75rem) auto;
@@ -332,13 +333,24 @@ tbody td:last-child { font-weight: 730; }
 .table-scroll tbody tr td:nth-child(7) {text-align:right}
 .table-scroll td:nth-child(n+5)::before {display:block;font-size:.82rem;color:var(--muted);font-weight:500}
 .table-scroll td:nth-child(3)::after {content:" m²"}
-.table-scroll td:nth-child(3)::before {content:"Area "}
+.table-scroll td:nth-child(3)::before {content:"Total "}
 .table-scroll td:nth-child(4)::before {content:"Stores "}
 .table-scroll td:nth-child(5)::before {content:"Rate "}
 .table-scroll td:nth-child(6)::before {content:"Rent "}
-.table-scroll td:nth-child(7)::before {content:"Monthly gap "}
+.table-scroll td:nth-child(7)::before {content:"Gap "}
 .table-scroll td:nth-child(7)::after {content:" PLN";font-size:.8rem}
-}</style>
+}
+.sensitivity{margin-top:2rem}
+.sensitivity :is(td,th):not(:first-child){text-align:right}
+#comparison :is(td,th){padding-inline:.56rem}
+#comparison{font-size:.89rem}
+@media(max-width:48rem){
+#comparison :is(td,th){padding-inline:0}
+#comparison td:nth-child(9){text-align:center}
+#comparison td:nth-child(10){text-align:right}
+.sensitivity .table-wrap :is(td,th){font-size:clamp(.72rem,3.35vw,.92rem);padding:.55rem .18rem;white-space:normal}
+#comparison td:nth-child(8)::before{content:"Selling m²"}#comparison td:nth-child(9)::before{content:"PLN / selling m²"}#comparison td:nth-child(10)::before{content:"vs mean"}}
+</style>
 <link rel="stylesheet" href="../film.css"><script defer src="../film.js"></script>
 </head>
 <body>
@@ -357,19 +369,19 @@ tbody td:last-child { font-weight: 730; }
 
 <main id="main">
 <header class="case-hero"><div class="hero-copy"><p class="project-name">MetroFresh · Retail Rent Benchmark</p>
-<h1>Can a lower rate per m² mean higher rent?</h1><p class="lede">A Warsaw store looks attractive at PLN 138.61 per m² a month. The investment committee still has to decide whether the store can afford the monthly bill.</p>
+<h1>Can a lower rate per m² mean higher rent?</h1><p class="lede">The rate is 5.5% below the local average, yet the monthly bill is 18.4% higher. What would the Warsaw store get for the extra money?</p>
 <div class="hero-links"><a class="pill primary" href="https://app.powerbi.com/view?r=eyJrIjoiMjUxMWU1YTQtZTQ5My00NDZhLTliMzAtMWY2N2UwMDc5MjBhIiwidCI6Ijk4ZWY0ZDJhLTNkMjItNDkxMy05MjJlLWY3NTQwYTc5YjNkYSJ9" target="_blank" rel="noopener">Open live report ↗</a><a class="pill outlined watch" href="#film">▶ Watch film · 56s</a></div></div>
 <figure class="report-figure hero-figure"><a class="image-link" href="../../retail-rent-benchmark/docs/screenshots/02_executive_one_pager.png"><img width="3840" height="2160" alt="Warsaw site at 5.5% below the local rate and 18.4% above local monthly rent" src="../../retail-rent-benchmark/docs/screenshots/02_executive_one_pager.png" loading="eager"></a><figcaption>Warsaw · 32 stores · 10 km <a href="../../retail-rent-benchmark/docs/screenshots/02_executive_one_pager.png">Full size ↗</a></figcaption></figure></header>
 <section class="section decision" id="decision"><div class="section-copy">
 <h2>Would I sign the lease?</h2>
-<p>I would keep negotiating. At the proposed 132.85 m², the rate is <strong>5.5% below</strong> the local mean of PLN 146.65 per m². Applying both rates to that floor area puts the proposal PLN 1,068 a month below the benchmark.</p>
-<p>Nearby stores average 107.70 m². Before signing, I would ask the expansion team how much additional margin the extra <strong>25.15 m²</strong> could generate and compare it with the rent gap.</p></div>
+<p><strong>I would take the site to a full appraisal.</strong> Of the extra 25.15 m² compared with the average store, 24.92 m² is selling space. At PLN 169.45 per m² of selling space, the proposed rent is <strong>10.3% below</strong> the local average.</p>
+<p>I would negotiate toward the investment application. The landlord’s offer of PLN 150.41/m² is 2.6% above the local rate and PLN 1,568 a month above the application. Before signing, I would check expected footfall, sales, contribution margin and the share of sales needed to cover occupancy costs.</p></div>
 <aside class="decision-result"><p>Monthly rent at actual sizes · +18.4%</p><strong>+2,857 <span>PLN</span></strong><p>PLN 18,414 for the proposed store versus PLN 15,557 on average for the same 32 stores. This is the monthly budget difference in the demo.</p></aside></section>
 <section class="film" id="film" aria-labelledby="film-title">
         <div class="film-inner" data-film="rent">
           <div class="film-bar">
             <div>
-              <h2 id="film-title">From the rate to the monthly bill</h2>
+              <h2 id="film-title">What does the extra rent buy?</h2>
               <p>Retail Rent Benchmark · 56 seconds · English audio</p>
             </div>
             <div class="captions" role="group" aria-label="Subtitles" hidden>
@@ -393,6 +405,11 @@ tbody td:last-child { font-weight: 730; }
           </p>
         </div>
       </section>
+<section class="section method" id="space"><h2>Which stores make a fair comparison?</h2>
+<div class="method-grid"><figure class="report-figure method-figure"><a class="image-link" href="../../retail-rent-benchmark/docs/screenshots/09_selling_area.png"><img width="3840" height="2160" loading="lazy" src="../../retail-rent-benchmark/docs/screenshots/09_selling_area.png" alt="Selling area · LOC-10002 · 10 km"></a><figcaption>Selling area · LOC-10002 · 10 km <a href="../../retail-rent-benchmark/docs/screenshots/09_selling_area.png">Open 4K</a></figcaption></figure>
+<div class="section-copy"><p>The lease covers <strong>132.85 m²</strong>. Customers can shop on <strong>108.67 m²</strong>, or 81.8% of the unit. Nearby stores average 107.70 m² in total and 83.75 m² of selling space. The remaining area differs by just 0.23 m².</p>
+<p>At a fixed 132.85 m², the proposed PLN 138.61/m² instead of PLN 146.65/m² means PLN 1,068 less per month. To compare selling space, I divide each store’s monthly rent by its selling area, then average the results. The local mean is <strong>PLN 188.83/m²</strong>.</p></div></div>
+<div class="method-grid sensitivity"><div class="table-wrap"><table><caption>Site vs local mean · Indexed contracts within 10 km</caption><thead><tr><th scope="col">Selling area</th><th scope="col">Stores</th><th scope="col">Monthly rent</th><th scope="col">Rent / selling m²</th></tr></thead><tbody><tr><th scope="row">All sizes</th><td>32</td><td>+18.4%</td><td>-10.3%</td></tr><tr><th scope="row">±10%</th><td>8</td><td>-3.5%</td><td>-8.3%</td></tr><tr><th scope="row">±15%</th><td>15</td><td>+8.2%</td><td>-0.9%</td></tr><tr><th scope="row">±20%</th><td>18</td><td>+6.9%</td><td>-3.9%</td></tr></tbody></table></div><div class="section-copy"><p><strong>Changing the sample reverses the budget comparison.</strong> Only eight stores are within 10% of the proposed selling area. Their mean bill is PLN 19,081. At ±15% the gap turns positive again. I would test demand and margin before committing to the rent. The demo has no sales data.</p></div></div></section>
 <section class="section evidence" id="evidence"><div class="section-copy" id="radius">
 <h2>Which rents belong in the negotiation?</h2>
 <p>Within 1 km there is only one contract. At 5 km, 22 stores average PLN 146.21 per m². Adding ten stores at 10 km barely changes that figure. I would use the wider sample for local pricing.</p>
@@ -404,72 +421,73 @@ tbody td:last-child { font-weight: 730; }
 <dt>02 · Inspect the first bar</dt><dd>Switch back to Rent per m² and choose <strong>Open stores</strong>. The first bar contains nine stores. Choose View selected to inspect their lease terms.</dd>
 <dt>03 · Check the denominator</dt><dd>The site is 5.5% below the local mean. Viewed from the site, the local mean is 5.8% higher. The base changes from PLN 146.65 to PLN 138.61.</dd></dl></div></section>
 <section class="section method portfolio" id="sites"><h2>When do the two measures disagree?</h2>
-<p>At 20 of the 60 sites, the rate and monthly rent fall on opposite sides of their local averages. Six have a lower rate and a higher bill. Fourteen show the reverse. Each row uses indexed contracts within 10 km and actual floor areas.</p>
+<p>At 20 of the 60 sites, the rate and monthly rent fall on opposite sides of their local averages. Six have a lower rate and a higher bill. Fourteen show the reverse. The last three columns show selling area, monthly rent per selling m² and its gap to the local mean. Each row uses indexed contracts within 10 km and actual floor areas.</p>
+<p>In Bydgoszcz (LOC-10054), rent per total m² is 0.5% below the mean of 16 stores, yet the cost per selling m² is 2.6% higher. Just 4.01 of the extra 7.83 square metres are on the sales floor.</p>
 <div class="toolbar"><button class="pill" hidden id="switch" aria-controls="comparison"></button><output aria-live="polite"></output></div>
-<div class="table-scroll" role="region" aria-label="Site comparisons" tabindex="0"><table id="comparison"><thead><tr><th scope="col">Site</th><th scope="col">City</th><th scope="col">Area (m²)</th><th scope="col">Stores</th><th scope="col">Rate vs mean</th><th scope="col">Rent vs mean</th><th scope="col">Monthly gap (PLN)</th></tr></thead><tbody>
-<tr  data-flip="0"><th scope="row">LOC-10001</th><td>Warsaw</td><td>92.19</td><td>30</td><td class="bad">+17.8%</td><td class="bad">+1.9%</td><td class="bad">+306.89</td></tr>
-<tr class="focus" data-flip="1"><th scope="row">LOC-10002</th><td>Warsaw</td><td>132.85</td><td>32</td><td class="good">-5.5%</td><td class="bad">+18.4%</td><td class="bad">+2,857.15</td></tr>
-<tr  data-flip="0"><th scope="row">LOC-10003</th><td>Warsaw</td><td>85.08</td><td>29</td><td class="good">-8.9%</td><td class="good">-26.9%</td><td class="good">-4,278.95</td></tr>
-<tr  data-flip="0"><th scope="row">LOC-10004</th><td>Warsaw</td><td>136.71</td><td>32</td><td class="bad">+4.5%</td><td class="bad">+34.7%</td><td class="bad">+5,399.09</td></tr>
-<tr  data-flip="0"><th scope="row">LOC-10005</th><td>Warsaw</td><td>73.78</td><td>31</td><td class="good">-13.9%</td><td class="good">-40.5%</td><td class="good">-6,353.11</td></tr>
-<tr  data-flip="0"><th scope="row">LOC-10006</th><td>Warsaw</td><td>124.02</td><td>31</td><td class="bad">+4.7%</td><td class="bad">+23.5%</td><td class="bad">+3,644.03</td></tr>
-<tr  data-flip="1"><th scope="row">LOC-10007</th><td>Warsaw</td><td>88.27</td><td>32</td><td class="bad">+4.2%</td><td class="good">-13.3%</td><td class="good">-2,071.30</td></tr>
-<tr  data-flip="0"><th scope="row">LOC-10008</th><td>Warsaw</td><td>97.23</td><td>32</td><td class="bad">+27.4%</td><td class="bad">+16.8%</td><td class="bad">+2,606.35</td></tr>
-<tr  data-flip="1"><th scope="row">LOC-10009</th><td>Warsaw</td><td>75.09</td><td>32</td><td class="bad">+13.7%</td><td class="good">-19.5%</td><td class="good">-3,038.19</td></tr>
-<tr  data-flip="0"><th scope="row">LOC-10010</th><td>Warsaw</td><td>82.47</td><td>30</td><td class="good">-21.2%</td><td class="good">-38.4%</td><td class="good">-6,041.53</td></tr>
-<tr  data-flip="0"><th scope="row">LOC-10011</th><td>Krakow</td><td>108.80</td><td>22</td><td class="bad">+33.3%</td><td class="bad">+37.0%</td><td class="bad">+4,809.06</td></tr>
-<tr  data-flip="0"><th scope="row">LOC-10012</th><td>Krakow</td><td>78.65</td><td>22</td><td class="good">-9.5%</td><td class="good">-32.8%</td><td class="good">-4,265.96</td></tr>
-<tr  data-flip="1"><th scope="row">LOC-10013</th><td>Krakow</td><td>77.06</td><td>22</td><td class="bad">+18.8%</td><td class="good">-13.5%</td><td class="good">-1,757.85</td></tr>
-<tr  data-flip="0"><th scope="row">LOC-10014</th><td>Krakow</td><td>100.79</td><td>22</td><td class="good">-6.9%</td><td class="good">-11.4%</td><td class="good">-1,485.47</td></tr>
-<tr  data-flip="0"><th scope="row">LOC-10015</th><td>Krakow</td><td>104.25</td><td>22</td><td class="good">-25.3%</td><td class="good">-26.5%</td><td class="good">-3,439.82</td></tr>
-<tr  data-flip="0"><th scope="row">LOC-10016</th><td>Krakow</td><td>117.89</td><td>22</td><td class="good">-19.6%</td><td class="good">-10.5%</td><td class="good">-1,361.94</td></tr>
-<tr  data-flip="0"><th scope="row">LOC-10017</th><td>Krakow</td><td>125.60</td><td>22</td><td class="bad">+11.1%</td><td class="bad">+31.8%</td><td class="bad">+4,130.85</td></tr>
-<tr  data-flip="1"><th scope="row">LOC-10018</th><td>Wroclaw</td><td>81.27</td><td>17</td><td class="bad">+10.7%</td><td class="good">-15.9%</td><td class="good">-1,968.24</td></tr>
-<tr  data-flip="0"><th scope="row">LOC-10019</th><td>Wroclaw</td><td>122.90</td><td>17</td><td class="bad">+29.2%</td><td class="bad">+48.4%</td><td class="bad">+5,996.74</td></tr>
-<tr  data-flip="0"><th scope="row">LOC-10020</th><td>Wroclaw</td><td>133.69</td><td>16</td><td class="good">-28.5%</td><td class="good">-12.1%</td><td class="good">-1,549.99</td></tr>
-<tr  data-flip="1"><th scope="row">LOC-10021</th><td>Wroclaw</td><td>80.88</td><td>17</td><td class="bad">+2.2%</td><td class="good">-23.9%</td><td class="good">-3,102.01</td></tr>
-<tr  data-flip="0"><th scope="row">LOC-10022</th><td>Wroclaw</td><td>111.54</td><td>16</td><td class="good">-8.4%</td><td class="good">-6.0%</td><td class="good">-771.05</td></tr>
-<tr  data-flip="0"><th scope="row">LOC-10023</th><td>Wroclaw</td><td>80.01</td><td>18</td><td class="good">-8.0%</td><td class="good">-31.5%</td><td class="good">-4,070.06</td></tr>
-<tr  data-flip="1"><th scope="row">LOC-10024</th><td>Gdansk</td><td>88.86</td><td>19</td><td class="bad">+2.9%</td><td class="good">-17.6%</td><td class="good">-2,228.92</td></tr>
-<tr  data-flip="0"><th scope="row">LOC-10025</th><td>Gdansk</td><td>111.08</td><td>19</td><td class="bad">+9.2%</td><td class="bad">+9.2%</td><td class="bad">+1,168.37</td></tr>
-<tr  data-flip="1"><th scope="row">LOC-10026</th><td>Gdansk</td><td>90.51</td><td>19</td><td class="bad">+10.4%</td><td class="good">-10.0%</td><td class="good">-1,269.00</td></tr>
-<tr  data-flip="0"><th scope="row">LOC-10027</th><td>Gdansk</td><td>123.94</td><td>18</td><td class="bad">+5.3%</td><td class="bad">+18.0%</td><td class="bad">+2,282.93</td></tr>
-<tr  data-flip="1"><th scope="row">LOC-10028</th><td>Gdansk</td><td>93.46</td><td>18</td><td class="bad">+1.3%</td><td class="good">-14.4%</td><td class="good">-1,831.39</td></tr>
-<tr  data-flip="0"><th scope="row">LOC-10029</th><td>Gdansk</td><td>106.95</td><td>19</td><td class="good">-7.0%</td><td class="good">-10.4%</td><td class="good">-1,316.07</td></tr>
-<tr  data-flip="0"><th scope="row">LOC-10030</th><td>Poznan</td><td>96.37</td><td>19</td><td class="good">-11.0%</td><td class="good">-19.7%</td><td class="good">-2,261.65</td></tr>
-<tr  data-flip="0"><th scope="row">LOC-10031</th><td>Poznan</td><td>133.80</td><td>19</td><td class="bad">+12.7%</td><td class="bad">+41.3%</td><td class="bad">+4,742.73</td></tr>
-<tr  data-flip="1"><th scope="row">LOC-10032</th><td>Poznan</td><td>117.60</td><td>18</td><td class="good">-0.4%</td><td class="bad">+9.4%</td><td class="bad">+1,086.76</td></tr>
-<tr  data-flip="1"><th scope="row">LOC-10033</th><td>Poznan</td><td>74.70</td><td>17</td><td class="bad">+6.4%</td><td class="good">-24.6%</td><td class="good">-2,858.72</td></tr>
-<tr  data-flip="0"><th scope="row">LOC-10034</th><td>Poznan</td><td>126.27</td><td>18</td><td class="bad">+24.3%</td><td class="bad">+49.2%</td><td class="bad">+5,651.11</td></tr>
-<tr  data-flip="1"><th scope="row">LOC-10035</th><td>Poznan</td><td>72.95</td><td>19</td><td class="bad">+5.3%</td><td class="good">-28.0%</td><td class="good">-3,222.83</td></tr>
-<tr  data-flip="1"><th scope="row">LOC-10036</th><td>Katowice</td><td>139.17</td><td>16</td><td class="good">-21.6%</td><td class="bad">+2.8%</td><td class="bad">+315.30</td></tr>
-<tr  data-flip="0"><th scope="row">LOC-10037</th><td>Katowice</td><td>83.29</td><td>16</td><td class="good">-8.8%</td><td class="good">-28.4%</td><td class="good">-3,161.09</td></tr>
-<tr  data-flip="0"><th scope="row">LOC-10038</th><td>Katowice</td><td>75.02</td><td>16</td><td class="good">-12.0%</td><td class="good">-37.8%</td><td class="good">-4,198.86</td></tr>
-<tr  data-flip="0"><th scope="row">LOC-10039</th><td>Katowice</td><td>89.90</td><td>15</td><td class="good">-20.6%</td><td class="good">-31.5%</td><td class="good">-3,457.69</td></tr>
-<tr  data-flip="1"><th scope="row">LOC-10040</th><td>Katowice</td><td>132.29</td><td>16</td><td class="good">-0.1%</td><td class="bad">+24.5%</td><td class="bad">+2,725.58</td></tr>
-<tr  data-flip="0"><th scope="row">LOC-10041</th><td>Lodz</td><td>100.51</td><td>16</td><td class="bad">+7.2%</td><td class="bad">+7.1%</td><td class="bad">+674.42</td></tr>
-<tr  data-flip="0"><th scope="row">LOC-10042</th><td>Lodz</td><td>110.19</td><td>14</td><td class="good">-11.2%</td><td class="good">-2.1%</td><td class="good">-199.38</td></tr>
-<tr  data-flip="0"><th scope="row">LOC-10043</th><td>Lodz</td><td>78.13</td><td>16</td><td class="good">-0.8%</td><td class="good">-23.0%</td><td class="good">-2,187.02</td></tr>
-<tr  data-flip="0"><th scope="row">LOC-10044</th><td>Lodz</td><td>127.86</td><td>16</td><td class="bad">+15.4%</td><td class="bad">+46.6%</td><td class="bad">+4,436.26</td></tr>
-<tr  data-flip="1"><th scope="row">LOC-10045</th><td>Lodz</td><td>128.85</td><td>16</td><td class="good">-10.1%</td><td class="bad">+15.2%</td><td class="bad">+1,441.56</td></tr>
-<tr  data-flip="0"><th scope="row">LOC-10046</th><td>Szczecin</td><td>121.85</td><td>16</td><td class="bad">+12.8%</td><td class="bad">+17.2%</td><td class="bad">+1,937.92</td></tr>
-<tr  data-flip="0"><th scope="row">LOC-10047</th><td>Szczecin</td><td>91.08</td><td>16</td><td class="good">-16.6%</td><td class="good">-35.3%</td><td class="good">-3,979.40</td></tr>
-<tr  data-flip="1"><th scope="row">LOC-10048</th><td>Szczecin</td><td>74.68</td><td>16</td><td class="bad">+18.0%</td><td class="good">-24.9%</td><td class="good">-2,807.09</td></tr>
-<tr  data-flip="0"><th scope="row">LOC-10049</th><td>Szczecin</td><td>131.38</td><td>16</td><td class="good">-14.9%</td><td class="good">-4.7%</td><td class="good">-529.25</td></tr>
-<tr  data-flip="0"><th scope="row">LOC-10050</th><td>Lublin</td><td>113.50</td><td>16</td><td class="bad">+12.2%</td><td class="bad">+33.9%</td><td class="bad">+2,947.31</td></tr>
-<tr  data-flip="1"><th scope="row">LOC-10051</th><td>Lublin</td><td>79.54</td><td>15</td><td class="bad">+0.7%</td><td class="good">-16.3%</td><td class="good">-1,411.49</td></tr>
-<tr  data-flip="0"><th scope="row">LOC-10052</th><td>Lublin</td><td>110.86</td><td>13</td><td class="bad">+35.5%</td><td class="bad">+49.7%</td><td class="bad">+4,606.02</td></tr>
-<tr  data-flip="0"><th scope="row">LOC-10053</th><td>Bydgoszcz</td><td>100.73</td><td>16</td><td class="good">-8.0%</td><td class="good">-11.8%</td><td class="good">-1,176.40</td></tr>
-<tr  data-flip="1"><th scope="row">LOC-10054</th><td>Bydgoszcz</td><td>111.97</td><td>16</td><td class="good">-0.5%</td><td class="bad">+6.1%</td><td class="bad">+603.42</td></tr>
-<tr  data-flip="0"><th scope="row">LOC-10055</th><td>Bydgoszcz</td><td>118.18</td><td>16</td><td class="good">-11.7%</td><td class="good">-0.7%</td><td class="good">-70.40</td></tr>
-<tr  data-flip="1"><th scope="row">LOC-10056</th><td>Bialystok</td><td>74.71</td><td>12</td><td class="bad">+11.6%</td><td class="good">-21.8%</td><td class="good">-2,169.11</td></tr>
-<tr  data-flip="0"><th scope="row">LOC-10057</th><td>Bialystok</td><td>77.60</td><td>16</td><td class="good">-24.9%</td><td class="good">-44.1%</td><td class="good">-4,220.49</td></tr>
-<tr  data-flip="0"><th scope="row">LOC-10058</th><td>Bialystok</td><td>122.96</td><td>16</td><td class="bad">+2.8%</td><td class="bad">+21.1%</td><td class="bad">+2,021.66</td></tr>
-<tr  data-flip="1"><th scope="row">LOC-10059</th><td>Rzeszow</td><td>86.68</td><td>16</td><td class="bad">+15.1%</td><td class="good">-16.1%</td><td class="good">-1,668.96</td></tr>
-<tr  data-flip="0"><th scope="row">LOC-10060</th><td>Rzeszow</td><td>86.45</td><td>16</td><td class="good">-20.5%</td><td class="good">-42.2%</td><td class="good">-4,361.53</td></tr>
+<div class="table-scroll" role="region" aria-label="Site comparisons" tabindex="0"><table id="comparison"><thead><tr><th scope="col">Site</th><th scope="col">City</th><th scope="col">Total m²</th><th scope="col">Stores</th><th scope="col">Rate vs mean</th><th scope="col">Rent vs mean</th><th scope="col">Monthly gap (PLN)</th><th scope="col">Selling m²</th><th scope="col">PLN / selling m²</th><th scope="col">vs local mean</th></tr></thead><tbody>
+<tr  data-flip="0"><th scope="row">LOC-10001</th><td>Warsaw</td><td>92.19</td><td>30</td><td class="bad">+17.8%</td><td>+1.9%</td><td>+306.89</td><td>74.11</td><td>217.11</td><td class="bad">+13.8%</td></tr>
+<tr class="focus" data-flip="1"><th scope="row">LOC-10002</th><td>Warsaw</td><td>132.85</td><td>32</td><td class="good">-5.5%</td><td>+18.4%</td><td>+2,857.15</td><td>108.67</td><td>169.45</td><td class="good">-10.3%</td></tr>
+<tr  data-flip="0"><th scope="row">LOC-10003</th><td>Warsaw</td><td>85.08</td><td>29</td><td class="good">-8.9%</td><td>-26.9%</td><td>-4,278.95</td><td>68.78</td><td>168.76</td><td class="good">-12.4%</td></tr>
+<tr  data-flip="0"><th scope="row">LOC-10004</th><td>Warsaw</td><td>136.71</td><td>32</td><td class="bad">+4.5%</td><td>+34.7%</td><td>+5,399.09</td><td>108.34</td><td>193.43</td><td class="bad">+2.4%</td></tr>
+<tr  data-flip="0"><th scope="row">LOC-10005</th><td>Warsaw</td><td>73.78</td><td>31</td><td class="good">-13.9%</td><td>-40.5%</td><td>-6,353.11</td><td>55.42</td><td>168.50</td><td class="good">-10.8%</td></tr>
+<tr  data-flip="0"><th scope="row">LOC-10006</th><td>Warsaw</td><td>124.02</td><td>31</td><td class="bad">+4.7%</td><td>+23.5%</td><td>+3,644.03</td><td>91.31</td><td>209.67</td><td class="bad">+10.6%</td></tr>
+<tr  data-flip="1"><th scope="row">LOC-10007</th><td>Warsaw</td><td>88.27</td><td>32</td><td class="bad">+4.2%</td><td>-13.3%</td><td>-2,071.30</td><td>70.08</td><td>192.44</td><td class="bad">+1.9%</td></tr>
+<tr  data-flip="0"><th scope="row">LOC-10008</th><td>Warsaw</td><td>97.23</td><td>32</td><td class="bad">+27.4%</td><td>+16.8%</td><td>+2,606.35</td><td>79.40</td><td>228.76</td><td class="bad">+21.1%</td></tr>
+<tr  data-flip="1"><th scope="row">LOC-10009</th><td>Warsaw</td><td>75.09</td><td>32</td><td class="bad">+13.7%</td><td>-19.5%</td><td>-3,038.19</td><td>59.06</td><td>211.97</td><td class="bad">+12.3%</td></tr>
+<tr  data-flip="0"><th scope="row">LOC-10010</th><td>Warsaw</td><td>82.47</td><td>30</td><td class="good">-21.2%</td><td>-38.4%</td><td>-6,041.53</td><td>61.07</td><td>158.76</td><td class="good">-17.5%</td></tr>
+<tr  data-flip="0"><th scope="row">LOC-10011</th><td>Krakow</td><td>108.80</td><td>22</td><td class="bad">+33.3%</td><td>+37.0%</td><td>+4,809.06</td><td>79.68</td><td>223.57</td><td class="bad">+41.9%</td></tr>
+<tr  data-flip="0"><th scope="row">LOC-10012</th><td>Krakow</td><td>78.65</td><td>22</td><td class="good">-9.5%</td><td>-32.8%</td><td>-4,265.96</td><td>64.36</td><td>135.78</td><td class="good">-13.8%</td></tr>
+<tr  data-flip="1"><th scope="row">LOC-10013</th><td>Krakow</td><td>77.06</td><td>22</td><td class="bad">+18.8%</td><td>-13.5%</td><td>-1,757.85</td><td>62.01</td><td>181.37</td><td class="bad">+15.1%</td></tr>
+<tr  data-flip="0"><th scope="row">LOC-10014</th><td>Krakow</td><td>100.79</td><td>22</td><td class="good">-6.9%</td><td>-11.4%</td><td>-1,485.47</td><td>76.18</td><td>151.21</td><td class="good">-4.0%</td></tr>
+<tr  data-flip="0"><th scope="row">LOC-10015</th><td>Krakow</td><td>104.25</td><td>22</td><td class="good">-25.3%</td><td>-26.5%</td><td>-3,439.82</td><td>82.66</td><td>115.71</td><td class="good">-26.6%</td></tr>
+<tr  data-flip="0"><th scope="row">LOC-10016</th><td>Krakow</td><td>117.89</td><td>22</td><td class="good">-19.6%</td><td>-10.5%</td><td>-1,361.94</td><td>87.59</td><td>132.92</td><td class="good">-15.6%</td></tr>
+<tr  data-flip="0"><th scope="row">LOC-10017</th><td>Krakow</td><td>125.60</td><td>22</td><td class="bad">+11.1%</td><td>+31.8%</td><td>+4,130.85</td><td>96.67</td><td>177.26</td><td class="bad">+12.5%</td></tr>
+<tr  data-flip="1"><th scope="row">LOC-10018</th><td>Wroclaw</td><td>81.27</td><td>17</td><td class="bad">+10.7%</td><td>-15.9%</td><td>-1,968.24</td><td>65.02</td><td>160.25</td><td class="bad">+8.8%</td></tr>
+<tr  data-flip="0"><th scope="row">LOC-10019</th><td>Wroclaw</td><td>122.90</td><td>17</td><td class="bad">+29.2%</td><td>+48.4%</td><td>+5,996.74</td><td>90.80</td><td>202.47</td><td class="bad">+37.4%</td></tr>
+<tr  data-flip="0"><th scope="row">LOC-10020</th><td>Wroclaw</td><td>133.69</td><td>16</td><td class="good">-28.5%</td><td>-12.1%</td><td>-1,549.99</td><td>100.41</td><td>112.35</td><td class="good">-25.2%</td></tr>
+<tr  data-flip="1"><th scope="row">LOC-10021</th><td>Wroclaw</td><td>80.88</td><td>17</td><td class="bad">+2.2%</td><td>-23.9%</td><td>-3,102.01</td><td>59.56</td><td>165.87</td><td class="bad">+9.1%</td></tr>
+<tr  data-flip="0"><th scope="row">LOC-10022</th><td>Wroclaw</td><td>111.54</td><td>16</td><td class="good">-8.4%</td><td>-6.0%</td><td>-771.05</td><td>86.01</td><td>140.21</td><td class="good">-6.7%</td></tr>
+<tr  data-flip="0"><th scope="row">LOC-10023</th><td>Wroclaw</td><td>80.01</td><td>18</td><td class="good">-8.0%</td><td>-31.5%</td><td>-4,070.06</td><td>64.55</td><td>136.82</td><td class="good">-10.2%</td></tr>
+<tr  data-flip="1"><th scope="row">LOC-10024</th><td>Gdansk</td><td>88.86</td><td>19</td><td class="bad">+2.9%</td><td>-17.6%</td><td>-2,228.92</td><td>71.39</td><td>145.82</td><td class="good">-1.4%</td></tr>
+<tr  data-flip="0"><th scope="row">LOC-10025</th><td>Gdansk</td><td>111.08</td><td>19</td><td class="bad">+9.2%</td><td>+9.2%</td><td>+1,168.37</td><td>84.98</td><td>162.48</td><td class="bad">+9.8%</td></tr>
+<tr  data-flip="1"><th scope="row">LOC-10026</th><td>Gdansk</td><td>90.51</td><td>19</td><td class="bad">+10.4%</td><td>-10.0%</td><td>-1,269.00</td><td>73.69</td><td>154.29</td><td class="bad">+4.3%</td></tr>
+<tr  data-flip="0"><th scope="row">LOC-10027</th><td>Gdansk</td><td>123.94</td><td>18</td><td class="bad">+5.3%</td><td>+18.0%</td><td>+2,282.93</td><td>91.51</td><td>163.76</td><td class="bad">+9.5%</td></tr>
+<tr  data-flip="1"><th scope="row">LOC-10028</th><td>Gdansk</td><td>93.46</td><td>18</td><td class="bad">+1.3%</td><td>-14.4%</td><td>-1,831.39</td><td>69.06</td><td>157.42</td><td class="bad">+5.3%</td></tr>
+<tr  data-flip="0"><th scope="row">LOC-10029</th><td>Gdansk</td><td>106.95</td><td>19</td><td class="good">-7.0%</td><td>-10.4%</td><td>-1,316.07</td><td>85.83</td><td>131.92</td><td class="good">-10.8%</td></tr>
+<tr  data-flip="0"><th scope="row">LOC-10030</th><td>Poznan</td><td>96.37</td><td>19</td><td class="good">-11.0%</td><td>-19.7%</td><td>-2,261.65</td><td>78.83</td><td>117.12</td><td class="good">-15.4%</td></tr>
+<tr  data-flip="0"><th scope="row">LOC-10031</th><td>Poznan</td><td>133.80</td><td>19</td><td class="bad">+12.7%</td><td>+41.3%</td><td>+4,742.73</td><td>108.96</td><td>149.01</td><td class="bad">+7.6%</td></tr>
+<tr  data-flip="1"><th scope="row">LOC-10032</th><td>Poznan</td><td>117.60</td><td>18</td><td class="good">-0.4%</td><td>+9.4%</td><td>+1,086.76</td><td>96.22</td><td>132.00</td><td class="good">-5.2%</td></tr>
+<tr  data-flip="1"><th scope="row">LOC-10033</th><td>Poznan</td><td>74.70</td><td>17</td><td class="bad">+6.4%</td><td>-24.6%</td><td>-2,858.72</td><td>57.36</td><td>152.76</td><td class="bad">+8.3%</td></tr>
+<tr  data-flip="0"><th scope="row">LOC-10034</th><td>Poznan</td><td>126.27</td><td>18</td><td class="bad">+24.3%</td><td>+49.2%</td><td>+5,651.11</td><td>97.79</td><td>175.32</td><td class="bad">+25.0%</td></tr>
+<tr  data-flip="1"><th scope="row">LOC-10035</th><td>Poznan</td><td>72.95</td><td>19</td><td class="bad">+5.3%</td><td>-28.0%</td><td>-3,222.83</td><td>58.68</td><td>140.95</td><td class="bad">+1.8%</td></tr>
+<tr  data-flip="1"><th scope="row">LOC-10036</th><td>Katowice</td><td>139.17</td><td>16</td><td class="good">-21.6%</td><td>+2.8%</td><td>+315.30</td><td>111.09</td><td>102.86</td><td class="good">-23.7%</td></tr>
+<tr  data-flip="0"><th scope="row">LOC-10037</th><td>Katowice</td><td>83.29</td><td>16</td><td class="good">-8.8%</td><td>-28.4%</td><td>-3,161.09</td><td>65.22</td><td>121.91</td><td class="good">-9.5%</td></tr>
+<tr  data-flip="0"><th scope="row">LOC-10038</th><td>Katowice</td><td>75.02</td><td>16</td><td class="good">-12.0%</td><td>-37.8%</td><td>-4,198.86</td><td>61.29</td><td>112.79</td><td class="good">-16.3%</td></tr>
+<tr  data-flip="0"><th scope="row">LOC-10039</th><td>Katowice</td><td>89.90</td><td>15</td><td class="good">-20.6%</td><td>-31.5%</td><td>-3,457.69</td><td>71.89</td><td>104.61</td><td class="good">-22.5%</td></tr>
+<tr  data-flip="1"><th scope="row">LOC-10040</th><td>Katowice</td><td>132.29</td><td>16</td><td class="good">-0.1%</td><td>+24.5%</td><td>+2,725.58</td><td>107.97</td><td>128.16</td><td class="good">-4.9%</td></tr>
+<tr  data-flip="0"><th scope="row">LOC-10041</th><td>Lodz</td><td>100.51</td><td>16</td><td class="bad">+7.2%</td><td>+7.1%</td><td>+674.42</td><td>77.53</td><td>131.40</td><td class="bad">+8.5%</td></tr>
+<tr  data-flip="0"><th scope="row">LOC-10042</th><td>Lodz</td><td>110.19</td><td>14</td><td class="good">-11.2%</td><td>-2.1%</td><td>-199.38</td><td>81.61</td><td>111.58</td><td class="good">-5.7%</td></tr>
+<tr  data-flip="0"><th scope="row">LOC-10043</th><td>Lodz</td><td>78.13</td><td>16</td><td class="good">-0.8%</td><td>-23.0%</td><td>-2,187.02</td><td>61.85</td><td>118.45</td><td class="good">-2.2%</td></tr>
+<tr  data-flip="0"><th scope="row">LOC-10044</th><td>Lodz</td><td>127.86</td><td>16</td><td class="bad">+15.4%</td><td>+46.6%</td><td>+4,436.26</td><td>104.73</td><td>133.20</td><td class="bad">+10.0%</td></tr>
+<tr  data-flip="1"><th scope="row">LOC-10045</th><td>Lodz</td><td>128.85</td><td>16</td><td class="good">-10.1%</td><td>+15.2%</td><td>+1,441.56</td><td>100.03</td><td>109.52</td><td class="good">-9.6%</td></tr>
+<tr  data-flip="0"><th scope="row">LOC-10046</th><td>Szczecin</td><td>121.85</td><td>16</td><td class="bad">+12.8%</td><td>+17.2%</td><td>+1,937.92</td><td>99.69</td><td>132.63</td><td class="bad">+5.7%</td></tr>
+<tr  data-flip="0"><th scope="row">LOC-10047</th><td>Szczecin</td><td>91.08</td><td>16</td><td class="good">-16.6%</td><td>-35.3%</td><td>-3,979.40</td><td>71.37</td><td>102.35</td><td class="good">-18.4%</td></tr>
+<tr  data-flip="1"><th scope="row">LOC-10048</th><td>Szczecin</td><td>74.68</td><td>16</td><td class="bad">+18.0%</td><td>-24.9%</td><td>-2,807.09</td><td>58.45</td><td>145.03</td><td class="bad">+15.6%</td></tr>
+<tr  data-flip="0"><th scope="row">LOC-10049</th><td>Szczecin</td><td>131.38</td><td>16</td><td class="good">-14.9%</td><td>-4.7%</td><td>-529.25</td><td>103.96</td><td>103.45</td><td class="good">-17.5%</td></tr>
+<tr  data-flip="0"><th scope="row">LOC-10050</th><td>Lublin</td><td>113.50</td><td>16</td><td class="bad">+12.2%</td><td>+33.9%</td><td>+2,947.31</td><td>84.79</td><td>137.37</td><td class="bad">+15.9%</td></tr>
+<tr  data-flip="1"><th scope="row">LOC-10051</th><td>Lublin</td><td>79.54</td><td>15</td><td class="bad">+0.7%</td><td>-16.3%</td><td>-1,411.49</td><td>61.20</td><td>118.44</td><td class="bad">+1.0%</td></tr>
+<tr  data-flip="0"><th scope="row">LOC-10052</th><td>Lublin</td><td>110.86</td><td>13</td><td class="bad">+35.5%</td><td>+49.7%</td><td>+4,606.02</td><td>82.29</td><td>168.53</td><td class="bad">+41.5%</td></tr>
+<tr  data-flip="0"><th scope="row">LOC-10053</th><td>Bydgoszcz</td><td>100.73</td><td>16</td><td class="good">-8.0%</td><td>-11.8%</td><td>-1,176.40</td><td>82.55</td><td>106.43</td><td class="good">-10.4%</td></tr>
+<tr  data-flip="1"><th scope="row">LOC-10054</th><td>Bydgoszcz</td><td>111.97</td><td>16</td><td class="good">-0.5%</td><td>+6.1%</td><td>+603.42</td><td>86.66</td><td>121.92</td><td class="bad">+2.6%</td></tr>
+<tr  data-flip="0"><th scope="row">LOC-10055</th><td>Bydgoszcz</td><td>118.18</td><td>16</td><td class="good">-11.7%</td><td>-0.7%</td><td>-70.40</td><td>87.58</td><td>112.94</td><td class="good">-5.0%</td></tr>
+<tr  data-flip="1"><th scope="row">LOC-10056</th><td>Bialystok</td><td>74.71</td><td>12</td><td class="bad">+11.6%</td><td>-21.8%</td><td>-2,169.11</td><td>56.35</td><td>138.16</td><td class="bad">+15.3%</td></tr>
+<tr  data-flip="0"><th scope="row">LOC-10057</th><td>Bialystok</td><td>77.60</td><td>16</td><td class="good">-24.9%</td><td>-44.1%</td><td>-4,220.49</td><td>58.21</td><td>91.92</td><td class="good">-22.3%</td></tr>
+<tr  data-flip="0"><th scope="row">LOC-10058</th><td>Bialystok</td><td>122.96</td><td>16</td><td class="bad">+2.8%</td><td>+21.1%</td><td>+2,021.66</td><td>101.72</td><td>113.97</td><td class="good">-3.6%</td></tr>
+<tr  data-flip="1"><th scope="row">LOC-10059</th><td>Rzeszow</td><td>86.68</td><td>16</td><td class="bad">+15.1%</td><td>-16.1%</td><td>-1,668.96</td><td>64.46</td><td>134.43</td><td class="bad">+19.5%</td></tr>
+<tr  data-flip="0"><th scope="row">LOC-10060</th><td>Rzeszow</td><td>86.45</td><td>16</td><td class="good">-20.5%</td><td>-42.2%</td><td>-4,361.53</td><td>65.77</td><td>90.81</td><td class="good">-19.2%</td></tr>
 </tbody></table></div></section>
 <section class="resources" id="resources"><h2>How I verified the result</h2>
-<p>I checked nine metrics across 1,920 filter combinations against the synthetic inputs. All 17,280 comparisons passed. I also recalculated distances and verified 1,500 similarity ranks. The demo uses a snapshot dated 1 November 2026. All rent differences are illustrative.</p>
+<p>I checked nine metrics across 1,920 filter combinations against the synthetic inputs. All 17,280 comparisons passed. I also verified 36,480 values across four selling area settings. I also recalculated distances and verified 1,500 similarity ranks. The demo uses a snapshot dated 1 November 2026. All rent differences are illustrative.</p>
 <div class="resource-links"><a class="pill primary" href="https://app.powerbi.com/view?r=eyJrIjoiMjUxMWU1YTQtZTQ5My00NDZhLTliMzAtMWY2N2UwMDc5MjBhIiwidCI6Ijk4ZWY0ZDJhLTNkMjItNDkxMy05MjJlLWY3NTQwYTc5YjNkYSJ9" target="_blank" rel="noopener">Open live report ↗</a><a class="pill outlined" href="https://github.com/dammkas-pbi/dammkas-repo/tree/main/retail-rent-benchmark">English documentation ↗</a><a class="pill outlined" lang="pl" href="https://github.com/dammkas-pbi/dammkas-repo/blob/main/retail-rent-benchmark/README.pl.md">Dokumentacja po polsku ↗</a></div></section>
 </main><footer class="site-footer"><a href="../../index.html#business-cases">← Back to business cases</a><a href="../../index.html#reports">Browse interactive reports</a></footer></div>
 <script>

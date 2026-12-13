@@ -8,7 +8,7 @@
 
 Model w Power BI Service czyta osadzony zestaw syntetyczny z 1 listopada 2026 r. Lokalnie kompresuję osiem wygenerowanych plików CSV algorytmem GZip i koduję je w Base64. Publiczna wersja działa bez lokalnej ścieżki i poświadczeń hurtowni.
 
-Diagram pokazuje główną ścieżkę filtrowania. Projekt TMDL zawiera 78 tabel i 483 jawne miary, w tym elementy pomocnicze dla języka i prezentacji. Układ i interakcje zapisuję w PBIR.
+Diagram pokazuje główną ścieżkę filtrowania. Projekt TMDL zawiera 78 tabel i 647 jawnych miar, w tym elementy pomocnicze dla języka i prezentacji. Układ i interakcje zapisuję w PBIR.
 
 ```mermaid
 flowchart TD
@@ -90,10 +90,22 @@ W szczegółach grupy punktem odniesienia jest analizowany lokal. W Warszawie ś
 
 ## 5. Interakcje
 
-* **Kontekst.** Raport ma siedem stron. Zmiana języka przełącza opisy, komunikaty i formatowanie przy zachowaniu wybranego lokalu. Separatory liczb w natywnych tabelach mogą zależeć od ustawień regionalnych przeglądarki.
+* **Kontekst.** Sześć stron raportu korzysta z jedenastu stron podpowiedzi. Zakładki zmieniają widok porównania i cztery zakresy PSS. Zmiana języka przełącza opisy, komunikaty i formatowanie przy zachowaniu wybranego lokalu. Separatory liczb w natywnych tabelach mogą zależeć od ustawień regionalnych przeglądarki.
 * **Prezentacja.** Obok karty ze stałym metrażem znajduje się tabela z przełącznikiem jednostki. Z czterech widoków grup można przejść przez histogram do czterech stron szczegółów. Małe grupy mają ostrzeżenie, a pojedynczy sklep można otworzyć bezpośrednio.
 * **Rozkład.** Szerokość według reguły Freedmana-Diaconisa to `2 × IQR / N^(1/3)`. Przy dodatnim rozstępie i zerowym IQR stosuję rozstęp podzielony przez sześć. Typowa liczba przedziałów po zaokrągleniu mieści się w granicach 4-8. Zakres obejmuje maksimum. Puste grupy i pojedyncze wartości wymagają odrębnej obsługi.
 * **Identyfikacja zaznaczenia.** DAX dostarcza przedziały do Deneb. Vega wiąże słupki bezpośrednio z wierszami bez ich ponownej agregacji. Zaznaczenie filtruje ranking i zachowuje skład grupy w szczegółach.
+
+### Sala sprzedaży
+
+Model oblicza koszt za m² PSS dla lokalu. Dla grupy liczy koszt na poziomie pojedynczego obiektu i uśrednia ilorazy w wybranej próbie. Deneb przedstawia wykres rozrzutu i podział powierzchni. Różnice budżetowe są neutralne, bo większy lokal może oferować większą salę sprzedaży.
+
+~~~DAX
+Rent per selling sqm =
+IF (
+    [Selling space] > 0 && [Site area] >= [Selling space],
+    DIVIDE ( [Site monthly], [Selling space] )
+)
+~~~
 
 ## 6. Granice wdrożenia
 

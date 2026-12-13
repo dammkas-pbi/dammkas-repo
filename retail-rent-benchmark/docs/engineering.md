@@ -8,7 +8,7 @@
 
 The published Power BI model reads an embedded synthetic snapshot dated 1 November 2026. A local build compresses eight generated CSVs with GZip and encodes them as Base64. The public model needs no local path or warehouse credentials.
 
-This diagram shows the main filter path. The TMDL project contains 78 tables and 483 explicit measures, including language and presentation helpers. Report layout and interactions use PBIR.
+This diagram shows the main filter path. The TMDL project contains 78 tables and 647 explicit measures, including language and presentation helpers. Report layout and interactions use PBIR.
 
 ```mermaid
 flowchart TD
@@ -90,10 +90,22 @@ In group detail the site becomes the reference. For Warsaw the mean is +5.8% abo
 
 ## 5. Interaction design
 
-* **Context.** The model feeds seven pages. The language controls change labels, messages and formatting while keeping the site selection. Native number separators can follow browser regional settings.
+* **Context.** Six report pages share eleven contextual tooltip pages. Bookmarks switch the comparison view and four selling area settings. The language controls change labels, messages and formatting while keeping the site selection. Native number separators can follow browser regional settings.
 * **Presentation.** The overview uses a fixed-area card alongside a table with a unit switch. Four group views let the user follow a histogram selection into four detail pages. Small samples carry an explicit warning. For a single store, open the record directly.
 * **Distribution.** The Freedman-Diaconis width is `2 × IQR / N^(1/3)`. With positive spread but zero IQR the fallback is range / 6. The regular bin count is rounded and constrained to 4-8. The full range includes the maximum. Empty and single-value groups require separate handling.
 * **Selection identity.** DAX supplies the bins to Deneb. Vega binds the bars to the supplied rows without regrouping them, so a selected bar can filter the ranking and preserve its member set for drillthrough.
+
+### Selling area
+
+The model calculates the site ratio once. The peer measures evaluate it at store grain, then average the ratios in the selected sample. Deneb draws the scatter plot and breakdown from these measures. Monthly budget differences stay neutral because a larger unit can support more selling space.
+
+~~~DAX
+Rent per selling sqm =
+IF (
+    [Selling space] > 0 && [Site area] >= [Selling space],
+    DIVIDE ( [Site monthly], [Selling space] )
+)
+~~~
 
 ## 6. Deployment boundary
 

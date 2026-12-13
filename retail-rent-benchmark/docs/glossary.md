@@ -22,3 +22,7 @@
 | Site vs mean | (Site - group mean) / group mean on the decision page. Green means a lower cost for the site. |
 | Var % | Peer minus candidate, divided by candidate. A negative value puts the peer below the offer. |
 | RLS | Row-level security. A production model can limit the rows visible to each user. This demo uses synthetic data. |
+| Total area (PC) | Entire premises, including the sales floor and other space. Used for the lease rate. |
+| Selling area (PSS) | Area available to customers for shopping. Selling share = selling area / total area. |
+| Other area | Total less selling area. The data do not distinguish storage, staff space or circulation. |
+| Cost per selling m² | Full monthly rent divided by selling area. This measures the cost of providing selling space. |

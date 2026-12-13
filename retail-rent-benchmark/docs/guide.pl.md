@@ -16,6 +16,10 @@
 
 [![Budżet miesięczny](screenshots/07_miesiecznie.png)](screenshots/07_miesiecznie.png)
 
+**Sprawdzenie PSS.** Wybierz **Sala sprzedaży / m²**. Najedź na **Pomoc** w prawym górnym rogu, aby zobaczyć objaśnienia bieżącego widoku. Dla ±10% sprawdź osiem sklepów w okolicy. Romb to lokal, a punkty to okoliczne sklepy. Dolna tabela porównuje trzy grupy ze znaną PSS. Ogłoszenia nie zawierają PSS. Przywróć **Wszystkie** i wróć do porównania czynszów.
+
+[![Sala sprzedaży](screenshots/12_pomoc.png)](screenshots/12_pomoc.png)
+
 4. Wybierz **Sklepy w okolicy**. Porównaj mapę z histogramem. Zielony znacznik oznacza sklep droższy od analizowanego lokalu. Podstawą procentów na kartach grupy jest teraz analizowany lokal.
 
 [![Umowy w okolicy](screenshots/03_benchmark_open_stores.png)](screenshots/03_benchmark_open_stores.png)

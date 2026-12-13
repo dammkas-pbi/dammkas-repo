@@ -22,3 +22,7 @@
 | Lokal względem średniej | (Lokal - średnia grupy) / średnia grupy na ekranie decyzji. Zieleń oznacza niższy koszt lokalu. |
 | Var % | Stawka porównawcza minus stawka lokalu, podzielone przez stawkę lokalu. Wynik ujemny oznacza stawkę niższą od oferty. |
 | RLS | Zabezpieczenia na poziomie wierszy. W produkcji można nimi ograniczyć zakres danych widocznych dla użytkownika. Demo korzysta z danych syntetycznych. |
+| PC | Powierzchnia całkowita lokalu, używana w stawce najmu za m². |
+| PSS | Powierzchnia sali sprzedaży. Jej udział w lokalu to PSS / PC. |
+| Pozostała powierzchnia | PC minus PSS. Dane nie rozróżniają magazynu, zaplecza i komunikacji. |
+| Koszt za m² PSS | Pełny miesięczny czynsz podzielony przez powierzchnię sali sprzedaży. |

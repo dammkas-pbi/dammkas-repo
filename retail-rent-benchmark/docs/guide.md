@@ -16,6 +16,10 @@
 
 [![Monthly budget](screenshots/02_executive_one_pager.png)](screenshots/02_executive_one_pager.png)
 
+**Selling area check.** Choose **Selling area / m²**. Hover over **Guide** at the top right for the current view. Try ±10% and confirm eight nearby stores. The diamond is the site. The dots are nearby stores. The lower table compares three groups with known selling space. Listings lack it. Restore **All sizes** and return to **Rent comparison**.
+
+[![Selling area](screenshots/11_guide.png)](screenshots/11_guide.png)
+
 4. Open **Open stores**. Compare the map with the distribution. Green markers indicate peers more expensive than the selected site. The detail cards now use the selected site as the percentage denominator.
 
 [![Nearby leases](screenshots/03_benchmark_open_stores.png)](screenshots/03_benchmark_open_stores.png)

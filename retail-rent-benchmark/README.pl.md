@@ -6,7 +6,20 @@
 
 We wniosku inwestycyjnym dla warszawskiego lokalu **LOC-10002** przyjęto 138,61 zł/m² miesięcznie. To **o 5,5% mniej** niż średnia z indeksowanych umów 32 sklepów w okolicy. Lokal jest jednak o 25,15 m² większy od średniej. Miesięczny czynsz jest **o 18,4% wyższy**.
 
-Kontynuowałbym negocjacje. Dla 132,85 m² stawka z wniosku daje o 1 068 zł niższy koszt miesięczny niż średnia lokalna zastosowana do tego samego metrażu. Zespół musi jednak zaplanować 18 414 zł wobec średniego czynszu 15 557 zł. Przed podpisaniem umowy porównałbym prognozę dodatkowej marży z **różnicą 2 857 zł miesięcznie**.
+**Skierowałbym lokal do pełnej oceny inwestycyjnej.** Miesięczny budżet jest wyższy o 2 857 zł. Z 25,15 m² dodatkowej powierzchni aż 24,92 m² przypada na salę sprzedaży. Koszt **169,45 zł za m² sali** jest **o 10,3% niższy** od średniej lokalnej. Negocjowałbym w kierunku kwoty z wniosku. Przed podpisaniem umowy sprawdziłbym prognozy popytu, sprzedaży i marży oraz udział kosztów lokalu w sprzedaży.
+
+## Czy dobór sklepów zmienia ocenę?
+
+Powierzchnia sali sprzedaży (PSS) wynosi 108,67 m² przy powierzchni całkowitej (PC) 132,85 m². Średnie lokalne to odpowiednio 83,75 i 107,70 m². Zawężenie PSS do ±10% zmienia znak różnicy w budżecie. W próbie zostaje osiem sklepów. Przy ±15% różnica znów jest dodatnia. Koszt za m² PSS pozostaje poniżej średniej lokalnej w każdym z czterech wariantów. Na tle grupy krajowej jest **o 4,6% wyższy**. Demo nie zawiera wyników sprzedaży.
+
+| PSS względem lokalu | Sklepy | Śr. czynsz miesięczny (zł) | Lokal a średnia | Śr. koszt / m² PSS (zł) | Lokal a średnia |
+|---|---:|---:|---:|---:|---:|
+| Bez ograniczeń | 32 | 15 557,19 | +18,4% | 188,83 | -10,3% |
+| ±10% | 8 | 19 081,18 | -3,5% | 184,82 | -8,3% |
+| ±15% | 15 | 17 012,62 | +8,2% | 170,93 | -0,9% |
+| ±20% | 18 | 17 229,77 | +6,9% | 176,27 | -3,9% |
+
+[![Sala sprzedaży](docs/screenshots/10_sala_sprzedazy.png)](docs/screenshots/10_sala_sprzedazy.png)
 
 [![LOC-10002 · Czynsz miesięczny](docs/screenshots/07_miesiecznie.png)](https://app.powerbi.com/view?r=eyJrIjoiMjUxMWU1YTQtZTQ5My00NDZhLTliMzAtMWY2N2UwMDc5MjBhIiwidCI6Ijk4ZWY0ZDJhLTNkMjItNDkxMy05MjJlLWY3NTQwYTc5YjNkYSJ9)
 
