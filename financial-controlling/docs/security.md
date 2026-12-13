@@ -53,11 +53,11 @@ I ran a read-only DAX query with fictional subjects, virtual grants and the exis
 EVALUATE
 VAR _grants =
     DATATABLE("Login", STRING, "BU", INTEGER,
-        {{"one@example.invalid", 3},
-         {"two@example.invalid", 2}, {"two@example.invalid", 3}})
+        { {"one@example.invalid", 3},
+         {"two@example.invalid", 2}, {"two@example.invalid", 3} })
 VAR _cases =
     DATATABLE("Subject", STRING,
-        {{"one@example.invalid"}, {"two@example.invalid"}, {"none@example.invalid"}})
+        { {"one@example.invalid"}, {"two@example.invalid"}, {"none@example.invalid"} })
 RETURN
     GENERATE(
         _cases,
