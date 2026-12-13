@@ -19,5 +19,6 @@
 | IQR | Rozstęp międzykwartylowy, czyli różnica między 75. a 25. percentylem. |
 | Histogram bin | Przedział czynszów. Wysokość słupka pokazuje liczbę obserwacji w przedziale. |
 | Drillthrough | Przejście z wyniku zbiorczego do szczegółów z przeniesieniem wybranego kontekstu filtrów. |
+| Lokal względem średniej | (Lokal - średnia grupy) / średnia grupy na ekranie decyzji. Zieleń oznacza niższy koszt lokalu. |
 | Var % | Stawka porównawcza minus stawka lokalu, podzielone przez stawkę lokalu. Wynik ujemny oznacza stawkę niższą od oferty. |
 | RLS | Zabezpieczenia na poziomie wierszy. W produkcji można nimi ograniczyć zakres danych widocznych dla użytkownika. Demo korzysta z danych syntetycznych. |

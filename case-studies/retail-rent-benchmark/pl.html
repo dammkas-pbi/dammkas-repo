@@ -1,0 +1,484 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <link rel="alternate" hreflang="en" href="https://dammkas-pbi.github.io/dammkas-repo/case-studies/retail-rent-benchmark/">
+  <link rel="alternate" hreflang="pl" href="https://dammkas-pbi.github.io/dammkas-repo/case-studies/retail-rent-benchmark/pl.html">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#edede9">
+  <meta name="description" content="Stawka 138,61 zł za m² wygląda atrakcyjnie na tle innych warszawskich lokali. Czy sklep zarobi wystarczająco dużo, żeby pokryć miesięczny czynsz?">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Niższa stawka za m², a wyższy czynsz?">
+  <meta property="og:description" content="Decyzja o najmie lokalu w sieci MetroFresh. Analiza na danych syntetycznych.">
+  <meta property="og:image" content="https://dammkas-pbi.github.io/dammkas-repo/retail-rent-benchmark/docs/screenshots/07_miesiecznie.png">
+  <title>Retail Rent Benchmark · Damian Kasperski</title>
+  <style>
+:root {
+  color-scheme: light;
+  --page: #edede9;
+  --paper: #fbfaf6;
+  --ink: #181b14;
+  --muted: #4d5047;
+  --stroke: #d9d9d0;
+  --card: #f3f2ed;
+  --sage: #dadfd3;
+  --lime: #e5f965;
+  --focus: #3b5707;
+  --radius: 1.35rem;
+  --pad: clamp(.75rem, 2.6vw, 2.35rem);
+  --gutter: clamp(.25rem, 2.15vw, 1.85rem);
+  font-family: Aptos, "Segoe UI", system-ui, sans-serif;
+  line-height: 1.5;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--ink); }
+h1, h2, p, figure, dl, dd { margin: 0; }
+a { color: inherit; text-underline-offset: .22em; }
+a:hover { text-decoration-thickness: 2px; }
+img { display: block; inline-size: 100%; block-size: auto; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 4px; }
+::selection { background: var(--lime); color: var(--ink); }
+.skip-link {
+  position: fixed;
+  inset: .6rem auto auto .6rem;
+  z-index: 1;
+  padding: .7rem 1rem;
+  border-radius: 2rem;
+  background: var(--lime);
+  transform: translateY(-180%);
+}
+.skip-link:focus { transform: none; }
+.site {
+  inline-size: min(85rem, calc(100% - 2 * clamp(.5rem, 2vw, 1.75rem)));
+  margin: clamp(.5rem, 2vw, 1.75rem) auto;
+  padding-inline: var(--pad);
+  border: 1px solid #e1e0da;
+  border-radius: clamp(1rem, 2vw, 1.85rem);
+  background: var(--paper);
+}
+.site-header, .site-footer, .navigation, .resource-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.site-header, .site-footer { justify-content: space-between; gap: .55rem 1rem; }
+.site-header { min-block-size: 4.75rem; padding-block: .6rem; }
+.brand {
+  display: inline-flex;
+  gap: .65rem;
+  align-items: center;
+  min-block-size: 2.75rem;
+  font-weight: 750;
+  text-decoration: none;
+  letter-spacing: -.015em;
+}
+.brand-mark {
+  display: grid;
+  place-items: center;
+  inline-size: 2.35rem;
+  aspect-ratio: 1;
+  border-radius: .7rem;
+  background: var(--ink);
+  color: var(--paper);
+  font-size: .85rem;
+  letter-spacing: -.065em;
+}
+.navigation { gap: .35rem; }
+.pill {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: .55rem;
+  min-block-size: 2.75rem;
+  padding: .48rem .95rem;
+  border: 1px solid transparent;
+  border-radius: 10rem;
+  background: var(--card);
+  color: var(--ink);
+  text-decoration: none;
+  font-size: .9rem;
+  font-weight: 690;
+  line-height: 1.25;
+}
+.outlined { border-color: #b7bbb0; background: transparent; }
+.pill:hover { background: #e8e8df; border-color: #888d7e; }
+.primary { background: var(--lime); }
+.primary:hover { background: #d8ed51; border-color: #829023; }
+.case-hero {
+  display: grid;
+  grid-template-columns: minmax(0, .86fr) minmax(0, 1.14fr);
+  gap: .85rem;
+}
+.hero-copy, .report-figure, .resources, .decision-result { border-radius: var(--radius); }
+.hero-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  justify-content: center;
+  padding: clamp(1.35rem, 3.15vw, 3rem);
+  background: #e4e9dc;
+}
+.project-name { font-size: .92rem; font-weight: 690; color: #3c493d; }
+h1, h2 {
+  font-family: system-ui, sans-serif;
+  font-weight: 760;
+  line-height: 1.03;
+  letter-spacing: -.056em;
+  overflow-wrap: break-word;
+}
+h1 { margin-block: .8rem 1rem; font-size: clamp(2.4rem, 3.95vw, 3.9rem); }
+.lede, .section-copy p, .resources p, dd { font-size: clamp(1rem, 1.28vw, 1.11rem); }
+.lede { max-inline-size: 44ch; color: #3e453c; }
+.hero-copy .primary { margin-block-start: 1.45rem; }
+.report-figure {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: .8rem;
+  min-inline-size: 0;
+  padding: clamp(.85rem, 2vw, 1.85rem);
+  background: #d2dacf;
+}
+.image-link {
+  display: block;
+  overflow: hidden;
+  border: 1px solid #c1c9bd;
+  border-radius: .47rem;
+  box-shadow: 0 .45rem 1.2rem #223d2919;
+}
+.image-link:hover { border-color: #717e6e; }
+figcaption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .25rem .6rem;
+  font-size: .9rem;
+  font-weight: 680;
+}
+figcaption a { font-size: .82rem; font-weight: 580; }
+.section {
+  display: grid;
+  grid-template-columns: minmax(0, .84fr) minmax(0, 1.16fr);
+  gap: clamp(1.4rem, 4.5vw, 4.5rem);
+  align-items: start;
+  margin-inline: var(--gutter);
+  padding-block: clamp(2.75rem, 5.3vw, 5rem);
+}
+.section + .section { border-block-start: 1px solid var(--stroke); }
+h2 { font-size: clamp(2.05rem, 3.6vw, 3.8rem); }
+.section-copy p, .resources p, dd { color: var(--muted); line-height: 1.58; }
+.section-copy p { margin-block-start: .95rem; max-inline-size: 58ch; }
+strong { color: var(--ink); }
+.decision { align-items: center; }
+.decision-result {
+  padding: clamp(1.4rem, 3vw, 2.85rem);
+  background: #25352e;
+  color: var(--paper);
+}
+.decision-result p:first-child { font-size: .96rem; font-weight: 660; }
+.decision-result strong {
+  display: block;
+  margin-block: .4rem .8rem;
+  color: var(--lime);
+  font-size: clamp(3.2rem, 6.4vw, 6.1rem);
+  font-weight: 730;
+  letter-spacing: -.066em;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.decision-result strong span { font-size: .35em; letter-spacing: -.01em; }
+.decision-result p:last-child { color: #e0e7dc; max-inline-size: 56ch; }
+.table-wrap { min-inline-size: 0; }
+table { inline-size: 100%; border-collapse: collapse; }
+caption {
+  text-align: start;
+  font-size: 1.04rem;
+  font-weight: 720;
+  padding-block-end: .75rem;
+}
+th, td { padding: .8rem .35rem; vertical-align: middle; text-align: start; }
+th:first-child, td:first-child { padding-inline-start: 0; }
+th:last-child, td:last-child { padding-inline-end: 0; }
+thead {
+  border-block: 1px solid var(--stroke);
+  color: var(--muted);
+  font-size: .83rem;
+  font-weight: 650;
+}
+thead th { vertical-align: bottom; }
+th small { display: block; color: var(--muted); font-weight: 450; font-size: .81rem; }
+tbody small { margin-block-start: .14rem; }
+tbody tr { border-block-end: 1px solid var(--stroke); }
+tbody .num { font-variant-numeric: tabular-nums; }
+tbody td:last-child { font-weight: 730; }
+.num { text-align: end; }
+.series { display: flex; align-items: baseline; gap: .4rem; }
+.series::before {
+  content: "";
+  flex: none;
+  display: inline-block;
+  inline-size: .56rem;
+  block-size: .56rem;
+  border-radius: .14rem;
+}
+.open::before { background: #14245a; }
+.similar::before { background: #439672; }
+.listing::before { background: #2a8099; }
+.project::before { background: #b45309; }
+.walkthrough { padding-inline-start: 1rem; border-inline-start: 3px solid #87a180; }
+.count { padding-inline-start: 1rem; }
+.sample {
+  display: grid;
+  grid-template-columns: 2ch minmax(1.2rem, 8rem);
+  align-items: center;
+  gap: .65rem;
+  font-variant-numeric: tabular-nums;
+}
+.sample i { display: block; height: .55rem; background: var(--sage); border-radius: .35rem; }
+.sample i::before { content: ""; display: block; width: var(--share); height: 100%; background: #425f49; border-radius: inherit; }
+.method { display: block; }
+.method-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr);
+  align-items: center;
+  gap: clamp(1.5rem, 4vw, 4rem);
+  margin-block-start: clamp(1.45rem, 3vw, 2.6rem);
+}
+.method-figure { background: #e7e9e1; }
+.choices dt {
+  font-size: clamp(1.1rem, 1.6vw, 1.35rem);
+  font-weight: 730;
+  letter-spacing: -.023em;
+}
+.choices dd { margin-block-start: .22rem; }
+.choices dd + dt { margin-block-start: 1.18rem; }
+.resources { background: var(--card); padding: clamp(1.4rem, 3.3vw, 3.15rem); }
+.resources p { max-inline-size: 68ch; margin-block: .82rem 1.25rem; }
+.resource-links { gap: .5rem; }
+.site-footer { padding-block: 1.3rem; font-size: .93rem; font-weight: 620; }
+.site-footer a { display: inline-flex; align-items: center; min-height: 2.75rem; }
+
+@media (max-width: 57rem) {
+  .case-hero { grid-template-columns: 1fr; }
+  .hero-copy { padding: clamp(1.35rem, 5vw, 2.5rem); }
+  h1 { max-inline-size: 19ch; }
+  .lede { max-inline-size: 60ch; }
+  .hero-figure { padding: clamp(.8rem, 2.8vw, 1.5rem); }
+}
+@media (max-width: 44rem) {
+  .section, .method-grid { grid-template-columns: 1fr; }
+  .site-header { padding-block: .65rem 1rem; }
+  .section { padding-block: 2.35rem; }
+  .method-figure { order: 0; }
+  .decision-result { padding: 1.35rem; }
+  .sample { grid-template-columns: 2ch minmax(.8rem, 4.5rem); gap: .35rem; }
+}
+@media (max-width: 27rem) {
+  .navigation { gap: .2rem; }
+  .navigation .pill { font-size: .81rem; padding-inline: .62rem; }
+  .num { min-inline-size: 3ch; }
+  .sample { grid-template-columns: 2ch 2.8rem; }
+  .count { padding-inline-start: .3rem; }
+}
+@media print {
+  .site { inline-size: 100%; margin: 0; border: 0; }
+  .site-header nav, .site-footer, .skip-link, .primary { display: none; }
+  .section, .case-hero, .method-grid { display: block; }
+  .section { padding-block: 1rem; }
+  .decision-result { color: var(--ink); background: white; }
+  .decision-result strong, .decision-result p:last-child { color: var(--ink); }
+  figure, table { break-inside: avoid; }
+}
+
+.hero-links .primary {margin:0}
+[hidden] {display:none!important}
+.film-video {max-width:100%}
+.navigation .lang {background:var(--ink);color:var(--lime)}
+.hero-copy h1 {text-wrap:balance}
+.section,.film {scroll-margin-top:.6rem}
+.film + .section,.portfolio {border-top:1px solid var(--stroke)}
+.portfolio h2 {max-width:22ch;text-wrap:balance}
+.portfolio p {max-width:74ch;margin:1rem 0;color:var(--muted)}
+.table-scroll {max-height:26rem;overflow:auto;overscroll-behavior-x:contain;border:1px solid var(--stroke);border-radius:.7rem;background:white}
+.table-scroll table {font-size:.96rem;font-variant-numeric:tabular-nums;white-space:nowrap}
+.table-scroll :is(th,td) {text-align:right;padding:.65rem .85rem}
+.table-scroll tr>:first-child,.table-scroll tr>:nth-child(2) {text-align:left}
+.table-scroll tr>:first-child {position:sticky;left:0;background:white;box-shadow:1px 0 var(--stroke)}
+.table-scroll thead tr th {position:sticky;top:0;background:#e4e9dc;z-index:1}
+.table-scroll thead tr th:first-child {background:#e4e9dc;z-index:2}
+.table-scroll .focus>* {font-weight:780}
+.good {color:#11643f}
+.bad {color:#a1272b}
+.portfolio button {cursor:pointer;font-family:inherit;border-color:#bac1b2}
+.toolbar {display:flex;flex-wrap:wrap;gap:.8rem;align-items:center;margin-block:1.2rem}
+.toolbar output {font-weight:700}
+.num {white-space:nowrap}
+@media(max-width:35rem){.table-scroll table{font-size:.87rem}.table-scroll :is(th,td){padding:.55rem}.navigation{gap:.15rem}.navigation .pill{padding-inline:.52rem}.site-header{position:relative}.navigation .lang{position:absolute;inset:.65rem 0 auto auto}.navigation .pill{padding-inline:.43rem}.navigation{gap:.22rem}.table-wrap th,.table-wrap td {font-size:.9rem}.hero-copy{padding:1.15rem}.hero-links .pill{font-size:.84rem;padding-inline:.74rem}}
+
+@media(max-width:48rem) {
+.table-scroll {max-height:30rem}
+.table-scroll table,.table-scroll tbody {display:block}
+.table-scroll thead {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.table-scroll tbody tr:not([hidden]) {display:grid;grid-template-columns:repeat(6,1fr);padding:.75rem;row-gap:.43rem}
+.table-scroll tbody tr>:is(th,td) {position:static;box-shadow:none;padding:0;grid-column:span 3;text-align:left;font-size:.95rem;font-weight:650}
+.table-scroll tbody tr td:nth-child(2) {text-align:right}
+.table-scroll tbody tr td:nth-child(3),.table-scroll tbody tr td:nth-child(4) {font-size:.84rem;color:var(--muted);font-weight:450}
+.table-scroll tbody tr td:nth-child(4) {text-align:right}
+.table-scroll tbody tr td:nth-child(n+5) {grid-column:span 2;font-size:clamp(.8rem,3.8vw,1.05rem)}
+.table-scroll tbody tr td:nth-child(6) {text-align:center}
+.table-scroll tbody tr td:nth-child(7) {text-align:right}
+.table-scroll td:nth-child(n+5)::before {display:block;font-size:.82rem;color:var(--muted);font-weight:500}
+.table-scroll td:nth-child(3)::after {content:" m²"}
+.table-scroll td:nth-child(3)::before {content:"Metraż "}
+.table-scroll td:nth-child(4)::before {content:"Sklepy "}
+.table-scroll td:nth-child(5)::before {content:"Stawka "}
+.table-scroll td:nth-child(6)::before {content:"Czynsz "}
+.table-scroll td:nth-child(7)::before {content:"Miesięcznie "}
+.table-scroll td:nth-child(7)::after {content:" zł";font-size:.8rem}
+}</style>
+<link rel="stylesheet" href="../film.css"><script defer src="../film.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Przejdź do analizy</a>
+  <div class="site">
+    <header class="site-header">
+      <a class="brand" href="../../index.html"><span class="brand-mark" aria-hidden="true">DK</span> Damian Kasperski</a>
+      <nav class="navigation" aria-label="Nawigacja główna">
+        <a class="pill" href="../../index.html#business-cases">Analizy</a>
+        <a class="pill" href="../../index.html#reports">Raporty</a>
+        <a class="pill" href="../../index.html#about">O mnie</a>
+        <a class="pill outlined" href="https://www.linkedin.com/in/damian-kasperski-2b4ba0177/">LinkedIn <span aria-hidden="true">↗</span></a>
+      <a class="pill lang" aria-label="English" hreflang="en" href="index.html" lang="en">EN</a></nav>
+    </header>
+
+
+<main id="main">
+<header class="case-hero"><div class="hero-copy"><p class="project-name">MetroFresh · Retail Rent Benchmark</p>
+<h1>Niższa stawka za m², a wyższy czynsz?</h1><p class="lede">Stawka 138,61 zł za m² wygląda atrakcyjnie na tle innych warszawskich lokali. Czy sklep zarobi wystarczająco dużo, żeby pokryć miesięczny czynsz?</p>
+<div class="hero-links"><a class="pill primary" href="https://app.powerbi.com/view?r=eyJrIjoiMjUxMWU1YTQtZTQ5My00NDZhLTliMzAtMWY2N2UwMDc5MjBhIiwidCI6Ijk4ZWY0ZDJhLTNkMjItNDkxMy05MjJlLWY3NTQwYTc5YjNkYSJ9" target="_blank" rel="noopener">Otwórz raport ↗</a><a class="pill outlined watch" href="#film">▶ Zobacz film · 56 s</a></div></div>
+<figure class="report-figure hero-figure"><a class="image-link" href="../../retail-rent-benchmark/docs/screenshots/07_miesiecznie.png"><img width="3840" height="2160" alt="Stawka lokalu 5,5% poniżej średniej i czynsz miesięczny 18,4% powyżej średniej" src="../../retail-rent-benchmark/docs/screenshots/07_miesiecznie.png" loading="eager"></a><figcaption>Warszawa · 32 sklepy · 10 km <a href="../../retail-rent-benchmark/docs/screenshots/07_miesiecznie.png">Powiększ ↗</a></figcaption></figure></header>
+<section class="section decision" id="decision"><div class="section-copy">
+<h2>Czy podpisałbym umowę?</h2>
+<p>Kontynuowałbym negocjacje. Stawka z wniosku jest <strong>o 5,5% niższa</strong> od lokalnej średniej 146,65 zł/m². Przy tym samym metrażu 132,85 m² daje to czynsz o 1 068 zł niższy miesięcznie.</p>
+<p>Sklepy w okolicy mają średnio 107,70 m². Przed podpisaniem umowy poprosiłbym zespół ekspansji o prognozę dodatkowej marży z <strong>25,15 m²</strong> i porównał ją z różnicą w czynszu.</p></div>
+<aside class="decision-result"><p>Czynsz przy rzeczywistych metrażach · +18,4%</p><strong>+2 857 <span>zł</span></strong><p>18 414 zł za analizowany lokal wobec średnio 15 557 zł w tej samej grupie 32 sklepów. To miesięczna różnica w budżecie w scenariuszu demonstracyjnym.</p></aside></section>
+<section class="film" id="film" aria-labelledby="film-title">
+        <div class="film-inner" data-film="rent">
+          <div class="film-bar">
+            <div>
+              <h2 id="film-title">Od stawki do miesięcznego kosztu</h2>
+              <p>Retail Rent Benchmark · 56 sekund · Lektor angielski</p>
+            </div>
+            <div class="captions" role="group" aria-label="Napisy" hidden>
+              <span>Napisy</span>
+              <button type="button" aria-pressed="true" data-lang="">Wył.</button>
+              <button type="button" aria-pressed="false" aria-label="English" data-lang="en">EN</button>
+              <button type="button" aria-pressed="false" aria-label="Polski" lang="pl" data-lang="pl">PL</button>
+            </div>
+          </div>
+          <video id="walkthrough" controls playsinline preload="none" width="1920" height="1080" aria-labelledby="film-title"
+            poster="../../retail-rent-benchmark/video/cover.jpg">
+            <source src="../../retail-rent-benchmark/video/retail-rent-benchmark.mp4" type="video/mp4">
+            <track kind="subtitles" src="../../retail-rent-benchmark/video/en.vtt" srclang="en" label="English">
+            <track kind="subtitles" src="../../retail-rent-benchmark/video/pl.vtt" srclang="pl" label="Polski">
+            <a href="../../retail-rent-benchmark/video/retail-rent-benchmark.mp4">Otwórz film MP4</a>
+          </video>
+          <div class="film-caption" aria-hidden="true"></div>
+          <p class="film-note">
+            <span>Dane syntetyczne · Film zawiera animacje wybranych interakcji.</span>
+            <a href="#decision">Wróć do decyzji <span aria-hidden="true">↑</span></a>
+          </p>
+        </div>
+      </section>
+<section class="section evidence" id="evidence"><div class="section-copy" id="radius">
+<h2>Które stawki przyjąć do negocjacji?</h2>
+<p>W promieniu 1 km jest tylko jedna umowa. Przy 5 km średnia dla 22 sklepów wynosi 146,21 zł/m². Po rozszerzeniu do 10 km dochodzi 10 sklepów, a średnia zmienia się nieznacznie. Do oceny lokalnej ceny wybrałbym szerszą próbę.</p>
+<p>Na tle podobnych sklepów w Polsce stawka jest <strong>o 10,1% wyższa</strong>. Zapytałbym, czy ruch pieszy lub ekspozycja uzasadniają tę różnicę. Oferty pokazują oczekiwania właścicieli, a projekty obejmują różne etapy uzgodnień. Trzy sklepy z okolicy znalazły się też w rankingu krajowym.</p></div>
+<div class="table-wrap"><table><caption>Stawka 138,61 zł/m² na tle każdej grupy</caption><thead><tr><th>Grupa</th><th class="num">N</th><th class="num">Średnia<small>PLN/m²</small></th><th class="num">Odchylenie</th></tr></thead><tbody><tr><th scope="row">Sklepy w okolicy</th><td class="num">32</td><td class="num">146,65</td><td class="num good">-5,5%</td></tr><tr><th scope="row">Podobne sklepy w Polsce</th><td class="num">25</td><td class="num">125,85</td><td class="num bad">+10,1%</td></tr><tr><th scope="row">Oferty najmu</th><td class="num">30</td><td class="num">155,27</td><td class="num good">-10,7%</td></tr><tr><th scope="row">Zatwierdzone projekty</th><td class="num">24</td><td class="num">148,86</td><td class="num good">-6,9%</td></tr></tbody></table></div></section>
+<section class="section method" id="method"><h2>Od średniej do pojedynczej umowy</h2>
+<div class="method-grid"><figure class="report-figure method-figure"><a class="image-link" href="../../retail-rent-benchmark/docs/screenshots/03_benchmark_open_stores.png"><img width="3840" height="2160" alt="Histogram, mapa i porównanie sklepów w okolicy" src="../../retail-rent-benchmark/docs/screenshots/03_benchmark_open_stores.png" loading="lazy"></a><figcaption>Sklepy w okolicy · Stawka za m² <a href="../../retail-rent-benchmark/docs/screenshots/03_benchmark_open_stores.png">Powiększ ↗</a></figcaption></figure>
+<dl class="choices"><dt>01 · Wybierz LOC-10002</dt><dd>W stopce raportu wybierz <strong>PL</strong>. Kliknij <strong>Porównaj czynsze</strong> i zostaw umowy indeksowane w promieniu 10 km. Przełącz widok na Miesięcznie. Trzy górne karty zachowują stały metraż, a tabela zmienia jednostkę.</dd>
+<dt>02 · Zaznacz pierwszy słupek</dt><dd>Wróć do stawki za m² i otwórz Sklepy w okolicy. Pierwszy słupek obejmuje dziewięć sklepów. Zaznacz go i przejdź do szczegółów, żeby sprawdzić warunki najmu.</dd>
+<dt>03 · Sprawdź podstawę procentu</dt><dd>Lokal jest o 5,5% tańszy od średniej. Średnia jest o 5,8% wyższa od stawki lokalu. Podstawa zmienia się ze 146,65 zł na 138,61 zł.</dd></dl></div></section>
+<section class="section method portfolio" id="sites"><h2>Kiedy porównania prowadzą do różnych wniosków?</h2>
+<p>W 20 z 60 lokalizacji stawka i miesięczny czynsz są po przeciwnych stronach odpowiednich średnich. W sześciu przypadkach niższej stawce towarzyszy wyższy czynsz, w czternastu jest odwrotnie. Każdy wiersz uwzględnia umowy indeksowane do 10 km i rzeczywiste metraże.</p>
+<div class="toolbar"><button class="pill" hidden id="switch" aria-controls="comparison"></button><output aria-live="polite"></output></div>
+<div class="table-scroll" role="region" aria-label="Porównania lokali" tabindex="0"><table id="comparison"><thead><tr><th scope="col">Lokal</th><th scope="col">Miasto</th><th scope="col">Metraż (m²)</th><th scope="col">Sklepy</th><th scope="col">Stawka a średnia</th><th scope="col">Czynsz a średnia</th><th scope="col">Różnica (zł/mies.)</th></tr></thead><tbody>
+<tr  data-flip="0"><th scope="row">LOC-10001</th><td>Warszawa</td><td>92,19</td><td>30</td><td class="bad">+17,8%</td><td class="bad">+1,9%</td><td class="bad">+306,89</td></tr>
+<tr class="focus" data-flip="1"><th scope="row">LOC-10002</th><td>Warszawa</td><td>132,85</td><td>32</td><td class="good">-5,5%</td><td class="bad">+18,4%</td><td class="bad">+2 857,15</td></tr>
+<tr  data-flip="0"><th scope="row">LOC-10003</th><td>Warszawa</td><td>85,08</td><td>29</td><td class="good">-8,9%</td><td class="good">-26,9%</td><td class="good">-4 278,95</td></tr>
+<tr  data-flip="0"><th scope="row">LOC-10004</th><td>Warszawa</td><td>136,71</td><td>32</td><td class="bad">+4,5%</td><td class="bad">+34,7%</td><td class="bad">+5 399,09</td></tr>
+<tr  data-flip="0"><th scope="row">LOC-10005</th><td>Warszawa</td><td>73,78</td><td>31</td><td class="good">-13,9%</td><td class="good">-40,5%</td><td class="good">-6 353,11</td></tr>
+<tr  data-flip="0"><th scope="row">LOC-10006</th><td>Warszawa</td><td>124,02</td><td>31</td><td class="bad">+4,7%</td><td class="bad">+23,5%</td><td class="bad">+3 644,03</td></tr>
+<tr  data-flip="1"><th scope="row">LOC-10007</th><td>Warszawa</td><td>88,27</td><td>32</td><td class="bad">+4,2%</td><td class="good">-13,3%</td><td class="good">-2 071,30</td></tr>
+<tr  data-flip="0"><th scope="row">LOC-10008</th><td>Warszawa</td><td>97,23</td><td>32</td><td class="bad">+27,4%</td><td class="bad">+16,8%</td><td class="bad">+2 606,35</td></tr>
+<tr  data-flip="1"><th scope="row">LOC-10009</th><td>Warszawa</td><td>75,09</td><td>32</td><td class="bad">+13,7%</td><td class="good">-19,5%</td><td class="good">-3 038,19</td></tr>
+<tr  data-flip="0"><th scope="row">LOC-10010</th><td>Warszawa</td><td>82,47</td><td>30</td><td class="good">-21,2%</td><td class="good">-38,4%</td><td class="good">-6 041,53</td></tr>
+<tr  data-flip="0"><th scope="row">LOC-10011</th><td>Kraków</td><td>108,80</td><td>22</td><td class="bad">+33,3%</td><td class="bad">+37,0%</td><td class="bad">+4 809,06</td></tr>
+<tr  data-flip="0"><th scope="row">LOC-10012</th><td>Kraków</td><td>78,65</td><td>22</td><td class="good">-9,5%</td><td class="good">-32,8%</td><td class="good">-4 265,96</td></tr>
+<tr  data-flip="1"><th scope="row">LOC-10013</th><td>Kraków</td><td>77,06</td><td>22</td><td class="bad">+18,8%</td><td class="good">-13,5%</td><td class="good">-1 757,85</td></tr>
+<tr  data-flip="0"><th scope="row">LOC-10014</th><td>Kraków</td><td>100,79</td><td>22</td><td class="good">-6,9%</td><td class="good">-11,4%</td><td class="good">-1 485,47</td></tr>
+<tr  data-flip="0"><th scope="row">LOC-10015</th><td>Kraków</td><td>104,25</td><td>22</td><td class="good">-25,3%</td><td class="good">-26,5%</td><td class="good">-3 439,82</td></tr>
+<tr  data-flip="0"><th scope="row">LOC-10016</th><td>Kraków</td><td>117,89</td><td>22</td><td class="good">-19,6%</td><td class="good">-10,5%</td><td class="good">-1 361,94</td></tr>
+<tr  data-flip="0"><th scope="row">LOC-10017</th><td>Kraków</td><td>125,60</td><td>22</td><td class="bad">+11,1%</td><td class="bad">+31,8%</td><td class="bad">+4 130,85</td></tr>
+<tr  data-flip="1"><th scope="row">LOC-10018</th><td>Wrocław</td><td>81,27</td><td>17</td><td class="bad">+10,7%</td><td class="good">-15,9%</td><td class="good">-1 968,24</td></tr>
+<tr  data-flip="0"><th scope="row">LOC-10019</th><td>Wrocław</td><td>122,90</td><td>17</td><td class="bad">+29,2%</td><td class="bad">+48,4%</td><td class="bad">+5 996,74</td></tr>
+<tr  data-flip="0"><th scope="row">LOC-10020</th><td>Wrocław</td><td>133,69</td><td>16</td><td class="good">-28,5%</td><td class="good">-12,1%</td><td class="good">-1 549,99</td></tr>
+<tr  data-flip="1"><th scope="row">LOC-10021</th><td>Wrocław</td><td>80,88</td><td>17</td><td class="bad">+2,2%</td><td class="good">-23,9%</td><td class="good">-3 102,01</td></tr>
+<tr  data-flip="0"><th scope="row">LOC-10022</th><td>Wrocław</td><td>111,54</td><td>16</td><td class="good">-8,4%</td><td class="good">-6,0%</td><td class="good">-771,05</td></tr>
+<tr  data-flip="0"><th scope="row">LOC-10023</th><td>Wrocław</td><td>80,01</td><td>18</td><td class="good">-8,0%</td><td class="good">-31,5%</td><td class="good">-4 070,06</td></tr>
+<tr  data-flip="1"><th scope="row">LOC-10024</th><td>Gdańsk</td><td>88,86</td><td>19</td><td class="bad">+2,9%</td><td class="good">-17,6%</td><td class="good">-2 228,92</td></tr>
+<tr  data-flip="0"><th scope="row">LOC-10025</th><td>Gdańsk</td><td>111,08</td><td>19</td><td class="bad">+9,2%</td><td class="bad">+9,2%</td><td class="bad">+1 168,37</td></tr>
+<tr  data-flip="1"><th scope="row">LOC-10026</th><td>Gdańsk</td><td>90,51</td><td>19</td><td class="bad">+10,4%</td><td class="good">-10,0%</td><td class="good">-1 269,00</td></tr>
+<tr  data-flip="0"><th scope="row">LOC-10027</th><td>Gdańsk</td><td>123,94</td><td>18</td><td class="bad">+5,3%</td><td class="bad">+18,0%</td><td class="bad">+2 282,93</td></tr>
+<tr  data-flip="1"><th scope="row">LOC-10028</th><td>Gdańsk</td><td>93,46</td><td>18</td><td class="bad">+1,3%</td><td class="good">-14,4%</td><td class="good">-1 831,39</td></tr>
+<tr  data-flip="0"><th scope="row">LOC-10029</th><td>Gdańsk</td><td>106,95</td><td>19</td><td class="good">-7,0%</td><td class="good">-10,4%</td><td class="good">-1 316,07</td></tr>
+<tr  data-flip="0"><th scope="row">LOC-10030</th><td>Poznań</td><td>96,37</td><td>19</td><td class="good">-11,0%</td><td class="good">-19,7%</td><td class="good">-2 261,65</td></tr>
+<tr  data-flip="0"><th scope="row">LOC-10031</th><td>Poznań</td><td>133,80</td><td>19</td><td class="bad">+12,7%</td><td class="bad">+41,3%</td><td class="bad">+4 742,73</td></tr>
+<tr  data-flip="1"><th scope="row">LOC-10032</th><td>Poznań</td><td>117,60</td><td>18</td><td class="good">-0,4%</td><td class="bad">+9,4%</td><td class="bad">+1 086,76</td></tr>
+<tr  data-flip="1"><th scope="row">LOC-10033</th><td>Poznań</td><td>74,70</td><td>17</td><td class="bad">+6,4%</td><td class="good">-24,6%</td><td class="good">-2 858,72</td></tr>
+<tr  data-flip="0"><th scope="row">LOC-10034</th><td>Poznań</td><td>126,27</td><td>18</td><td class="bad">+24,3%</td><td class="bad">+49,2%</td><td class="bad">+5 651,11</td></tr>
+<tr  data-flip="1"><th scope="row">LOC-10035</th><td>Poznań</td><td>72,95</td><td>19</td><td class="bad">+5,3%</td><td class="good">-28,0%</td><td class="good">-3 222,83</td></tr>
+<tr  data-flip="1"><th scope="row">LOC-10036</th><td>Katowice</td><td>139,17</td><td>16</td><td class="good">-21,6%</td><td class="bad">+2,8%</td><td class="bad">+315,30</td></tr>
+<tr  data-flip="0"><th scope="row">LOC-10037</th><td>Katowice</td><td>83,29</td><td>16</td><td class="good">-8,8%</td><td class="good">-28,4%</td><td class="good">-3 161,09</td></tr>
+<tr  data-flip="0"><th scope="row">LOC-10038</th><td>Katowice</td><td>75,02</td><td>16</td><td class="good">-12,0%</td><td class="good">-37,8%</td><td class="good">-4 198,86</td></tr>
+<tr  data-flip="0"><th scope="row">LOC-10039</th><td>Katowice</td><td>89,90</td><td>15</td><td class="good">-20,6%</td><td class="good">-31,5%</td><td class="good">-3 457,69</td></tr>
+<tr  data-flip="1"><th scope="row">LOC-10040</th><td>Katowice</td><td>132,29</td><td>16</td><td class="good">-0,1%</td><td class="bad">+24,5%</td><td class="bad">+2 725,58</td></tr>
+<tr  data-flip="0"><th scope="row">LOC-10041</th><td>Łódź</td><td>100,51</td><td>16</td><td class="bad">+7,2%</td><td class="bad">+7,1%</td><td class="bad">+674,42</td></tr>
+<tr  data-flip="0"><th scope="row">LOC-10042</th><td>Łódź</td><td>110,19</td><td>14</td><td class="good">-11,2%</td><td class="good">-2,1%</td><td class="good">-199,38</td></tr>
+<tr  data-flip="0"><th scope="row">LOC-10043</th><td>Łódź</td><td>78,13</td><td>16</td><td class="good">-0,8%</td><td class="good">-23,0%</td><td class="good">-2 187,02</td></tr>
+<tr  data-flip="0"><th scope="row">LOC-10044</th><td>Łódź</td><td>127,86</td><td>16</td><td class="bad">+15,4%</td><td class="bad">+46,6%</td><td class="bad">+4 436,26</td></tr>
+<tr  data-flip="1"><th scope="row">LOC-10045</th><td>Łódź</td><td>128,85</td><td>16</td><td class="good">-10,1%</td><td class="bad">+15,2%</td><td class="bad">+1 441,56</td></tr>
+<tr  data-flip="0"><th scope="row">LOC-10046</th><td>Szczecin</td><td>121,85</td><td>16</td><td class="bad">+12,8%</td><td class="bad">+17,2%</td><td class="bad">+1 937,92</td></tr>
+<tr  data-flip="0"><th scope="row">LOC-10047</th><td>Szczecin</td><td>91,08</td><td>16</td><td class="good">-16,6%</td><td class="good">-35,3%</td><td class="good">-3 979,40</td></tr>
+<tr  data-flip="1"><th scope="row">LOC-10048</th><td>Szczecin</td><td>74,68</td><td>16</td><td class="bad">+18,0%</td><td class="good">-24,9%</td><td class="good">-2 807,09</td></tr>
+<tr  data-flip="0"><th scope="row">LOC-10049</th><td>Szczecin</td><td>131,38</td><td>16</td><td class="good">-14,9%</td><td class="good">-4,7%</td><td class="good">-529,25</td></tr>
+<tr  data-flip="0"><th scope="row">LOC-10050</th><td>Lublin</td><td>113,50</td><td>16</td><td class="bad">+12,2%</td><td class="bad">+33,9%</td><td class="bad">+2 947,31</td></tr>
+<tr  data-flip="1"><th scope="row">LOC-10051</th><td>Lublin</td><td>79,54</td><td>15</td><td class="bad">+0,7%</td><td class="good">-16,3%</td><td class="good">-1 411,49</td></tr>
+<tr  data-flip="0"><th scope="row">LOC-10052</th><td>Lublin</td><td>110,86</td><td>13</td><td class="bad">+35,5%</td><td class="bad">+49,7%</td><td class="bad">+4 606,02</td></tr>
+<tr  data-flip="0"><th scope="row">LOC-10053</th><td>Bydgoszcz</td><td>100,73</td><td>16</td><td class="good">-8,0%</td><td class="good">-11,8%</td><td class="good">-1 176,40</td></tr>
+<tr  data-flip="1"><th scope="row">LOC-10054</th><td>Bydgoszcz</td><td>111,97</td><td>16</td><td class="good">-0,5%</td><td class="bad">+6,1%</td><td class="bad">+603,42</td></tr>
+<tr  data-flip="0"><th scope="row">LOC-10055</th><td>Bydgoszcz</td><td>118,18</td><td>16</td><td class="good">-11,7%</td><td class="good">-0,7%</td><td class="good">-70,40</td></tr>
+<tr  data-flip="1"><th scope="row">LOC-10056</th><td>Białystok</td><td>74,71</td><td>12</td><td class="bad">+11,6%</td><td class="good">-21,8%</td><td class="good">-2 169,11</td></tr>
+<tr  data-flip="0"><th scope="row">LOC-10057</th><td>Białystok</td><td>77,60</td><td>16</td><td class="good">-24,9%</td><td class="good">-44,1%</td><td class="good">-4 220,49</td></tr>
+<tr  data-flip="0"><th scope="row">LOC-10058</th><td>Białystok</td><td>122,96</td><td>16</td><td class="bad">+2,8%</td><td class="bad">+21,1%</td><td class="bad">+2 021,66</td></tr>
+<tr  data-flip="1"><th scope="row">LOC-10059</th><td>Rzeszów</td><td>86,68</td><td>16</td><td class="bad">+15,1%</td><td class="good">-16,1%</td><td class="good">-1 668,96</td></tr>
+<tr  data-flip="0"><th scope="row">LOC-10060</th><td>Rzeszów</td><td>86,45</td><td>16</td><td class="good">-20,5%</td><td class="good">-42,2%</td><td class="good">-4 361,53</td></tr>
+</tbody></table></div></section>
+<section class="resources" id="resources"><h2>Jak zweryfikowałem wyniki</h2>
+<p>Sprawdziłem dziewięć miar dla 1 920 kombinacji filtrów na podstawie syntetycznych danych wejściowych. Wszystkie 17 280 porównań przeszło test. Przeliczyłem też odległości i zweryfikowałem 1 500 pozycji rankingu podobieństwa. Dane syntetyczne przedstawiają stan na 1 listopada 2026 r. To porównanie scenariuszy. Faktyczne oszczędności zależałyby od uzgodnionych warunków umowy.</p>
+<div class="resource-links"><a class="pill primary" href="https://app.powerbi.com/view?r=eyJrIjoiMjUxMWU1YTQtZTQ5My00NDZhLTliMzAtMWY2N2UwMDc5MjBhIiwidCI6Ijk4ZWY0ZDJhLTNkMjItNDkxMy05MjJlLWY3NTQwYTc5YjNkYSJ9" target="_blank" rel="noopener">Otwórz raport ↗</a><a class="pill outlined" href="https://github.com/dammkas-pbi/dammkas-repo/tree/main/retail-rent-benchmark">English documentation ↗</a><a class="pill outlined" lang="pl" href="https://github.com/dammkas-pbi/dammkas-repo/blob/main/retail-rent-benchmark/README.pl.md">Dokumentacja po polsku ↗</a></div></section>
+</main><footer class="site-footer"><a href="../../index.html#business-cases">← Wróć do analiz</a><a href="../../index.html#reports">Zobacz raporty</a></footer></div>
+<script>
+const toggle=document.querySelector('#switch'), list=[...document.querySelectorAll('#comparison tbody tr')], scrollBox=document.querySelector('.table-scroll');
+function show(all){
+ list.forEach(row=>row.hidden=!all && row.dataset.flip==='0');
+ toggle.textContent=all?'Pokaż tylko 20 zmian znaku':'Pokaż wszystkie 60 lokalizacji';
+ document.querySelector('output').textContent=list.filter(r=>!r.hidden).length+' / '+list.length;
+ scrollBox.scrollTop=0;
+}
+toggle.hidden=false;let all=false;toggle.onclick=()=>show(all=!all);show(false);
+</script>
+</body></html>

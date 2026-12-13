@@ -4,25 +4,23 @@
 
 [Zapisane wyniki DAX](dax-results.csv) · [Architektura](engineering.pl.md) · [Instrukcja](guide.pl.md)
 
-## Kontrole lokalne powtórzone 12 grudnia 2026 r.
+## Testy wydania z 13 grudnia 2026 r.
 
-| Warstwa | Wynik | Jaki błąd wykrywa kontrola |
+| Obszar | Dowód | Wykrywane ryzyko |
 |---|---|---|
-| Dane | Osiem ponownie wygenerowanych CSV porównanych z danymi osadzonymi | Niezgodność wersji źródeł i modelu |
-| Geografia | 900 sprawdzeń dla 60 lokali, trzech grup lokalnych i pięciu promieni (0, 500, 1 000, 5 000 i 10 000 m) | Niewłaściwe włączenie obiektu na granicy promienia |
-| Rozkład | 6 480 kontekstów, w tym 1 054 puste, 916 z jedną obserwacją i 2 876 z wartościami powyżej P95 | Utrata wartości skrajnych lub niespójne sumy przedziałów |
-| Definicje raportu | Siedem stron, 426 kontenerów wraz z kontrolkami, 31 zakładek, 50 akcji z określonym celem i 1 138 odwołań do pól | Zerwane powiązanie po zmianie pola lub widoku |
-| Przejścia do szczegółów | Osiem źródeł histogramów i cztery strony szczegółów przedziału | Brak ścieżki od wykresu grupy do rekordów |
+| Źródła | 8 osadzonych zbiorów, 60 lokali w 12 miastach, 4 660 par | Niespójna wersja danych i duplikaty powiązań |
+| Geografia | 900 kontroli trzech grup lokalnych i pięciu granic, w tym test dla zera | Niepoprawna kwalifikacja do promienia |
+| Podobieństwo | Ponowne wyliczenie 1 500 pozycji rankingu z 223 sklepów | Błędy dopasowania i wpływ ceny na wybór |
+| Rozkład | 6 480 symulowanych kontekstów, w tym 1 054 puste i 916 jednoelementowych | Pusta grupa odczytana jako zerowy czynsz |
+| Histogramy DAX | 45 przedziałów × 5 statystyk, cztery grupy, dwie jednostki. Wszystkie 225 w tolerancji | Pominięte skrajne wartości i błędne przypisania |
+| Definicje raportu | 7 stron, 445 kontenerów, 38 zakładek, 70 powiązań akcji, 1 491 odwołań do pól | Uszkodzone kontrolki i odwołania |
 
-## Zapisane wyniki Power BI
+### Niezależne uzgodnienie
 
-CSV zawiera 68 wcześniejszych porównań z Desktop. Wszystkie mają Pass = True. Sprawdziłem zapisane wyniki i ponownie uruchomiłem lokalny walidator. W ramach tej publikacji nie wykonywałem ponownie zapytań DAX na żywym modelu ani SQL w hurtowni.
+Porównałem DAX z obliczeniami z syntetycznych rekordów źródłowych dla 60 lokali × 4 promieni × 2 źródeł czynszu × 2 jednostek × 2 języków. Sprawdziłem stawkę lokalu, liczebność, średnią i medianę lokalną, różnicę przy stałym metrażu i cztery średnie grup. Wszystkie **17 280** porównań były zgodne. Tolerancja bezwzględna wyniosła 0,01 zł dla różnicy i 0,000101 dla pozostałych liczb. Braki musiały być zgodne. Potwierdziłem identyczne wyniki w 960 parach językowych.
 
-* Kontrole 01–08 obejmują ofertę, wniosek do komitetu i podpisaną umowę.
-* Kontrole 09–52 dotyczą liczebności, średnich i median, sum przedziałów oraz rankingu czterech grup.
-* Kontrole 53–64 obejmują czynsze zaksięgowane, próbki po filtracji i rozdzielenie grup.
-* Kontrole 65–68 śledzą osiem sklepów z pierwszego przedziału histogramu. Średnia stawka wynosi 111,5225 zł za m², a średni czynsz miesięczny 12 990,985 zł. Różnica symetryczna zbiorów identyfikatorów wynosi zero. Porównanie identyfikatorów wykrywa podmianę obiektów nawet przy niezmienionej liczebności.
+[102 zapisane testy DAX](dax-results.csv) stanowią osobny zestaw regresji. Testy 01-68 obejmują etapy, filtry, grupy i przejście do rekordów. Testy 69-102 sprawdzają miary decyzyjne i przypadki brzegowe. W teście pierwszego słupka dla LOC-10001 jest osiem sklepów. Przykład w instrukcji dotyczy LOC-10002 i dziewięciu sklepów.
 
-## Dostęp publiczny
+### Publiczne demo
 
-Otworzyłem link publiczny bez logowania i sprawdziłem wiersz LOC-10001. W selektorze widniała Warszawa, 174,53 zł za m² oraz 16 089,92 zł miesięcznie. To kontrola dostępu i przykładu początkowego. Pozostałe interakcje opisuje [instrukcja](guide.pl.md).
+Zweryfikowałem odświeżenie w Power BI Service i porównałem wyniki z modelem lokalnym. Dla LOC-10002 w promieniu 10 km potwierdziłem 32 sklepy, -5,5% dla stawki i +18,4% dla czynszu miesięcznego. Zmiana języka zachowała wybór. Z pierwszego słupka stawek przeszedłem do dziewięciu sklepów ze średnią 111,57 zł/m². Testy dotyczą danych demonstracyjnych. Nie mierzą wydajności produkcyjnej ani przyszłej sprzedaży.

@@ -1,43 +1,35 @@
-# Retail Rent Benchmark | MetroFresh Express
+# MetroFresh | Retail Rent Benchmark
 
-[English](README.md) · **Polski** · [Interaktywny raport Power BI](https://app.powerbi.com/view?r=eyJrIjoiMjUxMWU1YTQtZTQ5My00NDZhLTliMzAtMWY2N2UwMDc5MjBhIiwidCI6Ijk4ZWY0ZDJhLTNkMjItNDkxMy05MjJlLWY3NTQwYTc5YjNkYSJ9) · [Ilustrowane studium przypadku po angielsku](https://dammkas-pbi.github.io/dammkas-repo/case-studies/retail-rent-benchmark/)
+[English](README.md) · **Polski** · [Power BI PL/EN](https://app.powerbi.com/view?r=eyJrIjoiMjUxMWU1YTQtZTQ5My00NDZhLTliMzAtMWY2N2UwMDc5MjBhIiwidCI6Ijk4ZWY0ZDJhLTNkMjItNDkxMy05MjJlLWY3NTQwYTc5YjNkYSJ9) · [Interaktywna analiza](https://dammkas-pbi.github.io/dammkas-repo/case-studies/retail-rent-benchmark/pl.html) · [Zobacz film · 56 s](https://dammkas-pbi.github.io/dammkas-repo/case-studies/retail-rent-benchmark/pl.html#film)
 
-**Czy zaakceptować ofertę najmu w Warszawie za 174,53 zł za m² miesięcznie?** Wróciłbym do negocjacji. Trzydzieści działających sklepów w promieniu 10 km płaci średnio 148,16 zł za m² po indeksacji. Dla proponowanego lokalu o powierzchni 92,19 m² oznacza to **około 2 431 zł miesięcznie** różnicy.
+## Niższa stawka za m², a wyższy czynsz?
 
-Projekt powstał na podstawie decyzji, którą wspierałem zawodowo w ekspansji sieci handlowej. Na potrzeby portfolio odtworzyłem analizę na danych syntetycznych. Lokale, warunki najmu i wyniki są fikcyjne. Kwota pokazuje potencjał negocjacji. Faktyczna oszczędność zależałaby od zawartej umowy.
+We wniosku inwestycyjnym dla warszawskiego lokalu **LOC-10002** przyjęto 138,61 zł/m² miesięcznie. To **o 5,5% mniej** niż średnia z indeksowanych umów 32 sklepów w okolicy. Lokal jest jednak o 25,15 m² większy od średniej. Miesięczny czynsz jest **o 18,4% wyższy**.
 
-[![Podsumowanie dla LOC-10001 z czterema grupami porównawczymi](docs/screenshots/02_executive_one_pager.png)](https://app.powerbi.com/view?r=eyJrIjoiMjUxMWU1YTQtZTQ5My00NDZhLTliMzAtMWY2N2UwMDc5MjBhIiwidCI6Ijk4ZWY0ZDJhLTNkMjItNDkxMy05MjJlLWY3NTQwYTc5YjNkYSJ9)
+Kontynuowałbym negocjacje. Dla 132,85 m² stawka z wniosku daje o 1 068 zł niższy koszt miesięczny niż średnia lokalna zastosowana do tego samego metrażu. Zespół musi jednak zaplanować 18 414 zł wobec średniego czynszu 15 557 zł. Przed podpisaniem umowy porównałbym prognozę dodatkowej marży z **różnicą 2 857 zł miesięcznie**.
 
-## 1. Cztery perspektywy w negocjacjach jednej umowy
+[![LOC-10002 · Czynsz miesięczny](docs/screenshots/07_miesiecznie.png)](https://app.powerbi.com/view?r=eyJrIjoiMjUxMWU1YTQtZTQ5My00NDZhLTliMzAtMWY2N2UwMDc5MjBhIiwidCI6Ijk4ZWY0ZDJhLTNkMjItNDkxMy05MjJlLWY3NTQwYTc5YjNkYSJ9)
 
-Wybierz **LOC-10001** (MF-0001), lokal przy ulicy handlowej na etapie oceny. Ustaw czynsz za m², stawki umowne po indeksacji i promień 10 km. Kwoty w tabeli oznaczają miesięczny czynsz w zł za m² według stanu na 1 listopada 2026 r.
+## Które stawki wziąć do negocjacji?
 
-| Grupa | Liczba | Średnia | Mediana | Średnia względem oferty | Zastosowanie |
-|---|---:|---:|---:|---:|---|
-| Działające sklepy w pobliżu | 30 | 148,16 | 143,30 | −15,1% | Punkt odniesienia z lokalnych umów. |
-| Podobne sklepy w Polsce | 25 | 123,80 | 114,67 | −29,1% | Sprawdzenie, czy metraż i format uzasadniają wyższą stawkę. |
-| Ogłoszenia rynkowe | 30 | 155,27 | 152,24 | −11,0% | Ocena dostępnych ofert wynajmujących. |
-| Zatwierdzone projekty | 21 | 150,16 | 143,66 | −14,0% | Porównanie z nowszymi decyzjami inwestycyjnymi z uwzględnieniem etapu umowy. |
+| Grupa | Liczba | Średnia zł/m² | Lokal względem średniej | Średnia zł/mies. |
+|---|---:|---:|---:|---:|
+| Sklepy w okolicy | 32 | 146,65 | -5,5% | 15 557,19 |
+| Podobne sklepy w Polsce | 25 | 125,85 | +10,1% | 16 531,13 |
+| Oferty najmu | 30 | 155,27 | -10,7% | 17 042,07 |
+| Zatwierdzone projekty | 24 | 148,86 | -6,9% | 16 490,22 |
 
-Do negocjacji przyjąłbym roboczo **143–155 zł za m²**. Zaokrąglone granice wynikają z mediany lokalnych umów i średniej z ogłoszeń. Przed ustaleniem maksymalnej stawki sprawdziłbym z negocjatorem ekspozycję lokalu, ruch pieszy, udział właściciela w kosztach adaptacji i opłaty eksploatacyjne. Podobne sklepy z całego kraju ułatwiają ocenę wpływu formatu, ale działają na rynkach o różnym popycie.
+Średnia lokalna jest stabilna przy 5 km (22 sklepy, 146,21 zł/m²) i 10 km. W promieniu 1 km jest tylko jeden sklep. W rankingu krajowym pomijam odległość i czynsz. Sprawdziłbym, czy ekspozycja lub ruch pieszy uzasadniają wyższą stawkę. Oferty pokazują alternatywy, a projekty wcześniejsze decyzje. Trzy sklepy występują w rankingu krajowym i grupie lokalnej, dlatego analizuję średnie oddzielnie.
 
-## 2. Czy mniejszy promień zmienia rekomendację?
+**[20 / 60](https://dammkas-pbi.github.io/dammkas-repo/case-studies/retail-rent-benchmark/pl.html#sites)** · W sześciu lokalizacjach stawka jest niższa, a miesięczny czynsz wyższy. W czternastu jest odwrotnie. W tabeli można wyświetlić wszystkie 60 lokalizacji lub tylko te 20 przypadków.
 
-Przy 5 km średnia rośnie do 154,77 zł dla 16 sklepów. Przy 1 km spada do 140,17 zł, ale pozostają tylko trzy sklepy. Przed oparciem negocjacji na tak małej próbie przejrzałbym każdą umowę. W każdym z tych ustawień grupa ogólnopolska nadal liczy 25 sklepów.
+## Jak zbudowałem i sprawdziłem raport
 
-[![Sklepy w pobliżu, histogram, mapa i ranking umów](docs/screenshots/03_benchmark_open_stores.png)](docs/guide.pl.md)
+- [Instrukcja ze zrzutami 4K](docs/guide.pl.md) · [Słownik](docs/glossary.pl.md)
+- [Definicje miar i obliczenia](docs/metric-contract.pl.md)
+- [Model, odległości, ranking podobieństwa i DAX](docs/engineering.pl.md)
+- [Weryfikacja dla 1 920 kombinacji filtrów](docs/validation.pl.md) · [102 testy DAX](docs/dax-results.csv)
 
-## 3. Od danych do decyzji komitetu
+Odtworzyłem problem znany mi z pracy w ekspansji na syntetycznych danych z 1 listopada 2026 r. Lokalizacje i warunki najmu są przykładowe. Różnice scenariuszowe nie są zrealizowanymi oszczędnościami. Film ma angielskiego lektora, animowane interakcje oraz opcjonalne napisy PL i EN.
 
-Interaktywne demo Power BI korzysta z osadzonych danych syntetycznych. Dokumentacja pokazuje również, jak zrealizowałbym dobór geograficzny w Snowflake. Publiczny raport nie wysyła zapytań do hurtowni.
-
-| Pytanie | Decyzja projektowa | Dokumentacja |
-|---|---|---|
-| Jak dobrać grupę? | Rozdzielam odległość od podobieństwa w skali kraju. Wyłączam czynsz z oceny podobieństwa. | [Architektura i kod](docs/engineering.pl.md) |
-| Jak rozumieć różnicę? | Mianownikiem jest oferta. Rozróżniam stawkę umowną i czynsz zaksięgowany. | [Kontrakt miar](docs/metric-contract.pl.md) |
-| Jak uzasadnić wynik? | Ze słupka histogramu przechodzę do konkretnych rekordów i zmieniam jednostkę przy stałej grupie. | [Instrukcja i zrzuty ekranów](docs/guide.pl.md) |
-| Jak sprawdziłem rozwiązanie? | Uzgodniłem zbiory źródłowe, odległości, histogram i powiązania raportu. | [Walidacja](docs/validation.pl.md) · [68 zapisanych testów DAX](docs/dax-results.csv) |
-
-**Zakres.** W modelu jest 60 analizowanych lokali, 4 660 par lokal–obiekt porównawczy i 2 646 miesięcznych zapisów księgowych. W portfolio prezentuję wybrane fragmenty SQL, DAX i JavaScript. Kompletne pliki edytowalne, model, dane i skrypty przechowuję osobno.
-
-[Słownik](docs/glossary.pl.md) · [Powiązany projekt · Ekspansja i kadra terenowa](../field-expansion-analytics/README.pl.md) · [Damian Kasperski na LinkedIn](https://www.linkedin.com/in/damian-kasperski-2b4ba0177/)
+[MetroFresh Expansion & Workforce](../field-expansion-analytics/README.pl.md) · [Damian Kasperski](https://www.linkedin.com/in/damian-kasperski-2b4ba0177/)

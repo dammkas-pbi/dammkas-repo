@@ -6,9 +6,9 @@
 
 ## 1. Przepływ danych i zakres
 
-Publiczny raport importuje syntetyczne dane według stanu na 1 listopada 2026 r. Node.js generuje osiem plików CSV. Podczas budowania projektu dane są kompresowane w GZip i kodowane w Base64. Jeśli parametr folderu jest pusty, Power Query odczytuje osadzony zbiór. Podczas prac nad modelem można użyć lokalnych CSV o takim samym schemacie.
+Model w Power BI Service czyta osadzony zestaw syntetyczny z 1 listopada 2026 r. Lokalnie kompresuję osiem wygenerowanych plików CSV algorytmem GZip i koduję je w Base64. Publiczna wersja działa bez lokalnej ścieżki i poświadczeń hurtowni.
 
-Diagram pokazuje główny kierunek filtrowania i warstwę obliczeń. Pełny model obejmuje 26 tabel i 213 jawnych miar, w tym miary pomocnicze wizualizacji. Definicje modelu zapisano w TMDL, a układ raportu w PBIR.
+Diagram pokazuje główną ścieżkę filtrowania. Projekt TMDL zawiera 78 tabel i 483 jawne miary, w tym elementy pomocnicze dla języka i prezentacji. Układ i interakcje zapisuję w PBIR.
 
 ```mermaid
 flowchart TD
@@ -66,27 +66,34 @@ const dist = Math.sqrt(
 );
 ```
 
-Mniejsza odległość oznacza bliższe dopasowanie. Indeks podobieństwa wynosi `1 / (1 + odległość)`. Pierwszych 25 pozycji dzielę na miejsca 1–5, 6–10, 11–20 i 21–25. Wagi są założeniem projektowym. Przed rzeczywistym wdrożeniem zweryfikowałbym je z negocjatorami.
+Mniejsza odległość oznacza bliższe dopasowanie. Indeks podobieństwa wynosi `1 / (1 + odległość)`. Pierwszych 25 pozycji dzielę na miejsca 1-5, 6-10, 11-20 i 21-25. Wagi są założeniem projektowym. Przed rzeczywistym wdrożeniem zweryfikowałbym je z negocjatorami.
 
 ## 4. DAX i okresy rozliczeniowe
 
 Miara dla działających sklepów przechodzi przez unikalne kody z użyciem `AVERAGEX`. Po wyborze źródła i jednostki czynszu każdy sklep wnosi jedną wartość. Widok księgowy obejmuje zamknięte miesiące od maja do października 2026 r. Dzień odcięcia przypada na początek listopada, dlatego listopad pomijam.
 
+Na stronie decyzyjnej punktem odniesienia jest średnia lokalna stawka. Dwie poniższe miary zachowują kontekst stawki nawet po przełączeniu tabeli na kwoty miesięczne.
+
 ```dax
-Open Stores Avg Diff =
-    VAR _Peer = [Open Stores Avg Rent]
-    VAR _Bench = [Benchmark Location Rent]
-    RETURN IF(ISBLANK(_Peer) || ISBLANK(_Bench), BLANK(), _Peer - _Bench)
+Site vs local mean % =
+    VAR _s = [Site rate]
+    VAR _m = [Local mean rate]
+    RETURN IF(NOT ISBLANK(_s) && _m>0,DIVIDE(_s-_m,_m))
+
+Monthly gap at site area =
+    VAR _s = [Site rate]
+    VAR _m = [Local mean rate]
+    RETURN IF(NOT ISBLANK(_s) && _m>0 && [Site area]>0,(_s-_m)*[Site area])
 ```
 
-Miara odchylenia zachowuje brak wyniku. Jeśli po filtracji nie zostanie żaden sklep, nie można przyjąć czynszu równego zero. W odchyleniu procentowym funkcja `DIVIDE` używa stawki analizowanego lokalu jako mianownika.
+W szczegółach grupy punktem odniesienia jest analizowany lokal. W Warszawie średnia jest o 5,8% wyższa od stawki lokalu, a stawka o 5,5% niższa od średniej. [Przykład obliczeń](metric-contract.pl.md)
 
-## 5. Interakcje i renderowanie
+## 5. Interakcje
 
-* **Kontekst.** Wśród siedmiu stron raportu jest wspólna przestrzeń z dziewięcioma widokami. 31 zakładek steruje widocznością i zachowuje lokal oraz filtry. Osobny wybór jednostki w szczegółach umożliwia przełączenie miary po przejściu z histogramu.
-* **Rozkład.** Szerokość według reguły Freedmana–Diaconisa to `2 × IQR / N^(1/3)`. Przy dodatnim rozstępie i zerowym IQR stosuję rozstęp podzielony przez sześć. Typowa liczba przedziałów po zaokrągleniu mieści się w granicach 4–8. Zakres obejmuje maksimum. Puste grupy i pojedyncze wartości wymagają odrębnej obsługi.
+* **Kontekst.** Raport ma siedem stron. Zmiana języka przełącza opisy, komunikaty i formatowanie przy zachowaniu wybranego lokalu. Separatory liczb w natywnych tabelach mogą zależeć od ustawień regionalnych przeglądarki.
+* **Prezentacja.** Obok karty ze stałym metrażem znajduje się tabela z przełącznikiem jednostki. Z czterech widoków grup można przejść przez histogram do czterech stron szczegółów. Małe grupy mają ostrzeżenie, a pojedynczy sklep można otworzyć bezpośrednio.
+* **Rozkład.** Szerokość według reguły Freedmana-Diaconisa to `2 × IQR / N^(1/3)`. Przy dodatnim rozstępie i zerowym IQR stosuję rozstęp podzielony przez sześć. Typowa liczba przedziałów po zaokrągleniu mieści się w granicach 4-8. Zakres obejmuje maksimum. Puste grupy i pojedyncze wartości wymagają odrębnej obsługi.
 * **Identyfikacja zaznaczenia.** DAX dostarcza przedziały do Deneb. Vega wiąże słupki bezpośrednio z wierszami bez ich ponownej agregacji. Zaznaczenie filtruje ranking i zachowuje skład grupy w szczegółach.
-* **Renderowanie.** Cztery wykresy zakresowe na Executive One-Pager zastąpiłem grafikami SVG tworzonymi w DAX. Pozostały tam cztery histogramy Deneb. Liczba osadzonych wizualizacji na tym widoku spadła z ośmiu do czterech. Nie mierzyłem wpływu tej zmiany na czas ładowania.
 
 ## 6. Granice wdrożenia
 

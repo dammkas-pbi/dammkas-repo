@@ -6,9 +6,9 @@
 
 ## 1. Data flow and scope
 
-The public report imports a synthetic snapshot for 1 November 2026. Node.js produces eight CSVs. A build step compresses the snapshot with GZip and encodes it in Base64. Power Query reads the embedded bytes when the data folder parameter is blank. The development path accepts external CSVs with the same schema.
+The published Power BI model reads an embedded synthetic snapshot dated 1 November 2026. A local build compresses eight generated CSVs with GZip and encodes them as Base64. The public model needs no local path or warehouse credentials.
 
-The diagram shows the main filter path and the calculation layer. The full model contains 26 tables and 213 explicit measures, including visual helpers. Model definitions use TMDL and the report layout uses PBIR.
+This diagram shows the main filter path. The TMDL project contains 78 tables and 483 explicit measures, including language and presentation helpers. Report layout and interactions use PBIR.
 
 ```mermaid
 flowchart TD
@@ -66,27 +66,34 @@ const dist = Math.sqrt(
 );
 ```
 
-Smaller distance means a closer match. The similarity index is `1 / (1 + distance)`. The top 25 are split into ranks 1–5, 6–10, 11–20 and 21–25. The weights are design assumptions. A real rollout should validate them with leasing specialists.
+Smaller distance means a closer match. The similarity index is `1 / (1 + distance)`. The top 25 are split into ranks 1-5, 6-10, 11-20 and 21-25. The weights are design assumptions. A real rollout should validate them with leasing specialists.
 
 ## 4. DAX and time windows
 
 The operating-store measure iterates distinct peer codes with `AVERAGEX`. Each store contributes one rate after rent source and unit selection. The ledger view uses closed accounting months from May through October 2026. November is excluded because the snapshot begins on its first day.
 
+The decision page uses the local rate as its reference. These two measures stay in rate context when the comparison table switches to monthly totals.
+
 ```dax
-Open Stores Avg Diff =
-    VAR _Peer = [Open Stores Avg Rent]
-    VAR _Bench = [Benchmark Location Rent]
-    RETURN IF(ISBLANK(_Peer) || ISBLANK(_Bench), BLANK(), _Peer - _Bench)
+Site vs local mean % =
+    VAR _s = [Site rate]
+    VAR _m = [Local mean rate]
+    RETURN IF(NOT ISBLANK(_s) && _m>0,DIVIDE(_s-_m,_m))
+
+Monthly gap at site area =
+    VAR _s = [Site rate]
+    VAR _m = [Local mean rate]
+    RETURN IF(NOT ISBLANK(_s) && _m>0 && [Site area]>0,(_s-_m)*[Site area])
 ```
 
-The difference measure preserves missing values. If a filter removes every local store, the absence of a comparable rate cannot be interpreted as a zero-cost store. The percentage uses `DIVIDE` with the candidate rate as denominator.
+In group detail the site becomes the reference. For Warsaw the mean is +5.8% above the site while the site is -5.5% below the mean. [Worked example](metric-contract.md)
 
-## 5. Visual interaction and rendering
+## 5. Interaction design
 
-* **Context.** Seven report pages include a shared workspace with nine views. Its 31 bookmarks control visibility. They preserve the selected location and filter state. A separate detail metric selector allows the visitor to change units after drillthrough.
-* **Distribution.** The Freedman–Diaconis width is `2 × IQR / N^(1/3)`. With positive spread but zero IQR the fallback is range / 6. The regular bin count is rounded and constrained to 4–8. The full range includes the maximum. Empty and single-value groups require separate handling.
+* **Context.** The model feeds seven pages. The language controls change labels, messages and formatting while keeping the site selection. Native number separators can follow browser regional settings.
+* **Presentation.** The overview uses a fixed-area card alongside a table with a unit switch. Four group views let the user follow a histogram selection into four detail pages. Small samples carry an explicit warning. For a single store, open the record directly.
+* **Distribution.** The Freedman-Diaconis width is `2 × IQR / N^(1/3)`. With positive spread but zero IQR the fallback is range / 6. The regular bin count is rounded and constrained to 4-8. The full range includes the maximum. Empty and single-value groups require separate handling.
 * **Selection identity.** DAX supplies the bins to Deneb. Vega binds the bars to the supplied rows without regrouping them, so a selected bar can filter the ranking and preserve its member set for drillthrough.
-* **Rendering.** Native DAX SVG range plots replace four embedded charts on the Executive One-Pager. Four Deneb histograms remain there. This reduces embedded visual instances from eight to four on that view. It is not a measured latency improvement.
 
 ## 6. Deployment boundary
 

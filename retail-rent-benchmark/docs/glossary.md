@@ -19,5 +19,6 @@
 | IQR | Interquartile range, the distance between the 75th and 25th percentile values. |
 | Histogram bin | An interval of rents. Bar height represents the number of records in it. |
 | Drillthrough | A move from an aggregate to a detail view carrying the chosen filter context. |
+| Site vs mean | (Site - group mean) / group mean on the decision page. Green means a lower cost for the site. |
 | Var % | Peer minus candidate, divided by candidate. A negative value puts the peer below the offer. |
 | RLS | Row-level security. A production model can limit the rows visible to each user. This demo uses synthetic data. |

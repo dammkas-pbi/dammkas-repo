@@ -1,43 +1,35 @@
-# Retail Rent Benchmark | MetroFresh Express
+# MetroFresh | Retail Rent Benchmark
 
-**English** · [Polski](README.pl.md) · [Interactive Power BI report](https://app.powerbi.com/view?r=eyJrIjoiMjUxMWU1YTQtZTQ5My00NDZhLTliMzAtMWY2N2UwMDc5MjBhIiwidCI6Ijk4ZWY0ZDJhLTNkMjItNDkxMy05MjJlLWY3NTQwYTc5YjNkYSJ9) · [Illustrated case study](https://dammkas-pbi.github.io/dammkas-repo/case-studies/retail-rent-benchmark/)
+**English** · [Polski](README.pl.md) · [Power BI PL/EN](https://app.powerbi.com/view?r=eyJrIjoiMjUxMWU1YTQtZTQ5My00NDZhLTliMzAtMWY2N2UwMDc5MjBhIiwidCI6Ijk4ZWY0ZDJhLTNkMjItNDkxMy05MjJlLWY3NTQwYTc5YjNkYSJ9) · [Interactive case study](https://dammkas-pbi.github.io/dammkas-repo/case-studies/retail-rent-benchmark/) · [Watch film · 56s](https://dammkas-pbi.github.io/dammkas-repo/case-studies/retail-rent-benchmark/#film)
 
-**Should we accept a Warsaw landlord’s offer of PLN 174.53 per m² per month?** I would reopen negotiations. Thirty operating stores within 10 km pay an average indexed contract rate of PLN 148.16. Applying that rate to the proposed 92.19 m² unit puts **about PLN 2,431 per month** on the table.
+## Can a lower rate per m² mean higher rent?
 
-I designed the tool around a retail expansion decision I worked on professionally. For this public case I rebuilt the comparison with synthetic data. All sites, terms and results are illustrative. The difference is a negotiation scenario. No saving has been booked.
+The investment application for **LOC-10002** assumes PLN 138.61/m² a month in Warsaw. That is **5.5% below** the indexed rate at 32 nearby stores. The proposed unit is 25.15 m² larger than their average. Its monthly rent comes out **18.4% higher**.
 
-[![Executive One-Pager for LOC-10001 with four rent comparisons](docs/screenshots/02_executive_one_pager.png)](https://app.powerbi.com/view?r=eyJrIjoiMjUxMWU1YTQtZTQ5My00NDZhLTliMzAtMWY2N2UwMDc5MjBhIiwidCI6Ijk4ZWY0ZDJhLTNkMjItNDkxMy05MjJlLWY3NTQwYTc5YjNkYSJ9)
+I would keep negotiating. At 132.85 m², using the proposed rate instead of the local mean reduces the scenario cost by PLN 1,068 a month. But the team needs to budget PLN 18,414 against an average bill of PLN 15,557. Before signing, I would ask how much additional margin the larger unit could generate and compare it with the **PLN 2,857 monthly gap**.
 
-## 1. Four different answers to one lease question
+[![LOC-10002 · Monthly rent](docs/screenshots/02_executive_one_pager.png)](https://app.powerbi.com/view?r=eyJrIjoiMjUxMWU1YTQtZTQ5My00NDZhLTliMzAtMWY2N2UwMDc5MjBhIiwidCI6Ijk4ZWY0ZDJhLTNkMjItNDkxMy05MjJlLWY3NTQwYTc5YjNkYSJ9)
 
-Select **LOC-10001** (MF-0001), a high-street unit under evaluation. Use rent per m², indexed contracts and a 10 km radius. Amounts below are monthly PLN per m² at 1 November 2026.
+## Which evidence should guide the negotiation?
 
-| Group | Records | Mean | Median | Mean vs offer | How I would use it |
-|---|---:|---:|---:|---:|---|
-| Nearby open stores | 30 | 148.16 | 143.30 | −15.1% | Anchor the discussion in nearby contracts. |
-| Similar stores nationwide | 25 | 123.80 | 114.67 | −29.1% | Check whether size and format explain the premium. |
-| Market listings | 30 | 155.27 | 152.24 | −11.0% | Test what alternatives landlords currently advertise. |
-| Approved projects | 21 | 150.16 | 143.66 | −14.0% | Compare with recent investment decisions at their recorded lease stage. |
+| Reference group | Peers | Mean PLN/m² | Site vs mean | Mean PLN/month |
+|---|---:|---:|---:|---:|
+| Nearby stores | 32 | 146.65 | -5.5% | 15,557.19 |
+| Similar stores nationwide | 25 | 125.85 | +10.1% | 16,531.13 |
+| Market listings | 30 | 155.27 | -10.7% | 17,042.07 |
+| Approved projects | 24 | 148.86 | -6.9% | 16,490.22 |
 
-I would take **PLN 143–155 per m²** into the negotiation as a working range. Its rounded bounds come from the nearby contract median and local listing mean. Before setting a ceiling, I would review frontage, footfall, fit-out incentives and service charges with the leasing team. The nationwide group is useful for checking format effects, but its locations face different demand.
+The local rate is stable at 5 km (22 stores, PLN 146.21/m²) and 10 km. Only one store falls within 1 km. The national comparison excludes rent and distance from the match. I would ask what frontage or footfall justifies the premium. Asking prices and project approvals tell us about alternatives and prior decisions. Three stores appear in both store groups, so I keep their means separate.
 
-## 2. Would the recommendation survive a smaller radius?
+**[20 / 60](https://dammkas-pbi.github.io/dammkas-repo/case-studies/retail-rent-benchmark/#sites)** · At six sites the rate is lower and the monthly bill higher. Fourteen show the reverse. Explore the table of 60 sites or filter it to these 20.
 
-At 5 km the mean rises to PLN 154.77 across 16 stores. At 1 km it falls to PLN 140.17 across just three. I would inspect those three leases individually before relying on such a small sample. The national comparison stays at 25 across all three settings.
+## How I built and checked it
 
-[![Nearby open stores with histogram, map, scatter and ranking](docs/screenshots/03_benchmark_open_stores.png)](docs/guide.md)
+- [Walkthrough with 4K screenshots](docs/guide.md) · [Glossary](docs/glossary.md)
+- [Metric definitions and worked calculations](docs/metric-contract.md)
+- [Model, geographic pairing, similarity ranking and DAX](docs/engineering.md)
+- [Validation across 1,920 filter combinations](docs/validation.md) · [102 DAX checks](docs/dax-results.csv)
 
-## 3. From source records to a committee decision
+I rebuilt a retail expansion problem from my professional experience using synthetic data as of 1 November 2026. All sites and values are illustrative. The scenarios do not establish realized savings. The video uses English narration, animated interactions and optional English and Polish subtitles.
 
-I used a synthetic snapshot for an interactive Power BI demo. The technical notes also show how I would implement spatial pairing in Snowflake. The public report reads embedded data and makes no live warehouse queries.
-
-| Question | Design choice | Evidence |
-|---|---|---|
-| How are peers selected? | Separate local distance from nationwide similarity. Exclude rent from the similarity score. | [Architecture and code](docs/engineering.md) |
-| What does the gap mean? | Use the candidate as denominator, keep contract and ledger amounts separate. | [Metric contract](docs/metric-contract.md) |
-| Can a negotiator explain the result? | Follow a histogram bar to individual records and switch units with the peer set intact. | [Walkthrough and screenshots](docs/guide.md) |
-| How was it tested? | Reconcile source data, distances, histogram coverage and report bindings. | [Validation](docs/validation.md) · [68 recorded DAX checks](docs/dax-results.csv) |
-
-**Scope.** The model covers 60 candidates, 4,660 candidate–peer pairs and 2,646 monthly ledger records. The public portfolio includes selected SQL, DAX and JavaScript excerpts. I keep the complete editable project, model, data and build scripts separately.
-
-[Glossary](docs/glossary.md) · [Related case · Expansion & Workforce Analytics](../field-expansion-analytics/) · [Damian Kasperski on LinkedIn](https://www.linkedin.com/in/damian-kasperski-2b4ba0177/)
+[MetroFresh Expansion & Workforce](../field-expansion-analytics/README.md) · [Damian Kasperski](https://www.linkedin.com/in/damian-kasperski-2b4ba0177/)

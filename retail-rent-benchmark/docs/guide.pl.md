@@ -1,39 +1,35 @@
-# Pięć minut z raportem
+# Od lokalu w Warszawie do dziewięciu umów
 
 [English](guide.md) · **Polski** · [Projekt](../README.pl.md)
 
-[Otwórz Power BI](https://app.powerbi.com/view?r=eyJrIjoiMjUxMWU1YTQtZTQ5My00NDZhLTliMzAtMWY2N2UwMDc5MjBhIiwidCI6Ijk4ZWY0ZDJhLTNkMjItNDkxMy05MjJlLWY3NTQwYTc5YjNkYSJ9) · [Definicje](metric-contract.pl.md) · [Słownik](glossary.pl.md)
+[Otwórz raport](https://app.powerbi.com/view?r=eyJrIjoiMjUxMWU1YTQtZTQ5My00NDZhLTliMzAtMWY2N2UwMDc5MjBhIiwidCI6Ijk4ZWY0ZDJhLTNkMjItNDkxMy05MjJlLWY3NTQwYTc5YjNkYSJ9) · [Film z opcjonalnymi napisami](https://dammkas-pbi.github.io/dammkas-repo/case-studies/retail-rent-benchmark/pl.html#film)
 
-Etykiety raportu są angielskie. Na dużym ekranie łatwiej odczytać mapę, ranking i podpowiedzi. Kliknij zrzut, aby zobaczyć pełny widok.
+1. W stopce wybierz **PL**. Zaznacz wiersz **LOC-10002**, Oak Street 31, Warszawa. Kliknij **Porównaj czynsze**. Kieruj się identyfikatorem, bo przycisk z przykładem warszawskim może wskazywać inny lokal.
 
-## 1. Wybierz lokal
+[![LOC-10002 · Warsaw](screenshots/01_location_selector.png)](screenshots/01_location_selector.png)
 
-W **Location Selector** wybierz **LOC-10001** w Warszawie. Sprawdź etap, powierzchnię 92,19 m² i ofertę 174,53 zł za m². Location Filters zawężają listę analizowanych lokali, a Peer Filters grupę porównawczą.
+2. Pozostaw **10 km**, **Umowy indeksowane** i **Czynsz za m²**. Porównaj średnią lokalną 146,65 i krajową 125,85. Sprawdź 500 m, 1 km i 5 km, po czym wróć do 10 km. Liczebności wynoszą kolejno 0, 1, 22 i 32. Kolor bursztynowy ostrzega o małej próbie.
 
-![Wybór lokalu](screenshots/01_location_selector.png)
+[![Porównanie stawek](screenshots/06_rate.png)](screenshots/06_rate.png)
 
-## 2. Porównaj cztery grupy
+3. Wybierz **Miesięcznie**. W pierwszym wierszu widać +18,4% przy rzeczywistych metrażach. Górna karta pozostaje przy stałym metrażu. Przed kolejnym krokiem wróć do stawki za m².
 
-Otwórz **Executive One-Pager**. Ustaw **Rent per m²**, **Indexed Contract Rent** i 10 000 m. Spodziewany wynik to 30 działających sklepów, 25 podobnych, 30 ogłoszeń i 21 zatwierdzonych projektów. Zanim ocenisz różnice, sprawdź liczebność grup.
+[![Budżet miesięczny](screenshots/07_miesiecznie.png)](screenshots/07_miesiecznie.png)
 
-![Podsumowanie dla komitetu](screenshots/02_executive_one_pager.png)
+4. Wybierz **Sklepy w okolicy**. Porównaj mapę z histogramem. Zielony znacznik oznacza sklep droższy od analizowanego lokalu. Podstawą procentów na kartach grupy jest teraz analizowany lokal.
 
-## 3. Zmień promień
+[![Umowy w okolicy](screenshots/03_benchmark_open_stores.png)](screenshots/03_benchmark_open_stores.png)
 
-Otwórz analizę **Open Stores**. W Filters zmniejsz odległość z 10 000 do 5 000 i 1 000 m. Liczba sklepów spadnie z 30 do 16 i do 3. Przyjrzyj się pozostałym umowom w rankingu. Przywróć 10 000 m. Wybierz **Last 6M Actual Rent** i porównaj 150,31 zł ze średnią umowną 148,16 zł. Przywróć stawki umowne.
+5. Kliknij pierwszy słupek histogramu, a następnie przycisk przejścia do dziewięciu zaznaczonych rekordów. Granice na osi są zaokrąglone. Użycie słupka zachowuje dokładny skład grupy.
 
-![Działające sklepy w okolicy](screenshots/03_benchmark_open_stores.png)
+[![Dziewięć zaznaczonych sklepów](screenshots/08_selection.png)](screenshots/08_selection.png)
 
-## 4. Sprawdź dopasowanie
+6. Sprawdź **9 sklepów** ze średnią **111,57 zł/m²**. Zmień jednostkę w szczegółach, żeby zobaczyć czynsze miesięczne tych sklepów. Wróć do grupy, aby zmienić filtry. Dla promienia 1 km możesz otworzyć jedyny rekord bezpośrednio.
 
-Otwórz **Similar Stores**. Zmniejsz promień i sprawdź, czy w grupie ogólnopolskiej jest wciąż 25 sklepów. Wybierz **Top 5**, aby zobaczyć pięć najbardziej podobnych obiektów. Wyczyść ten filtr przed kolejnym porównaniem.
+[![Poszczególne rekordy](screenshots/05_detail_table_open_stores.png)](screenshots/05_detail_table_open_stores.png)
 
-![Podobne sklepy w kraju](screenshots/04_benchmark_similar_stores.png)
+7. Wróć do porównania i otwórz **Podobne sklepy**. Ranking krajowy pozwala ocenić podobne lokale w innych miastach. Promień nie ogranicza tych 25 dopasowań.
 
-## 5. Od wykresu do umowy
+[![Dopasowania w kraju](screenshots/04_benchmark_similar_stores.png)](screenshots/04_benchmark_similar_stores.png)
 
-Wróć do **Open Stores**. Wybierz słupek histogramu i sprawdź przefiltrowany ranking. Jeśli menu kontekstowe udostępnia drillthrough, przejdź nim do szczegółów. Przycisk **Full Data Table** otwiera widok tabeli. Po przejściu ze słupka zmień stawkę na kwotę miesięczną. Porównaj kody sklepów przed i po zmianie. Jednostka się zmienia, a skład wybranej grupy pozostaje ten sam.
-
-![Tabela szczegółowa](screenshots/05_detail_table_open_stores.png)
-
-Jeśli brakuje porównań, wyczyść zaznaczenia, zwiększ promień i sprawdź filtry grupy. Pusta średnia może być prawidłowym wynikiem. [Opis walidacji](validation.pl.md) wyjaśnia zakres testów.
+[Jak czytać odchylenia](metric-contract.pl.md)

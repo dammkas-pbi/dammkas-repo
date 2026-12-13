@@ -1,39 +1,35 @@
-# Five-minute walkthrough
+# From one Warsaw site to nine leases
 
 **English** · [Polski](guide.pl.md) · [Project](../README.md)
 
-[Open Power BI](https://app.powerbi.com/view?r=eyJrIjoiMjUxMWU1YTQtZTQ5My00NDZhLTliMzAtMWY2N2UwMDc5MjBhIiwidCI6Ijk4ZWY0ZDJhLTNkMjItNDkxMy05MjJlLWY3NTQwYTc5YjNkYSJ9) · [Definitions](metric-contract.md) · [Glossary](glossary.md)
+[Open the report](https://app.powerbi.com/view?r=eyJrIjoiMjUxMWU1YTQtZTQ5My00NDZhLTliMzAtMWY2N2UwMDc5MjBhIiwidCI6Ijk4ZWY0ZDJhLTNkMjItNDkxMy05MjJlLWY3NTQwYTc5YjNkYSJ9) · [Film with optional subtitles](https://dammkas-pbi.github.io/dammkas-repo/case-studies/retail-rent-benchmark/#film)
 
-The report uses English labels. A large screen makes the map, ranking and tooltips easier to read. Open a screenshot for a larger static view.
+1. Select the **LOC-10002** row, Oak Street 31, Warsaw. Click **Compare rents (LOC-10002)**. The footer switches the report language. The first example button may point to a different Warsaw property, so use the ID.
 
-## 1. Select the property
+[![LOC-10002 · Warsaw](screenshots/01_location_selector.png)](screenshots/01_location_selector.png)
 
-In **Location Selector**, choose **LOC-10001**, Warsaw. Check the stage, area of 92.19 m² and offer of PLN 174.53 per m². Use Location Filters for the candidate list and Peer Filters for the comparison sample.
+2. Keep **10 km**, **Indexed contracts** and **Rent per m²**. Read the nearby mean of 146.65 and the national mean of 125.85. Try 500 m, 1 km and 5 km, then return to 10 km. The nearby counts are 0, 1, 22 and 32. Amber flags small groups.
 
-![Location Selector](screenshots/01_location_selector.png)
+[![Rate comparison](screenshots/06_rate.png)](screenshots/06_rate.png)
 
-## 2. Compare four groups
+3. Choose **Monthly rent**. The first row shows +18.4% at actual sizes. The top card still shows the fixed-area difference. Switch back to the rate before the next step.
 
-Open **Executive One-Pager**. Set **Rent per m²**, **Indexed Contract Rent** and 10,000 m. Expect 30 operating stores, 25 similar stores, 30 listings and 21 approved projects. Check the cohort sizes before interpreting the gaps.
+[![Monthly budget](screenshots/02_executive_one_pager.png)](screenshots/02_executive_one_pager.png)
 
-![Executive One-Pager](screenshots/02_executive_one_pager.png)
+4. Open **Open stores**. Compare the map with the distribution. Green markers indicate peers more expensive than the selected site. The detail cards now use the selected site as the percentage denominator.
 
-## 3. Test the radius
+[![Nearby leases](screenshots/03_benchmark_open_stores.png)](screenshots/03_benchmark_open_stores.png)
 
-Open the **Open Stores** benchmark. Use Filters to change the distance from 10,000 to 5,000 and then 1,000 m. Follow the counts from 30 to 16 to 3. Inspect the remaining leases in the ranking. Restore 10,000 m. Switch to **Last 6M Actual Rent** to compare 150.31 with the contract mean of 148.16. Restore the contract basis.
+5. Select the first histogram bar, then **View selected 9**. The displayed limits are rounded. Use the bar itself to retain its exact members.
 
-![Nearby operating stores](screenshots/03_benchmark_open_stores.png)
+[![Nine selected stores](screenshots/08_selection.png)](screenshots/08_selection.png)
 
-## 4. Check the match
+6. Confirm **9 stores** averaging **PLN 111.57/m²**. Change the unit in the detail view to see their monthly rents. Go back to edit the filters. To inspect just one peer, use 1 km and open its record directly.
 
-Open **Similar Stores**. Reduce the radius and verify that the 25 national peers remain. Choose **Top 5** to focus on the nearest matches by characteristics. Clear this filter before comparing the groups again.
+[![Individual records](screenshots/05_detail_table_open_stores.png)](screenshots/05_detail_table_open_stores.png)
 
-![Similar stores nationwide](screenshots/04_benchmark_similar_stores.png)
+7. Return to the comparison and open **Similar stores**. A national rank answers a different question from the map. The radius does not narrow these 25 matches.
 
-## 5. Trace a chart to its records
+[![Nationwide matches](screenshots/04_benchmark_similar_stores.png)](screenshots/04_benchmark_similar_stores.png)
 
-Return to **Open Stores**. Select a histogram bar and inspect the filtered ranking. Use the bar’s drillthrough menu where available, or choose **Full Data Table** for the table view. In a drilled selection change from rate to monthly total. Compare the peer codes before and after the switch. The unit changes while the original selection stays fixed.
-
-![Detail table](screenshots/05_detail_table_open_stores.png)
-
-If a comparison is empty, clear selections, widen the radius and check peer filters. A blank mean can be correct. The [validation notes](validation.md) distinguish tests of detail selection from the public viewing experience.
+[How to read the percentages](metric-contract.md)

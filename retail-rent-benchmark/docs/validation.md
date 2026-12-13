@@ -4,25 +4,23 @@
 
 [Recorded DAX results](dax-results.csv) · [Architecture](engineering.md) · [Manual walkthrough](guide.md)
 
-## Local checks repeated on 12 December 2026
+## Release checks · 13 December 2026
 
-| Layer | Result | Failure this would catch |
+| Layer | Evidence | What it protects against |
 |---|---|---|
-| Snapshot | Eight regenerated CSVs checked against the embedded copies | Different input and model versions |
-| Geography | 900 checks across 60 candidates, three local groups and five radii (0, 500, 1,000, 5,000 and 10,000 m) | Incorrect inclusion at the distance boundary |
-| Distribution | 6,480 contexts, including 1,054 empty, 916 singleton and 2,876 with observations beyond P95 | Missing extremes or inconsistent bin totals |
-| Report metadata | Seven pages, 426 containers including controls, 31 bookmarks, 50 targeted actions and 1,138 field references | Broken references after changing a field or view |
-| Detail navigation | Eight histogram sources and four bin detail pages | Missing route from a cohort chart to its records |
+| Source | 8 embedded inputs, 60 distinct sites in 12 cities, 4,660 site-peer pairs | Incorrect snapshot and duplicate links |
+| Geography | 900 coverage checks across three local groups and five boundaries, including zero as a test case | Peers entering the wrong radius |
+| Similarity | 1,500 ranks recomputed from 223 operating stores | Ranking errors and price leakage |
+| Distribution | 6,480 simulated contexts including 1,054 empty and 916 singleton cases | Empty charts interpreted as zero rent |
+| Histogram DAX | 45 bins × 5 statistics across four groups and two units, all 225 within tolerance | Missing extremes or inconsistent membership |
+| Report metadata | 7 pages, 445 visual containers, 38 bookmarks, 70 action targets, 1,491 field references | Broken controls and references |
 
-## Recorded Power BI results
+### Independent reconciliation
 
-The CSV contains 68 earlier Desktop comparisons. All 68 have Pass = True. I checked the saved evidence and reran the local validator. I did not repeat the live DAX execution or run the warehouse SQL as part of this publication.
+I compared DAX results with calculations from synthetic source records for 60 sites × 4 radii × 2 rent sources × 2 units × 2 languages. I checked site rate, local count, mean, median, fixed-area gap and the four group means. All **17,280** comparisons passed. Absolute tolerance was PLN 0.01 for the gap and 0.000101 for the remaining numeric comparisons. Empty values had to agree. All 960 language pairs matched.
 
-* Checks 01–08 cover offer, committee application and signed-rent stages.
-* Checks 09–52 cover counts, central values, bin totals and ranking across four groups.
-* Checks 53–64 cover ledger values, filtered samples and separation between the groups.
-* Checks 65–68 follow eight stores from the first histogram bin. Their mean rate is 111.5225 per m² and their mean monthly total is 12,990.985 PLN. The symmetric difference between the two ID sets is zero. Comparing IDs catches substitutions that counts alone can miss.
+The [102 recorded DAX checks](dax-results.csv) form a separate regression suite. Tests 01-68 cover stages, filters, groups and the records carried into detail. Tests 69-102 add the decision measures and edge cases. The default fixture for the first-bin check is LOC-10001 with eight stores. The illustrated case uses LOC-10002 with nine stores.
 
-## Public viewing
+### Public demo
 
-I opened the public link without signing in and checked the selector row for LOC-10001. It showed Warsaw, PLN 174.53 per m² and PLN 16,089.92 monthly. This is a check of access and the starting example. Use the [guide](guide.md) for the other interactions.
+I verified the refresh in Power BI Service and compared published results with the local model. In the public report, LOC-10002 shows 32 nearby stores at 10 km, -5.5% for rate and +18.4% for monthly rent. Switching language preserved the selection. I followed the first rate bin to nine stores averaging 111.57 per m². These tests cover the demo snapshot. They do not measure production latency or forecast sales.
