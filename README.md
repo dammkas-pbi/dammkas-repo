@@ -10,6 +10,8 @@ Poland beat its quarterly target by five stores. One team missed by nine. Follow
 
 **[Read the case study](https://dammkas-pbi.github.io/dammkas-repo/case-studies/field-expansion-analytics/)** · [Open Expansion](https://app.powerbi.com/view?r=eyJrIjoiZTAxZGZhNzgtMzU4MS00NTJlLWI5NWQtYmQzMTNjZDYyNzE0IiwidCI6Ijk4ZWY0ZDJhLTNkMjItNDkxMy05MjJlLWY3NTQwYTc5YjNkYSJ9) · [Open Workforce](https://app.powerbi.com/view?r=eyJrIjoiZmQ2OGU5ZGMtMmZmNS00ZmNhLTg4MmMtYTk1Mzg4NTM3NDk2IiwidCI6Ijk4ZWY0ZDJhLTNkMjItNDkxMy05MjJlLWY3NTQwYTc5YjNkYSJ9) · [Technical documentation and tests](field-expansion-analytics/) · [Polski](field-expansion-analytics/README.pl.md)
 
+[Watch Expansion](https://dammkas-pbi.github.io/dammkas-repo/case-studies/field-expansion-analytics/#expansion-film) · [Watch Workforce](https://dammkas-pbi.github.io/dammkas-repo/case-studies/field-expansion-analytics/#workforce-film) · 56 seconds each · Optional EN and PL subtitles
+
 ### MetroFresh po polsku
 
 Sieć przekroczyła kwartalny plan o pięć otwarć, ale na Śląsku zabrakło dziewięciu. W obu raportach możesz wybrać PL i przejść od wyniku sieci do opóźnionych lokali oraz kosztów zespołu.

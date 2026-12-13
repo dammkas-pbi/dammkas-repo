@@ -154,48 +154,9 @@
       .result .other { margin-top: .75rem; border-top: 1px solid #66796a; padding-top: .75rem; }
       .result dd, .result .other + dd { font-size: 1.75rem; }
     }
-    .hero-links, .film-bar, .captions, .film-note { display: flex; flex-wrap: wrap; align-items: center; gap: .55rem; }
-    .hero-links { margin-top: 1.3rem; }
-    .hero-links .pill { margin-top: 0; }
-    .film { padding: clamp(2rem, 4vw, 3.8rem) 0 2rem; border-bottom: 1px solid var(--stroke); }
-    .film-inner { max-width: 67rem; margin-inline: auto; }
-    .film-bar, .film-note { justify-content: space-between; gap: 1rem; }
-    .film-bar h2 { font-size: clamp(1.65rem, 3vw, 2.45rem); }
-    .film-bar p { margin-top: .32rem; font-size: 1rem; color: var(--muted); }
-    .captions[hidden] { display: none; }
-    .captions { gap: .22rem; font-size: .92rem; font-weight: 650; }
-    .captions span { margin-right: .42rem; }
-    .captions button { font: inherit; color: inherit; cursor: pointer; min-width: 3.2rem; min-height: 2.75rem; background: transparent; border: 1px solid #bec5b5; border-radius: 2rem; }
-    .captions button:hover { background: #e4e9dc; }
-    .captions button[aria-pressed=true] { background: var(--ink); color: var(--lime); border-color: var(--ink); }
-    .film video { display: block; width: 100%; aspect-ratio: 16/9; height: auto; background: var(--ink); border: 1px solid var(--stroke); border-radius: .85rem; margin: 1.05rem 0 .85rem; }
-    .film-note { color: var(--muted); font-size: .91rem; gap: .45rem 1rem; }
-    .film-note a { font-weight: 650; color: var(--ink); }
-    .film-caption { display: none; }
-    @media (max-width: 44rem) {
-      @supports selector(video::cue) {
-        .film video.inline-caption:not(:fullscreen)::cue {
-          background: transparent;
-          color: transparent;
-          text-shadow: none;
-        }
-        .film video.inline-caption:not(:fullscreen) + .film-caption {
-          display: grid;
-          place-items: center;
-          min-height: 4.85em;
-          padding: .5em .7em;
-          margin: -.25rem 0 .85rem;
-          border-radius: .65rem;
-          font-size: 1rem;
-          line-height: 1.28;
-          text-align: center;
-          background: var(--ink);
-          color: var(--paper);
-        }
-      }
-    }
-    @media print { .film, .watch { display: none; } }
   </style>
+  <link rel="stylesheet" href="../film.css">
+  <script defer src="../film.js"></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to case study</a>
@@ -230,34 +191,6 @@
           </dl>
         </aside>
       </header>
-      <section class="film" id="film" aria-labelledby="film-title">
-        <div class="film-inner">
-          <div class="film-bar">
-            <div>
-              <h2 id="film-title">Did the sales team overspend?</h2>
-              <p>Modern and IBCS in Power BI · 58 seconds · English audio</p>
-            </div>
-            <div class="captions" role="group" aria-label="Subtitles" hidden>
-              <span>Subtitles</span>
-              <button type="button" aria-pressed="true" data-lang="">Off</button>
-              <button type="button" aria-pressed="false" aria-label="English" data-lang="en">EN</button>
-              <button type="button" aria-pressed="false" aria-label="Polski" lang="pl" data-lang="pl">PL</button>
-            </div>
-          </div>
-          <video id="walkthrough" controls playsinline preload="none" width="1920" height="1080" aria-labelledby="film-title"
-            poster="../../financial-controlling/video/cover.jpg">
-            <source src="../../financial-controlling/video/financial-controlling.mp4" type="video/mp4">
-            <track kind="subtitles" src="../../financial-controlling/video/en.vtt" srclang="en" label="English">
-            <track kind="subtitles" src="../../financial-controlling/video/pl.vtt" srclang="pl" label="Polski">
-            <a href="../../financial-controlling/video/financial-controlling.mp4">Watch the MP4</a>
-          </video>
-          <div class="film-caption" aria-hidden="true"></div>
-          <p class="film-note">
-            <span>Demo data · Selected interactions are animated for clarity.</span>
-            <a href="#decision">Check the numbers <span aria-hidden="true">↓</span></a>
-          </p>
-        </div>
-      </section>
       <section class="context" id="decision" aria-labelledby="answer">
         <div class="review-copy">
           <h2 id="answer">I would keep the rates for now.</h2>
@@ -280,6 +213,34 @@
             <p>Commissions absorbed <strong id="rate">4.49% of sales against a planned 4.78%</strong>. At the planned rate, higher sales alone would have cost more than the entire overrun.</p>
             <p>I would ask Sales to check the mix of deals and the timing of accruals before revising the forecast. These records alone cannot tell us why the effective rate fell.</p>
           </div>
+        </div>
+      </section>
+      <section class="film" id="film" aria-labelledby="film-title">
+        <div class="film-inner" data-film="financial">
+          <div class="film-bar">
+            <div>
+              <h2 id="film-title">Did the sales team overspend?</h2>
+              <p>Modern and IBCS in Power BI · 58 seconds · English audio</p>
+            </div>
+            <div class="captions" role="group" aria-label="Subtitles" hidden>
+              <span>Subtitles</span>
+              <button type="button" aria-pressed="true" data-lang="">Off</button>
+              <button type="button" aria-pressed="false" aria-label="English" data-lang="en">EN</button>
+              <button type="button" aria-pressed="false" aria-label="Polski" lang="pl" data-lang="pl">PL</button>
+            </div>
+          </div>
+          <video id="walkthrough" controls playsinline preload="none" width="1920" height="1080" aria-labelledby="film-title"
+            poster="../../financial-controlling/video/cover.jpg">
+            <source src="../../financial-controlling/video/financial-controlling.mp4" type="video/mp4">
+            <track kind="subtitles" src="../../financial-controlling/video/en.vtt" srclang="en" label="English">
+            <track kind="subtitles" src="../../financial-controlling/video/pl.vtt" srclang="pl" label="Polski">
+            <a href="../../financial-controlling/video/financial-controlling.mp4">Watch the MP4</a>
+          </video>
+          <div class="film-caption" aria-hidden="true"></div>
+          <p class="film-note">
+            <span>Demo data · Selected interactions are animated for clarity.</span>
+            <a href="#decision">Check the numbers <span aria-hidden="true">↑</span></a>
+          </p>
         </div>
       </section>
       <section class="comparison" aria-labelledby="compare">
@@ -345,45 +306,6 @@
     </footer>
   </div>
   <script>
-    const movie = document.querySelector('#walkthrough');
-    const subtitles = document.querySelector('.captions');
-    const tracks = Array.from(movie.textTracks).filter(track => track.kind === 'subtitles');
-    if (tracks.length) {
-      // Keep native tracks for fullscreen, with a larger caption below narrow inline players.
-      const inlineCaption = document.querySelector('.film-caption');
-      function paintCaption() {
-        const active = tracks.find(track => track.mode === 'showing');
-        const inline = active && !document.fullscreenElement && !movie.webkitDisplayingFullscreen
-          && document.pictureInPictureElement !== movie;
-        movie.classList.toggle('inline-caption', Boolean(inline));
-        inlineCaption.lang = active?.language || 'en';
-        inlineCaption.textContent = Array.from(active?.activeCues || [], cue => cue.text).join(' ');
-      }
-      tracks.forEach(track => track.addEventListener('cuechange', paintCaption));
-      document.addEventListener('fullscreenchange', paintCaption);
-      for (const event of ['webkitbeginfullscreen','webkitendfullscreen','enterpictureinpicture','leavepictureinpicture']) {
-        movie.addEventListener(event, paintCaption);
-      }
-      function syncSubtitles() {
-        const active = tracks.find(track => track.mode === 'showing');
-        paintCaption();
-        for (const button of subtitles.querySelectorAll('button')) {
-          button.setAttribute('aria-pressed', String(button.dataset.lang === (active?.language || '')));
-        }
-      }
-      subtitles.addEventListener('click', event => {
-        const button = event.target.closest('button');
-        if (!button) return;
-        for (const track of tracks) {
-          track.mode = track.language === button.dataset.lang ? 'showing' : 'disabled';
-        }
-        syncSubtitles();
-      });
-      movie.textTracks.addEventListener('change', syncSubtitles);
-      syncSubtitles();
-      subtitles.hidden = false;
-    }
-
     // Values in cents from the two fixed review periods in the published model.
     const windows = {
       ytd: ['Jan–Oct 2026', 525, 808827407, 699697754, 162036270, '4.49%', '4.78%'],

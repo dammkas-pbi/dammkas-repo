@@ -303,6 +303,8 @@ tbody td:last-child { font-weight: 730; }
 .report-figure img {width:100%;display:block}
 .resources .resource-links {flex-wrap:wrap}
 </style>
+  <link rel="stylesheet" href="../film.css">
+  <script defer src="../film.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to case study</a>
@@ -326,6 +328,7 @@ tbody td:last-child { font-weight: 730; }
           <div class="resource-links">
             <a class="pill primary" href="https://app.powerbi.com/view?r=eyJrIjoiZTAxZGZhNzgtMzU4MS00NTJlLWI5NWQtYmQzMTNjZDYyNzE0IiwidCI6Ijk4ZWY0ZDJhLTNkMjItNDkxMy05MjJlLWY3NTQwYTc5YjNkYSJ9" target="_blank" rel="noopener noreferrer">Open Expansion ↗</a>
             <a class="pill outlined" href="https://app.powerbi.com/view?r=eyJrIjoiZmQ2OGU5ZGMtMmZmNS00ZmNhLTg4MmMtYTk1Mzg4NTM3NDk2IiwidCI6Ijk4ZWY0ZDJhLTNkMjItNDkxMy05MjJlLWY3NTQwYTc5YjNkYSJ9" target="_blank" rel="noopener noreferrer">Open Workforce ↗</a>
+            <a class="pill outlined watch" href="#film"><span aria-hidden="true">▶</span> Watch films</a>
           </div>
           <p style="margin-top:1rem;font-size:.9rem">Synthetic data · English / Polish · No sign-in required</p>
         </div>
@@ -402,6 +405,68 @@ tbody td:last-child { font-weight: 730; }
             <dt>Check local constraints before reviewing an individual</dt>
             <dd>In People &amp; territories, choose Anna Sikora (PE053) and open her profile. She recorded 8 openings per 12 full-time equivalent months against a median of 13 among 45 peers. Two delayed sites on the list are hers, including the grid connection.</dd>
           </dl>
+        </div>
+      </section>
+      <section class="film" id="film" aria-label="MetroFresh walkthroughs">
+        <span class="film-anchor" id="expansion-film"></span>
+        <span class="film-anchor" id="workforce-film"></span>
+        <div class="film-inner">
+          <div class="film-options" role="group" aria-label="Choose a film">
+            <a class="pill" href="#expansion-film" aria-controls="expansion-player">Expansion</a>
+            <a class="pill" href="#workforce-film" aria-controls="workforce-player">Workforce</a>
+          </div>
+          <div data-film="expansion-film">
+            <div class="film-bar">
+              <div>
+                <h2 id="expansion-title">Which stores need help first?</h2>
+                <p>MetroFresh Expansion · 56 seconds · English audio</p>
+              </div>
+              <div class="captions" role="group" aria-label="Subtitles" hidden>
+                <span>Subtitles</span>
+                <button type="button" aria-pressed="true" data-lang="">Off</button>
+                <button type="button" aria-pressed="false" aria-label="English" data-lang="en">EN</button>
+                <button type="button" aria-pressed="false" aria-label="Polski" lang="pl" data-lang="pl">PL</button>
+              </div>
+            </div>
+            <video id="expansion-player" controls playsinline preload="none" width="1920" height="1080" aria-labelledby="expansion-title"
+              poster="../../field-expansion-analytics/video/expansion/cover.jpg">
+              <source src="../../field-expansion-analytics/video/expansion/expansion.mp4" type="video/mp4">
+              <track kind="subtitles" src="../../field-expansion-analytics/video/expansion/en.vtt" srclang="en" label="English">
+              <track kind="subtitles" src="../../field-expansion-analytics/video/expansion/pl.vtt" srclang="pl" label="Polski">
+              <a href="../../field-expansion-analytics/video/expansion/expansion.mp4">Watch the MP4</a>
+            </video>
+            <div class="film-caption" aria-hidden="true"></div>
+            <p class="film-note">
+              <span>Fictional people and sites · Selected interactions are animated for clarity.</span>
+              <a href="#action">Review the four sites <span aria-hidden="true">↑</span></a>
+            </p>
+          </div>
+          <div data-film="workforce-film">
+            <div class="film-bar">
+              <div>
+                <h2 id="workforce-title">What does one opening cost in payroll?</h2>
+                <p>MetroFresh Workforce · 56 seconds · English audio</p>
+              </div>
+              <div class="captions" role="group" aria-label="Subtitles" hidden>
+                <span>Subtitles</span>
+                <button type="button" aria-pressed="true" data-lang="">Off</button>
+                <button type="button" aria-pressed="false" aria-label="English" data-lang="en">EN</button>
+                <button type="button" aria-pressed="false" aria-label="Polski" lang="pl" data-lang="pl">PL</button>
+              </div>
+            </div>
+            <video id="workforce-player" controls playsinline preload="none" width="1920" height="1080" aria-labelledby="workforce-title"
+              poster="../../field-expansion-analytics/video/workforce/cover.jpg">
+              <source src="../../field-expansion-analytics/video/workforce/workforce.mp4" type="video/mp4">
+              <track kind="subtitles" src="../../field-expansion-analytics/video/workforce/en.vtt" srclang="en" label="English">
+              <track kind="subtitles" src="../../field-expansion-analytics/video/workforce/pl.vtt" srclang="pl" label="Polski">
+              <a href="../../field-expansion-analytics/video/workforce/workforce.mp4">Watch the MP4</a>
+            </video>
+            <div class="film-caption" aria-hidden="true"></div>
+            <p class="film-note">
+              <span>Fictional people and sites · Selected interactions are animated for clarity.</span>
+              <a href="#pay">Check the payroll calculation <span aria-hidden="true">↑</span></a>
+            </p>
+          </div>
         </div>
       </section>
       <section class="section decision" aria-labelledby="quality">

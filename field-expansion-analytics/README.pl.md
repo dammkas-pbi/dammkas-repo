@@ -4,6 +4,8 @@
 
 **307 otwarć przy planie 302. Dlaczego mimo to dyrektorka regionu powinna zacząć przegląd od Śląska?**
 
+[Obejrzyj Expansion](https://dammkas-pbi.github.io/dammkas-repo/case-studies/field-expansion-analytics/#expansion-film) · [Obejrzyj Workforce](https://dammkas-pbi.github.io/dammkas-repo/case-studies/field-expansion-analytics/#workforce-film) · Każdy film trwa 56 s · Angielski lektor i opcjonalne napisy PL lub EN
+
 W IV kwartale 2025 r. Śląsk otworzył 16 z 25 planowanych sklepów. Na koniec roku w przygotowaniu były tam 34 lokale. Cztery czekały na tym etapie ponad 90 dni, czyli 40% wszystkich takich spraw w kraju. Rekomenduję w pierwszej kolejności ustalić terminy usunięcia przeszkód dla tych czterech lokalizacji. Samo zwiększenie liczby zgłoszeń nie skróci oczekiwania na przyłącze energetyczne.
 
 [![Otwarcia i plan, podział regionalny i wyniki zespołów](docs/screenshots/Przegląd%20ekspansji.png)](docs/screenshots/Przegląd%20ekspansji.png)

@@ -6,6 +6,8 @@
 
 [Architecture and code](docs/engineering.md) · [Metric contract](docs/metric-contract.en.md) · [Test evidence](docs/layout-review.en.md)
 
+[Watch Expansion](https://dammkas-pbi.github.io/dammkas-repo/case-studies/field-expansion-analytics/#expansion-film) · [Watch Workforce](https://dammkas-pbi.github.io/dammkas-repo/case-studies/field-expansion-analytics/#workforce-film) · 56 seconds each · English audio with optional EN and PL subtitles
+
 I built two Power BI reports for a fictional Polish convenience chain. An expansion director can find the specific projects that need help. Finance and field managers can check how payroll, staffing and delivery compare across teams. Both reports use one semantic model and the same definition of an opening.
 
 | Explore without signing in | Try this first |

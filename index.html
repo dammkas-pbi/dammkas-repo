@@ -280,6 +280,11 @@
     }
     .case-copy p { margin-block-start: .85rem; max-inline-size: 45ch; color: var(--muted); }
     .case-actions { margin-block-start: 1.25rem; }
+    .metro-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 22rem; }
+    .metro-actions .pill { padding-inline: .5rem; text-align: center; }
+    @media (max-width: 27rem) {
+      .metro-actions .pill { font-size: .83rem; padding-inline: .25rem; }
+    }
     .case-main { background: var(--ink); color: var(--paper); }
     .case-main:hover { background: #383d30; }
     .case-report { border-color: #b7bdaf; background: transparent; }
@@ -655,8 +660,9 @@
           <div class="case-copy">
             <h3 class="case-title" id="metrofresh-question">Why review Śląsk if Poland beat its openings target?</h3>
             <p>MetroFresh opened 307 stores against a Q4 target of 302. One team missed its target by nine. I built two Power BI reports to trace the delays to individual sites and compare payroll cost per opening across teams. All data is synthetic.</p>
-            <div class="case-actions">
+            <div class="case-actions metro-actions">
               <a class="pill case-main" href="case-studies/field-expansion-analytics/index.html">Read the case study</a>
+              <a class="pill hero-secondary" href="case-studies/field-expansion-analytics/#film"><span aria-hidden="true">▶</span> Watch films</a>
               <a class="pill case-report report-open" href="https://app.powerbi.com/view?r=eyJrIjoiZTAxZGZhNzgtMzU4MS00NTJlLWI5NWQtYmQzMTNjZDYyNzE0IiwidCI6Ijk4ZWY0ZDJhLTNkMjItNDkxMy05MjJlLWY3NTQwYTc5YjNkYSJ9" target="_blank" rel="noopener noreferrer" data-report-title="MetroFresh Expansion">Open Expansion</a>
               <a class="pill case-report report-open" href="https://app.powerbi.com/view?r=eyJrIjoiZmQ2OGU5ZGMtMmZmNS00ZmNhLTg4MmMtYTk1Mzg4NTM3NDk2IiwidCI6Ijk4ZWY0ZDJhLTNkMjItNDkxMy05MjJlLWY3NTQwYTc5YjNkYSJ9" target="_blank" rel="noopener noreferrer" data-report-title="MetroFresh Workforce">Open Workforce</a>
             </div>
