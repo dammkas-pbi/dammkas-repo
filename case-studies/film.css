@@ -51,3 +51,17 @@
   .film-options { gap:.4rem; }
   .film-options a { flex:1; padding-inline:.55rem; }
 }
+
+.film video { max-inline-size: 100%; }
+.report-zoom {
+  position: fixed; inset: 0; margin: auto; padding: 0; color: var(--ink); background: var(--paper);
+  border: none; border-radius: 1rem; width: min(96vw, 128rem); max-width: 96vw; max-height: 96dvh;
+}
+.report-zoom::backdrop { background: rgb(16 19 13 / 76%); }
+.report-zoom header { display:flex; align-items:center; justify-content:flex-end; padding:.45rem; gap:.45rem; }
+.report-zoom button { font:inherit; font-weight:650; color:inherit; background:none; border:1px solid #bec5b5; border-radius:2rem; min-height:2.75rem; padding:.4rem 1rem; cursor:pointer; }
+.report-zoom button:last-child { background:var(--ink); color:var(--paper); }
+.report-zoom div { overflow:auto; max-height:calc(96dvh - 4.25rem); }
+.report-zoom img { display:block; width:100%; height:auto; max-height:calc(96dvh - 4.25rem); object-fit:contain; cursor:zoom-in; }
+.report-zoom .magnified img { width:max(155%, 78rem); max-width:none; max-height:none; cursor:zoom-out; }
+html:has(.report-zoom[open]) { overflow:hidden; }

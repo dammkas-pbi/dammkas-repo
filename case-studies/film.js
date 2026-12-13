@@ -68,3 +68,44 @@
   window.addEventListener('hashchange', showFilm);
   showFilm();
 })();
+
+// Keep the embedded version visible while the full-resolution image loads.
+(() => {
+  const pl = document.documentElement.lang === 'pl';
+  const dialog = document.createElement('dialog');
+  dialog.className = 'report-zoom';
+  dialog.innerHTML = '<header><button type="button"></button><button type="button" autofocus></button></header><div tabindex="0"></div>';
+  const [toggle, close] = dialog.querySelectorAll('button');
+  const view = dialog.querySelector('div');
+  const img = new Image();
+  const label = pl ? 'Powiększ' : 'Zoom in';
+  close.textContent = pl ? 'Zamknij' : 'Close';
+  function zoom(active) {
+    view.classList.toggle('magnified', active);
+    toggle.textContent = active ? (pl ? 'Dopasuj' : 'Fit to window') : label;
+    if (!active) view.scrollTo(0,0);
+  }
+  toggle.onclick = img.onclick = () => zoom(!view.classList.contains('magnified'));
+  close.onclick = () => dialog.close();
+  dialog.onclick = e => { if (e.target === dialog) dialog.close(); };
+  let full;
+  dialog.onclose = () => { full = null; img.remove(); img.removeAttribute('src'); };
+  document.body.append(dialog);
+  for (const link of document.querySelectorAll('figure a[href]')) {
+    const preview = link.closest('figure').querySelector('img');
+    if (!preview || !/\.(png|jpe?g)$/i.test(link.pathname)) continue;
+    link.addEventListener('click', event => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button) return;
+      event.preventDefault();
+      view.append(img);
+      img.src = preview.src;
+      img.alt = preview.alt;
+      dialog.setAttribute('aria-label', preview.alt);
+      zoom(false);
+      dialog.showModal();
+      const request = full = new Image();
+      request.onload = () => { if (request === full && dialog.open) img.src = request.src; };
+      request.src = link.href;
+    });
+  }
+})();
