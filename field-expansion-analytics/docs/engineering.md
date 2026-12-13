@@ -24,6 +24,8 @@ Python generates five related snapshots with stable identifiers. The build compr
 
 **Why the grain matters.** L00083 entered preparation in December 2024, opened in January 2025 and generated three payments in February. Joining the bonus rows directly to the site list would repeat its opening and fit-out cost three times. The model calculates those outcomes from sites and recipient payments from bonuses.
 
+[Try the standalone SQL example](opening-grain.sql). One opening has three payments. With these illustrative amounts, the fit-out cost should be PLN 300,000 and bonuses should total PLN 6,000. Run the query in SQLite and look for PASS.
+
 ## 3. Relationships and derived tables
 
 Arrows show the eight main filter paths from the one side to the many side. The diagram omits date selectors, measure storage, disconnected helpers and the language layer.

@@ -4,7 +4,7 @@
 
 [Open the report](https://app.powerbi.com/view?r=eyJrIjoiMjUxMWU1YTQtZTQ5My00NDZhLTliMzAtMWY2N2UwMDc5MjBhIiwidCI6Ijk4ZWY0ZDJhLTNkMjItNDkxMy05MjJlLWY3NTQwYTc5YjNkYSJ9) · [Film with optional subtitles](https://dammkas-pbi.github.io/dammkas-repo/case-studies/retail-rent-benchmark/#film)
 
-1. Select the **LOC-10002** row, Oak Street 31, Warsaw. Click **Compare rents (LOC-10002)**. The footer switches the report language. The first example button may point to a different Warsaw property, so use the ID.
+1. Choose **Show case · LOC-10002**. Select the Oak Street 31 row in Warsaw and choose **Compare rents (LOC-10002)**. Use the footer to switch languages.
 
 [![LOC-10002 · Warsaw](screenshots/01_location_selector.png)](screenshots/01_location_selector.png)
 

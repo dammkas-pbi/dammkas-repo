@@ -302,10 +302,14 @@ tbody td:last-child { font-weight: 730; }
 .decision-result a{color:inherit}
 .report-figure img {width:100%;display:block}
 .resources .resource-links {flex-wrap:wrap}
+@media (max-width: 32rem) {
+      .site-header .navigation { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.38rem; width:100%; margin-top:.5rem }
+      .site-header .navigation .pill { justify-content:center; text-align:center; font-size:.84rem; padding-inline:.2rem; min-height:2.6rem }
+    }
 </style>
   <link rel="stylesheet" href="../film.css">
   <script defer src="../film.js"></script>
-</head>
+<style>.site-footer{display:flex;flex-wrap:wrap;gap:.8rem 1.3rem;align-items:center}</style></head>
 <body>
   <a class="skip-link" href="#main">Skip to case study</a>
   <div class="site">
@@ -515,7 +519,7 @@ tbody td:last-child { font-weight: 730; }
       }));
       switcher.hidden = false;
     </script>
-    <footer class="site-footer">
+    <footer class="site-footer"><a href="https://www.linkedin.com/in/damian-kasperski-2b4ba0177/" target="_blank" rel="noopener noreferrer">Discuss a similar project on LinkedIn ↗</a><a href="https://github.com/dammkas-pbi/dammkas-repo/blob/main/field-expansion-analytics/docs/layout-review.en.md" target="_blank" rel="noopener noreferrer">Review the checks ↗</a>
       <a href="../../index.html#business-cases">← Back to business cases</a>
       <a href="../../index.html#reports">Browse interactive reports</a>
     </footer>

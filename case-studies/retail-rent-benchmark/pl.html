@@ -352,7 +352,11 @@ tbody td:last-child { font-weight: 730; }
 #comparison td:nth-child(8)::before{content:"PSS (m²)"}#comparison td:nth-child(9)::before{content:"zł / m² PSS"}#comparison td:nth-child(10)::before{content:"Odchylenie"}}
 </style>
 <link rel="stylesheet" href="../film.css"><script defer src="../film.js"></script>
-</head>
+<style>
+  .choices-filter:not([hidden]){display:flex;gap:.45rem;flex-wrap:wrap}
+  .choices-filter .pill[aria-pressed=true]{background:var(--lime,#e6fa6b);color:#181b14;border-color:#bac94d}
+  .portfolio .toolbar{display:flex;gap:.5rem;flex-wrap:wrap;justify-content:space-between}
+  </style><style>.site-footer{display:flex;flex-wrap:wrap;gap:.8rem 1.3rem;align-items:center}</style></head>
 <body>
   <a class="skip-link" href="#main">Przejdź do analizy</a>
   <div class="site">
@@ -417,13 +421,13 @@ tbody td:last-child { font-weight: 730; }
 <div class="table-wrap"><table><caption>Stawka 138,61 zł/m² na tle każdej grupy</caption><thead><tr><th>Grupa</th><th class="num">N</th><th class="num">Średnia<small>PLN/m²</small></th><th class="num">Odchylenie</th></tr></thead><tbody><tr><th scope="row">Sklepy w okolicy</th><td class="num">32</td><td class="num">146,65</td><td class="num good">-5,5%</td></tr><tr><th scope="row">Podobne sklepy w Polsce</th><td class="num">25</td><td class="num">125,85</td><td class="num bad">+10,1%</td></tr><tr><th scope="row">Oferty najmu</th><td class="num">30</td><td class="num">155,27</td><td class="num good">-10,7%</td></tr><tr><th scope="row">Zatwierdzone projekty</th><td class="num">24</td><td class="num">148,86</td><td class="num good">-6,9%</td></tr></tbody></table></div></section>
 <section class="section method" id="method"><h2>Od średniej do pojedynczej umowy</h2>
 <div class="method-grid"><figure class="report-figure method-figure"><a class="image-link" href="../../retail-rent-benchmark/docs/screenshots/03_benchmark_open_stores.png"><img width="3840" height="2160" alt="Histogram, mapa i porównanie sklepów w okolicy" src="../../retail-rent-benchmark/docs/screenshots/03_benchmark_open_stores.png" loading="lazy"></a><figcaption>Sklepy w okolicy · Stawka za m² <a href="../../retail-rent-benchmark/docs/screenshots/03_benchmark_open_stores.png">Powiększ ↗</a></figcaption></figure>
-<dl class="choices"><dt>01 · Wybierz LOC-10002</dt><dd>W stopce raportu wybierz <strong>PL</strong>. Kliknij <strong>Porównaj czynsze</strong> i zostaw umowy indeksowane w promieniu 10 km. Przełącz widok na Miesięcznie. Trzy górne karty zachowują stały metraż, a tabela zmienia jednostkę.</dd>
+<dl class="choices"><dt>01 · Wybierz LOC-10002</dt><dd>W stopce raportu wybierz <strong>PL</strong>. Kliknij <strong>Pokaż przykład · LOC-10002</strong>, zaznacz wiersz Oak Street 31, wybierz <strong>Porównaj czynsze</strong> i zostaw umowy indeksowane w promieniu 10 km. Przełącz widok na Miesięcznie. Trzy górne karty zachowują stały metraż, a tabela zmienia jednostkę.</dd>
 <dt>02 · Zaznacz pierwszy słupek</dt><dd>Wróć do stawki za m² i otwórz Sklepy w okolicy. Pierwszy słupek obejmuje dziewięć sklepów. Zaznacz go i przejdź do szczegółów, żeby sprawdzić warunki najmu.</dd>
 <dt>03 · Sprawdź podstawę procentu</dt><dd>Lokal jest o 5,5% tańszy od średniej. Średnia jest o 5,8% wyższa od stawki lokalu. Podstawa zmienia się ze 146,65 zł na 138,61 zł.</dd></dl></div></section>
 <section class="section method portfolio" id="sites"><h2>Kiedy porównania prowadzą do różnych wniosków?</h2>
 <p>W 20 z 60 lokalizacji stawka i miesięczny czynsz są po przeciwnych stronach odpowiednich średnich. W sześciu przypadkach niższej stawce towarzyszy wyższy czynsz, w czternastu jest odwrotnie. Trzy ostatnie kolumny pokazują PSS, miesięczny koszt za m² PSS i jego odchylenie od średniej lokalnej. Każdy wiersz uwzględnia umowy indeksowane do 10 km i rzeczywiste metraże.</p>
 <p>Dla porównania w Bydgoszczy (LOC-10054) stawka za m² PC jest o 0,5% niższa od średniej 16 sklepów, ale koszt za m² PSS jest o 2,6% wyższy. Z 7,83 m² dodatkowej powierzchni tylko 4,01 m² przypada na salę sprzedaży.</p>
-<div class="toolbar"><button class="pill" hidden id="switch" aria-controls="comparison"></button><output aria-live="polite"></output></div>
+<p>W trzech lokalach ocena stawki zmienia się po przeliczeniu czynszu z m² powierzchni całkowitej (PC) na m² sali sprzedaży (PSS). Wybierz drugi filtr, aby zobaczyć te lokale.</p><div class="toolbar"><div class="choices-filter" role="group" aria-label="Porównaj odchylenia" hidden><button type="button" class="pill" data-mode="bill" aria-controls="comparison" aria-pressed="false">Stawka a rachunek · 20</button><button type="button" class="pill" data-mode="area" aria-controls="comparison" aria-pressed="false">PC a PSS · 3</button><button type="button" class="pill" data-mode="all" aria-controls="comparison" aria-pressed="false">Wszystkie · 60</button></div><output aria-live="polite"></output></div>
 <div class="table-scroll" role="region" aria-label="Porównania lokali" tabindex="0"><table id="comparison"><thead><tr><th scope="col">Lokal</th><th scope="col">Miasto</th><th scope="col">PC (m²)</th><th scope="col">Sklepy</th><th scope="col">Stawka a średnia</th><th scope="col">Czynsz a średnia</th><th scope="col">Różnica (zł/mies.)</th><th scope="col">PSS (m²)</th><th scope="col">zł / m² PSS</th><th scope="col">Odchylenie</th></tr></thead><tbody>
 <tr  data-flip="0"><th scope="row">LOC-10001</th><td>Warszawa</td><td>92,19</td><td>30</td><td class="bad">+17,8%</td><td>+1,9%</td><td>+306,89</td><td>74,11</td><td>217,11</td><td class="bad">+13,8%</td></tr>
 <tr class="focus" data-flip="1"><th scope="row">LOC-10002</th><td>Warszawa</td><td>132,85</td><td>32</td><td class="good">-5,5%</td><td>+18,4%</td><td>+2 857,15</td><td>108,67</td><td>169,45</td><td class="good">-10,3%</td></tr>
@@ -489,15 +493,24 @@ tbody td:last-child { font-weight: 730; }
 <section class="resources" id="resources"><h2>Jak zweryfikowałem wyniki</h2>
 <p>Sprawdziłem dziewięć miar dla 1 920 kombinacji filtrów na podstawie syntetycznych danych wejściowych. Wszystkie 17 280 porównań przeszło test. Zweryfikowałem też 36 480 wartości dla czterech wariantów doboru sklepów według PSS. Przeliczyłem też odległości i zweryfikowałem 1 500 pozycji rankingu podobieństwa. Dane syntetyczne przedstawiają stan na 1 listopada 2026 r. To porównanie scenariuszy. Faktyczne oszczędności zależałyby od uzgodnionych warunków umowy.</p>
 <div class="resource-links"><a class="pill primary" href="https://app.powerbi.com/view?r=eyJrIjoiMjUxMWU1YTQtZTQ5My00NDZhLTliMzAtMWY2N2UwMDc5MjBhIiwidCI6Ijk4ZWY0ZDJhLTNkMjItNDkxMy05MjJlLWY3NTQwYTc5YjNkYSJ9" target="_blank" rel="noopener">Otwórz raport ↗</a><a class="pill outlined" href="https://github.com/dammkas-pbi/dammkas-repo/tree/main/retail-rent-benchmark">English documentation ↗</a><a class="pill outlined" lang="pl" href="https://github.com/dammkas-pbi/dammkas-repo/blob/main/retail-rent-benchmark/README.pl.md">Dokumentacja po polsku ↗</a></div></section>
-</main><footer class="site-footer"><a href="../../index.html#business-cases">← Wróć do analiz</a><a href="../../index.html#reports">Zobacz raporty</a></footer></div>
+</main><footer class="site-footer"><a href="https://www.linkedin.com/in/damian-kasperski-2b4ba0177/" target="_blank" rel="noopener noreferrer">Porozmawiajmy na LinkedIn ↗</a><a href="https://github.com/dammkas-pbi/dammkas-repo/blob/main/retail-rent-benchmark/docs/validation.pl.md" target="_blank" rel="noopener noreferrer">Sprawdź wyniki ↗</a><a href="../../index.html#business-cases">← Wróć do analiz</a><a href="../../index.html#reports">Zobacz raporty</a></footer></div>
 <script>
-const toggle=document.querySelector('#switch'), list=[...document.querySelectorAll('#comparison tbody tr')], scrollBox=document.querySelector('.table-scroll');
-function show(all){
- list.forEach(row=>row.hidden=!all && row.dataset.flip==='0');
- toggle.textContent=all?'Pokaż tylko 20 zmian znaku':'Pokaż wszystkie 60 lokalizacji';
- document.querySelector('output').textContent=list.filter(r=>!r.hidden).length+' / '+list.length;
- scrollBox.scrollTop=0;
+const controls=document.querySelector('.choices-filter');
+const entries=[...document.querySelectorAll('#comparison tbody tr')];
+const percent=cell=>Number.parseFloat(cell.textContent.replace('−','-').replace(',','.'));
+function show(mode){
+ let count=0;
+ for(const row of entries){
+  const area=percent(row.cells[4])*percent(row.cells[9])<0;
+  row.hidden=mode==='bill'?row.dataset.flip!=='1':mode==='area'?!area:false;
+  if(!row.hidden)count++;
+ }
+ controls.querySelectorAll('button').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.mode===mode)));
+ document.querySelector('.toolbar output').textContent=count+' / '+entries.length;
+ document.querySelector('.table-scroll').scrollTop=0;
 }
-toggle.hidden=false;let all=false;toggle.onclick=()=>show(all=!all);show(false);
+controls.hidden=false;
+controls.querySelectorAll('button').forEach(button=>button.onclick=()=>show(button.dataset.mode));
+show('bill');
 </script>
 </body></html>

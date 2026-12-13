@@ -24,6 +24,8 @@ Python generuje pięć powiązanych zbiorów ze stałymi identyfikatorami. Proce
 
 **Dlaczego to ważne?** L00083 wszedł w przygotowanie w grudniu 2024 r., otworzył się w styczniu 2025 r. i wygenerował trzy wypłaty w lutym. Proste połączenie wierszy premii z lokalami powieliłoby otwarcie i koszt adaptacji trzykrotnie. Wyniki lokalizacji liczę z tabeli lokali, a wypłaty z tabeli premii.
 
+[Uruchom samodzielny przykład SQL](opening-grain.sql). Trzy płatności i jedno otwarcie. Kwoty są ilustracyjne. Po agregacji koszt adaptacji to 300 000 zł, a suma premii to 6 000 zł. Wynik powinien zawierać PASS.
+
 ## 3. Relacje i tabele pochodne
 
 Strzałki pokazują osiem głównych ścieżek filtrowania od strony „jeden” do strony „wiele”. Dla czytelności pominąłem selektory dat, tabelę miar, odłączone tabele pomocnicze i warstwę językową.

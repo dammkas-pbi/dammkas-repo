@@ -4,7 +4,7 @@
 
 [Otwórz raport](https://app.powerbi.com/view?r=eyJrIjoiMjUxMWU1YTQtZTQ5My00NDZhLTliMzAtMWY2N2UwMDc5MjBhIiwidCI6Ijk4ZWY0ZDJhLTNkMjItNDkxMy05MjJlLWY3NTQwYTc5YjNkYSJ9) · [Film z opcjonalnymi napisami](https://dammkas-pbi.github.io/dammkas-repo/case-studies/retail-rent-benchmark/pl.html#film)
 
-1. W stopce wybierz **PL**. Zaznacz wiersz **LOC-10002**, Oak Street 31, Warszawa. Kliknij **Porównaj czynsze**. Kieruj się identyfikatorem, bo przycisk z przykładem warszawskim może wskazywać inny lokal.
+1. W stopce wybierz **PL**, a następnie **Pokaż przykład · LOC-10002**. Zaznacz wiersz Oak Street 31 w Warszawie i wybierz **Porównaj czynsze (LOC-10002)**.
 
 [![LOC-10002 · Warsaw](screenshots/01_location_selector.png)](screenshots/01_location_selector.png)
 

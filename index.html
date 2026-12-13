@@ -4,10 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#edede9">
-  <meta name="description" content="Explore Damian Kasperski's Power BI portfolio. Evaluate a retail lease, explain a revenue variance, or browse interactive reports in finance, sales, and operations.">
+  <meta name="description" content="Damian Kasperski’s Power BI portfolio. Explore store openings, lease decisions and sales commissions through three business cases, interactive reports and technical checks.">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Damian Kasperski | BI &amp; Analytics">
-  <meta property="og:description" content="Explore a Warsaw lease negotiation and two ways to explain a revenue variance, with interactive Power BI reports for each case.">
+  <meta property="og:description" content="Explore three Power BI projects covering retail expansion, lease decisions and financial controlling. See how each result was checked.">
+  <meta property="og:image" content="https://dammkas-pbi.github.io/dammkas-repo/field-expansion-analytics/docs/screenshots/metrofresh-expansion-4k.png">
+  <meta property="og:image:alt" content="MetroFresh store openings and regional performance in Power BI">
+  <meta property="og:url" content="https://dammkas-pbi.github.io/dammkas-repo/">
   <title>Damian Kasperski | BI &amp; Analytics</title>
   <link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAIESURBVHhe7ZetTgNREEZ5CAQJBofDkJAQBAJTgQCBqEBUkKBJ8IQX6AOAJsGS4FAYDAZHggWLR0E+0eRy7rC73Z+bkhlxRL+Zve2e3t3ZXfr4Ovn2zBIDb4QABt4IAQy8EQIYeCMEMPBGCGDgjRDAwBshgIE3QgADb4QABt4IAQy8EQIYtOHh+aiSt89JdowFj2NdPL2OG/U1pRcBK6vLjTi/2K78wexnXSfPnun1XtY3D0UFzJAIa1ewj/XxZONXfXSwnvXMyyAC9ENnsJb21K2T1q5uR1n95f04W2NeBhHAura9/i326aSarKMTZe3mfj/7njYUESC05Slha2et0TrcSadnm9n6bSkmQGgnsFc3tqp19E+nmaRZ94+2FBUgdAJpb3oZcB2dKLOqKdKG4gK4ndMxxnU0Lf7q7YuFFkD6uOuThRbAXmt0dqW4AE6CqnuA9eTH0dmVogKseV43BbRDmKfHdKWoAM3vtK/pcwB3jT73NQqLCbD+ST7NsT7LrUvhcrqbfUcbBhGQvqrqmuXsFxpxdeukNUtgH88Egwiowzp5a520pi1viex6KRQXUHUXZy/r1qN01/eCXgSkr78W2r53j4fZcYTHsS60Fvu6TIVeBPxnQgADb4QABt4IAQy8EQIYeCMEMPBGCGDgjRDAwBshgIE3QgADb4QABt5wL+AHRQejzhopJ4cAAAAASUVORK5CYII=">
   <style>
@@ -610,6 +613,40 @@
       :root { scroll-behavior: auto; }
       *, *::before, *::after { transition: none !important; }
     }
+
+    .training {border-top:1px solid var(--stroke);padding:.75rem 0;font-size:.95rem}
+    .training p {margin:.3rem 0 0;color:var(--muted);font-size:.9rem;line-height:1.55}
+    .training a,.contact a,.preview-case {text-underline-offset:.18em;font-weight:650}
+    .contact,.preview-info {display:flex;align-items:center;gap:.45rem 1rem;flex-wrap:wrap}
+    .preview-info {font-size:.84rem}
+    .contact {margin-inline-start:auto}
+    .mobile-guide .report-viewport {height:auto;min-height:0;border:0;background:transparent}
+    .mobile-content {display:grid;gap:1rem;padding:.45rem .1rem;line-height:1.45}
+    .mobile-content img {width:100%;border-radius:.5rem}
+    .mobile-content small {color:var(--muted)}
+    .extra-title {font-size:clamp(1.7rem,3vw,2.5rem);letter-spacing:-.045em;line-height:1.15;margin-top:3rem}
+    .reel-track {width:200%}
+    .reel-thumb {width:10%}
+    .reel-thumb:last-child {padding-inline-end:0}
+    @media (min-width: 60rem) {
+      .report-grid {grid-template-columns: repeat(6,minmax(0,1fr))}
+      .report-card {grid-column:span 2}
+      .report-grid[data-count="2"] .report-card,.featured-grid[data-count="5"] .report-card:nth-child(n+4) {grid-column:span 3}
+      .report-title {font-size:clamp(1.35rem,1.9vw,1.68rem)}
+    }
+    @media (max-width: 42rem) {
+      .hero-actions .pill {font-size:.82rem;padding-inline:.85rem}
+      .hero-actions .hero-cta {width:100%;justify-content:center}
+      .hero-actions .hero-secondary {flex:1;justify-content:center}
+      .contact {margin-inline:0;width:100%;order:3;justify-content:space-between}
+      .preview-info {display:grid;gap:.1rem;font-size:.78rem}
+      .reel-tools {gap:.2rem}
+      .reel-control {width:2.4rem;min-width:2.4rem;min-height:2.4rem}
+    }
+    @media (max-width: 32rem) {
+      .site-header .navigation { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.38rem; width:100%; margin-top:.5rem }
+      .site-header .navigation .pill { justify-content:center; text-align:center; font-size:.84rem; padding-inline:.2rem; min-height:2.6rem }
+    }
   </style>
 </head>
 <body id="top">
@@ -632,13 +669,14 @@
           <p class="hero-role">Business Intelligence &amp; Analytics</p>
           <p class="hero-description">I build end-to-end BI solutions that help businesses understand performance, identify opportunities and make better decisions.</p>
           <div class="hero-actions">
-            <a class="pill hero-cta" href="#business-cases">Explore business cases</a>
-            <a class="pill hero-secondary" href="#reports">Browse interactive reports</a>
+            <a class="pill hero-cta" href="#business-cases">Explore 3 business cases</a>
+            <a class="pill hero-secondary" href="#how-i-work">How I work</a>
+            <a class="pill hero-secondary" href="https://github.com/dammkas-pbi/dammkas-repo" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
           </div>
         </div>
         <section class="hero-feature" id="report-previews" aria-label="Report previews">
           <div class="reel-tools" hidden>
-            <span class="reel-count" aria-hidden="true"></span>
+            <div class="preview-info"><span class="reel-count" aria-hidden="true"></span><a class="preview-case" href="case-studies/field-expansion-analytics/">Read case study</a></div>
             <div class="reel-controls">
               <button class="reel-control reel-toggle" type="button" aria-label="Pause automatic previews" title="Pause automatic previews"></button>
               <button class="reel-control reel-previous" type="button" aria-label="Previous report" title="Previous report"><span aria-hidden="true">←</span></button>
@@ -646,7 +684,7 @@
             </div>
           </div>
           <a class="reel-link" href="#reports">
-            <span class="hero-mount"><img class="report-image" src="field-expansion-analytics/docs/screenshots/metrofresh-expansion-4k.png" width="3840" height="2160" alt="" fetchpriority="high"></span>
+            <span class="hero-mount"><img class="report-image" src="previews/metrofresh-expansion-1440.webp" width="3840" height="2160" alt="" fetchpriority="high"></span>
             <span class="featured-caption"><span class="reel-title">Browse interactive reports</span><span class="arrow-circle" aria-hidden="true">↗</span></span>
             <span class="reel-window" aria-hidden="true" hidden><span class="reel-track"></span></span>
           </a>
@@ -669,11 +707,11 @@
           </div>
           <div class="case-art case-pair">
             <figure>
-              <img src="field-expansion-analytics/docs/screenshots/metrofresh-expansion-4k.png" width="3840" height="2160" alt="Store openings against monthly targets and regional gaps." loading="lazy" decoding="async">
+              <img src="previews/metrofresh-expansion-1440.webp" srcset="previews/metrofresh-expansion-760.webp 760w, previews/metrofresh-expansion-1440.webp 1440w" sizes="(max-width: 42rem) 90vw, (max-width: 88rem) 47vw, 680px" width="3840" height="2160" alt="Store openings against monthly targets and regional gaps." loading="lazy" decoding="async">
               <figcaption>MetroFresh Expansion</figcaption>
             </figure>
             <figure>
-              <img src="field-expansion-analytics/docs/screenshots/metrofresh-workforce-4k.png" width="3840" height="2160" alt="Team productivity, bonuses and payroll per opening." loading="lazy" decoding="async">
+              <img src="previews/metrofresh-workforce-1440.webp" srcset="previews/metrofresh-workforce-760.webp 760w, previews/metrofresh-workforce-1440.webp 1440w" sizes="(max-width: 42rem) 90vw, (max-width: 88rem) 47vw, 680px" width="3840" height="2160" alt="Team productivity, bonuses and payroll per opening." loading="lazy" decoding="async">
               <figcaption>MetroFresh Workforce</figcaption>
             </figure>
           </div>
@@ -681,210 +719,37 @@
         <article class="case-feature" aria-labelledby="lease-question">
           <div class="case-copy">
             <h3 class="case-title" id="lease-question">Can a lower rate per m² mean higher rent?</h3>
-            <p>The Warsaw site costs 18.4% more per month than nearby stores. Almost all the extra space is on the sales floor. How does the deal look against stores of a similar size?</p>
+            <p>A Warsaw site costs 18.4% more per month than nearby stores, yet rent per square metre of selling space is 10.3% lower. I’d take the site to a full investment review.</p>
             <div class="case-actions">
               <a class="pill case-main" href="case-studies/retail-rent-benchmark/index.html">Read the case study</a>
+              <a class="pill hero-secondary" href="case-studies/retail-rent-benchmark/#film"><span aria-hidden="true">▶</span> Watch film · 56s</a>
               <a class="pill case-report report-open" href="https://app.powerbi.com/view?r=eyJrIjoiMjUxMWU1YTQtZTQ5My00NDZhLTliMzAtMWY2N2UwMDc5MjBhIiwidCI6Ijk4ZWY0ZDJhLTNkMjItNDkxMy05MjJlLWY3NTQwYTc5YjNkYSJ9" target="_blank" rel="noopener noreferrer" data-report-title="Retail Rent Benchmark">Open live report</a>
             </div>
           </div>
           <figure class="case-art">
-            <img src="retail-rent-benchmark/docs/screenshots/02_executive_one_pager.png" width="3840" height="2160" alt="MetroFresh compares the Warsaw site with 32 nearby stores. The monthly gap is PLN 2,857 at actual floor areas." loading="lazy" decoding="async">
+            <img src="previews/retail-rent-benchmark-1440.webp" srcset="previews/retail-rent-benchmark-760.webp 760w, previews/retail-rent-benchmark-1440.webp 1440w" sizes="(max-width: 42rem) 90vw, (max-width: 88rem) 47vw, 680px" width="3840" height="2160" alt="MetroFresh compares the Warsaw site with 32 nearby stores. The monthly gap is PLN 2,857 at actual floor areas." loading="lazy" decoding="async">
           </figure>
         </article>
         <article class="case-feature" aria-labelledby="controlling-question">
           <div class="case-copy">
             <h3 class="case-title" id="controlling-question">Should we cut sales commissions in Germany?</h3>
-            <p>Group operating profit beat plan by $46.69m, yet sales commissions in Germany ran $1.09m over budget. I used two Power BI reports and one shared model to trace the difference to 525 records and check what higher sales explain.</p>
+            <p>Group operating profit beat plan by $46.69m, yet sales commissions in Germany ran $1.09m over budget. At the planned rate, sales growth alone would have added $1.62m. I checked 525 records to see whether a rate cut made sense.</p>
             <div class="case-actions">
-              <a class="pill case-main" href="case-studies/financial-controlling/index.html">Explore the controlling case</a>
+              <a class="pill case-main" href="case-studies/financial-controlling/index.html">Read the case study</a>
               <a class="pill hero-secondary" href="case-studies/financial-controlling/#film"><span aria-hidden="true">▶</span> Watch film · 58s</a>
             </div>
           </div>
           <div class="case-art case-pair">
             <figure>
-              <img src="ibcs.jpg" width="1440" height="810" alt="IBCS operating expenses by month and department, with dollar and percentage variances." loading="lazy" decoding="async">
+              <img src="previews/ibcs-financial-controlling-1440.webp" srcset="previews/ibcs-financial-controlling-760.webp 760w, previews/ibcs-financial-controlling-1440.webp 1440w" sizes="(max-width: 42rem) 90vw, (max-width: 88rem) 47vw, 680px" width="1440" height="810" alt="IBCS operating expenses by month and department, with dollar and percentage variances." loading="lazy" decoding="async">
               <figcaption>IBCS Financial Controlling</figcaption>
             </figure>
             <figure>
-              <img src="executive.jpg" width="1440" height="810" alt="P&amp;L Flow traces revenue through costs and tax to net profit." loading="lazy" decoding="async">
+              <img src="previews/modern-executive-controlling-1440.webp" srcset="previews/modern-executive-controlling-760.webp 760w, previews/modern-executive-controlling-1440.webp 1440w" sizes="(max-width: 42rem) 90vw, (max-width: 88rem) 47vw, 680px" width="1440" height="810" alt="P&amp;L Flow traces revenue through costs and tax to net profit." loading="lazy" decoding="async">
               <figcaption>Modern Executive Controlling</figcaption>
             </figure>
           </div>
         </article>
-      </section>
-
-      <section class="reports" id="reports" aria-labelledby="reports-title">
-        <h2 class="section-heading" id="reports-title">Interactive reports</h2>
-        <p class="section-description">Filter by topic and choose a report to explore it in Power BI.</p>
-        <div class="report-toolbar" id="report-toolbar" hidden>
-          <div class="filters" role="group" aria-label="Filter reports by topic">
-            <button class="pill filter" type="button" data-filter="all" aria-pressed="true" aria-controls="report-grid">All reports</button>
-            <button class="pill filter" type="button" data-filter="expansion" aria-pressed="false" aria-controls="report-grid">Retail expansion</button>
-            <button class="pill filter" type="button" data-filter="finance" aria-pressed="false" aria-controls="report-grid">Finance</button>
-            <button class="pill filter" type="button" data-filter="sales" aria-pressed="false" aria-controls="report-grid">Sales</button>
-            <button class="pill filter" type="button" data-filter="operations" aria-pressed="false" aria-controls="report-grid">Operations</button>
-          </div>
-          <p class="filter-status" id="filter-status" role="status"></p>
-        </div>
-        <div class="report-grid" id="report-grid">
-          <article class="report-card" id="metrofresh-expansion" data-category="expansion operations" aria-labelledby="metrofresh-expansion-title">
-            <a class="report-link report-open" href="https://app.powerbi.com/view?r=eyJrIjoiZTAxZGZhNzgtMzU4MS00NTJlLWI5NWQtYmQzMTNjZDYyNzE0IiwidCI6Ijk4ZWY0ZDJhLTNkMjItNDkxMy05MjJlLWY3NTQwYTc5YjNkYSJ9" target="_blank" rel="noopener noreferrer" aria-label="Open report: MetroFresh Expansion">
-              <span class="report-mount">
-                <img class="report-image" src="field-expansion-analytics/docs/screenshots/metrofresh-expansion-4k.png" width="3840" height="2160" loading="lazy" decoding="async" alt="">
-              </span>
-              <div class="report-body">
-                <h3 class="report-title" id="metrofresh-expansion-title">MetroFresh Expansion</h3>
-                <p class="report-description">Compare openings with plan, find delayed sites and check how third-month sales compare with investment forecasts.</p>
-                <ul class="tags"><li>Retail expansion</li><li>Site pipeline</li></ul>
-                <span class="pill report-cta">Open report <span class="arrow" aria-hidden="true">↗</span></span>
-              </div>
-            </a>
-            <a class="related-case" href="case-studies/field-expansion-analytics/index.html">Read the MetroFresh case study</a>
-          </article>
-
-          <article class="report-card" id="metrofresh-workforce" data-category="expansion finance operations" aria-labelledby="metrofresh-workforce-title">
-            <a class="report-link report-open" href="https://app.powerbi.com/view?r=eyJrIjoiZmQ2OGU5ZGMtMmZmNS00ZmNhLTg4MmMtYTk1Mzg4NTM3NDk2IiwidCI6Ijk4ZWY0ZDJhLTNkMjItNDkxMy05MjJlLWY3NTQwYTc5YjNkYSJ9" target="_blank" rel="noopener noreferrer" aria-label="Open report: MetroFresh Workforce">
-              <span class="report-mount">
-                <img class="report-image" src="field-expansion-analytics/docs/screenshots/metrofresh-workforce-4k.png" width="3840" height="2160" loading="lazy" decoding="async" alt="">
-              </span>
-              <div class="report-body">
-                <h3 class="report-title" id="metrofresh-workforce-title">MetroFresh Workforce</h3>
-                <p class="report-description">Explore field teams, compare payroll per opening and see how a representative performs against peers in similar markets.</p>
-                <ul class="tags"><li>Retail expansion</li><li>People analytics</li></ul>
-                <span class="pill report-cta">Open report <span class="arrow" aria-hidden="true">↗</span></span>
-              </div>
-            </a>
-            <a class="related-case" href="case-studies/field-expansion-analytics/index.html">Read the MetroFresh case study</a>
-          </article>
-
-          <article class="report-card" id="retail-rent-benchmark" data-category="expansion" aria-labelledby="retail-rent-benchmark-title">
-            <a class="report-link report-open" href="https://app.powerbi.com/view?r=eyJrIjoiMjUxMWU1YTQtZTQ5My00NDZhLTliMzAtMWY2N2UwMDc5MjBhIiwidCI6Ijk4ZWY0ZDJhLTNkMjItNDkxMy05MjJlLWY3NTQwYTc5YjNkYSJ9" target="_blank" rel="noopener noreferrer" aria-label="Open report: Retail Rent Benchmark">
-              <span class="report-mount">
-                <img class="report-image" src="retail-rent-benchmark/docs/screenshots/02_executive_one_pager.png" width="3840" height="2160" loading="lazy" decoding="async" alt="">
-              </span>
-              <div class="report-body">
-                <h3 class="report-title" id="retail-rent-benchmark-title">Retail Rent Benchmark</h3>
-                <p class="report-description">Compare rates and monthly rents, adjust the radius and drill through to individual stores. Switch between English and Polish.</p>
-                <ul class="tags"><li>Retail expansion</li><li>Lease negotiation</li></ul>
-                <span class="pill report-cta">Open report <span class="arrow" aria-hidden="true">↗</span></span>
-              </div>
-            </a>
-          </article>
-
-          <article class="report-card" id="ibcs-financial-controlling" data-category="finance" aria-labelledby="ibcs-financial-controlling-title">
-            <a class="report-link report-open" href="https://app.powerbi.com/view?r=eyJrIjoiNjdjNTlhMGItYmUwOS00MTg2LWI5ODQtZmFlODVhZmY0MDZiIiwidCI6Ijk4ZWY0ZDJhLTNkMjItNDkxMy05MjJlLWY3NTQwYTc5YjNkYSJ9" target="_blank" rel="noopener noreferrer" aria-label="Explore report: IBCS Financial Controlling">
-              <span class="report-mount">
-                <img class="report-image" src="ibcs.jpg" width="1440" height="810" loading="lazy" decoding="async" alt="">
-              </span>
-              <div class="report-body">
-                <h3 class="report-title" id="ibcs-financial-controlling-title">IBCS Financial Controlling</h3>
-                <p class="report-description">Compare costs with plan, forecast or last year, then drill through from a department to the accounts behind the variance.</p>
-                <ul class="tags"><li>IBCS</li><li>Financial Controlling</li></ul>
-                <span class="pill report-cta">Explore report <span class="arrow" aria-hidden="true">↗</span></span>
-              </div>
-            </a>
-            <a class="related-case" href="case-studies/financial-controlling/index.html">Read the controlling case study</a>
-          </article>
-
-          <article class="report-card" id="modern-executive-controlling" data-category="finance" aria-labelledby="modern-executive-controlling-title">
-            <a class="report-link report-open" href="https://app.powerbi.com/view?r=eyJrIjoiNjBjZTU0ZTEtNWY1Ni00ZDk2LWE1ODItZGY1Y2U5NzgyNWI0IiwidCI6Ijk4ZWY0ZDJhLTNkMjItNDkxMy05MjJlLWY3NTQwYTc5YjNkYSJ9" target="_blank" rel="noopener noreferrer" aria-label="Explore report: Modern Executive Controlling">
-              <span class="report-mount">
-                <img class="report-image" src="executive.jpg" width="1440" height="810" loading="lazy" decoding="async" alt="">
-              </span>
-              <div class="report-body">
-                <h3 class="report-title" id="modern-executive-controlling-title">Modern Executive Controlling</h3>
-                <p class="report-description">Follow revenue to net profit in P&amp;L Flow. Trace a cost overrun to financial records or check sales against invoice lines.</p>
-                <ul class="tags"><li>Executive Reporting</li><li>Controlling</li></ul>
-                <span class="pill report-cta">Explore report <span class="arrow" aria-hidden="true">↗</span></span>
-              </div>
-            </a>
-            <a class="related-case" href="case-studies/financial-controlling/index.html">Read the controlling case study</a>
-          </article>
-
-          <article class="report-card" id="profit-and-loss" data-category="finance" aria-labelledby="profit-and-loss-title">
-            <a class="report-link report-open" href="https://app.powerbi.com/view?r=eyJrIjoiNjdmNmEwZTktMGI2Mi00YzVmLTk2ZWMtODMyNTQ0YjRlOTRlIiwidCI6ImU4MWFmMjllLTg0ZWMtNDYwYi1iZjJmLTc5ZGE1ODFjYWZmZSJ9" target="_blank" rel="noopener noreferrer" aria-label="Explore report: Profit &amp; Loss Power BI Matrix">
-              <span class="report-mount">
-                <img class="report-image" src="pnl.jpg" width="1440" height="810" loading="lazy" decoding="async" alt="">
-              </span>
-              <div class="report-body">
-                <h3 class="report-title" id="profit-and-loss-title">Profit &amp; Loss Power BI Matrix</h3>
-                <p class="report-description">Drill into cost centers, track budget deviations, and analyze profitability margins in an interactive P&amp;L matrix built with financial DAX patterns.</p>
-                <ul class="tags"><li>Financial Controlling</li><li>P&amp;L</li><li>Management Reporting</li></ul>
-                <span class="pill report-cta">Explore report <span class="arrow" aria-hidden="true">↗</span></span>
-              </div>
-            </a>
-          </article>
-
-          <article class="report-card" id="accounts-receivable" data-category="finance" aria-labelledby="accounts-receivable-title">
-            <a class="report-link report-open" href="https://app.powerbi.com/view?r=eyJrIjoiMzAyMDU4OTMtYzg2Zi00YmIwLWFhN2UtMjFiY2NiNzk2ODQ4IiwidCI6ImU4MWFmMjllLTg0ZWMtNDYwYi1iZjJmLTc5ZGE1ODFjYWZmZSJ9" target="_blank" rel="noopener noreferrer" aria-label="Explore report: Accounts Receivable Analysis">
-              <span class="report-mount">
-                <img class="report-image" src="receivable.jpg" width="1440" height="810" loading="lazy" decoding="async" alt="">
-              </span>
-              <div class="report-body">
-                <h3 class="report-title" id="accounts-receivable-title">Accounts Receivable Analysis</h3>
-                <p class="report-description">Track outstanding invoices and Days Sales Outstanding (DSO), then explore overdue balances, payment trends, and customer payment behavior.</p>
-                <ul class="tags"><li>Finance</li><li>DSO Tracking</li><li>Cash Flow</li></ul>
-                <span class="pill report-cta">Explore report <span class="arrow" aria-hidden="true">↗</span></span>
-              </div>
-            </a>
-          </article>
-
-          <article class="report-card" id="variance-analysis" data-category="finance" aria-labelledby="variance-analysis-title">
-            <a class="report-link report-open" href="https://app.powerbi.com/view?r=eyJrIjoiNTFlNjMwMjQtZWU4My00YWQ3LWIzZjEtODc0Mjc3MmQ3ZDAzIiwidCI6ImU4MWFmMjllLTg0ZWMtNDYwYi1iZjJmLTc5ZGE1ODFjYWZmZSJ9" target="_blank" rel="noopener noreferrer" aria-label="Explore report: Variance Analysis &amp; Advanced Visualizations">
-              <span class="report-mount">
-                <img class="report-image" src="variance.jpg" width="1440" height="810" loading="lazy" decoding="async" alt="">
-              </span>
-              <div class="report-body">
-                <h3 class="report-title" id="variance-analysis-title">Variance Analysis &amp; Advanced Visualizations</h3>
-                <p class="report-description">Compare actuals with budget or forecast through custom variance charts and advanced DAX measures.</p>
-                <ul class="tags"><li>Data Visualization</li><li>Budget vs Actuals</li><li>Advanced DAX</li></ul>
-                <span class="pill report-cta">Explore report <span class="arrow" aria-hidden="true">↗</span></span>
-              </div>
-            </a>
-          </article>
-
-          <article class="report-card" id="electronic-sales" data-category="sales" aria-labelledby="electronic-sales-title">
-            <a class="report-link report-open" href="https://app.powerbi.com/view?r=eyJrIjoiY2UxMDFlYzItZjg3ZS00YmQzLWIzNDAtMzQwZDJlYzRkMGZmIiwidCI6ImU4MWFmMjllLTg0ZWMtNDYwYi1iZjJmLTc5ZGE1ODFjYWZmZSJ9" target="_blank" rel="noopener noreferrer" aria-label="Explore report: Electronic Sales Dashboard">
-              <span class="report-mount">
-                <img class="report-image" src="sales.jpg" width="1440" height="810" loading="lazy" decoding="async" alt="">
-              </span>
-              <div class="report-body">
-                <h3 class="report-title" id="electronic-sales-title">Electronic Sales Dashboard</h3>
-                <p class="report-description">Explore revenue, margin, and product performance by category and region to inform assortment decisions.</p>
-                <ul class="tags"><li>Sales Analytics</li><li>Retail</li><li>KPI Tracking</li></ul>
-                <span class="pill report-cta">Explore report <span class="arrow" aria-hidden="true">↗</span></span>
-              </div>
-            </a>
-          </article>
-
-          <article class="report-card" id="it-service-desk-scorecard" data-category="operations" aria-labelledby="it-service-desk-scorecard-title">
-            <a class="report-link report-open" href="https://app.powerbi.com/view?r=eyJrIjoiMzVkZmYzZDctYjdkZC00M2M4LWFiNWMtYWE4ZmZiYzUzODI5IiwidCI6ImU4MWFmMjllLTg0ZWMtNDYwYi1iZjJmLTc5ZGE1ODFjYWZmZSJ9" target="_blank" rel="noopener noreferrer" aria-label="Explore report: IT Service Desk Scorecard">
-              <span class="report-mount">
-                <img class="report-image" src="scorecard.jpg" width="1440" height="810" loading="lazy" decoding="async" alt="">
-              </span>
-              <div class="report-body">
-                <h3 class="report-title" id="it-service-desk-scorecard-title">IT Service Desk Scorecard</h3>
-                <p class="report-description">Monitor helpdesk SLA compliance and customer satisfaction, with an executive view of service performance and resource allocation.</p>
-                <ul class="tags"><li>Scorecard</li><li>Operations</li><li>Performance Management</li></ul>
-                <span class="pill report-cta">Explore report <span class="arrow" aria-hidden="true">↗</span></span>
-              </div>
-            </a>
-          </article>
-
-          <article class="report-card" id="it-service-tickets" data-category="operations" aria-labelledby="it-service-tickets-title">
-            <a class="report-link report-open" href="https://app.powerbi.com/view?r=eyJrIjoiNmE3ZjI5ZTAtNzY5MC00OTkwLTkzYmUtYWZiNjRhMGNlMTZlIiwidCI6ImU4MWFmMjllLTg0ZWMtNDYwYi1iZjJmLTc5ZGE1ODFjYWZmZSJ9" target="_blank" rel="noopener noreferrer" aria-label="Explore report: IT Service Ticket Overview (Deep Dive)">
-              <span class="report-mount">
-                <img class="report-image" src="tickets.jpg" width="1440" height="810" loading="lazy" decoding="async" alt="">
-              </span>
-              <div class="report-body">
-                <h3 class="report-title" id="it-service-tickets-title">IT Service Ticket Overview (Deep Dive)</h3>
-                <p class="report-description">Explore ticket resolutions, identify bottlenecks in the support process, and measure team performance against SLA targets.</p>
-                <ul class="tags"><li>Operations</li><li>IT Helpdesk</li><li>SLA</li></ul>
-                <span class="pill report-cta">Explore report <span class="arrow" aria-hidden="true">↗</span></span>
-              </div>
-            </a>
-          </article>
-        </div>
       </section>
 
       <section class="about" id="about" aria-labelledby="about-title">
@@ -907,9 +772,13 @@
             <h3 class="experience-heading">Experience</h3>
             <ul class="experience-list">
               <li><strong>Żabka Polska</strong><small>Expansion Data Analyst · Since May 2025</small></li>
-              <li><strong>Antdata</strong><small>Power BI Developer · 2024–2025</small></li>
-              <li><strong>Volkswagen Group Polska</strong><small>Junior Cost and Reporting Controller · 2023–2024</small></li>
+              <li><strong>Antdata</strong><small>Power BI Developer · 2024-2025</small></li>
+              <li><strong>Volkswagen Group Polska</strong><small>Junior Cost and Reporting Controller · 2023-2024</small></li>
             </ul>
+            <div class="training">
+              <strong>Teaching</strong>
+              <p>I’m a trainer at <a href="https://kanalstudencki.pl/program-mentoringowy/mentorzy.html#trenerzy" target="_blank" rel="noopener noreferrer">Fundacja Kanał Studencki ↗</a>. My focus is on helping students turn business questions into clear Power BI reports and use AI in their analysis.</p>
+            </div>
             <p class="education">Master’s degree in Corporate Finance and Accounting<br>Uniwersytet Ekonomiczny w Poznaniu</p>
           </div>
         </div>
@@ -921,9 +790,9 @@
               <p>I combine business understanding, data engineering and AI-assisted development to build end-to-end analytics solutions.</p>
             </div>
             <div>
-              <p>I work with AI coding agents, primarily OpenAI Codex in VS Code, across the entire development lifecycle. This includes designing lakehouse and warehouse architectures in Microsoft Fabric, building data pipelines and SQL views, developing semantic models and DAX measures, and creating Power BI reports with custom HTML and SVG visualizations.</p>
+              <p>I use AI coding agents, primarily OpenAI Codex in VS Code, to build data pipelines, SQL views, semantic models and Power BI reports. My work also covers warehouse and lakehouse design in Microsoft Fabric, DAX measures and custom HTML and SVG visuals.</p>
               <p>I define business requirements, design the solution architecture, review the implementation and validate results against source systems. I remain responsible for the quality and reliability of the final product.</p>
-              <p>This approach allows me to iterate faster and dedicate more time to understanding business problems, refining analytical logic and improving the user experience.</p>
+              <p>In my workforce demo, a bonus can be paid after a store opens. I check the opening date and the payment date separately so the cost per opening reflects when the team earned the bonus.</p>
             </div>
           </div>
           <p class="wf-guide">Explore each step through a portfolio example.</p>
@@ -962,14 +831,156 @@
           <p class="workflow-note">AI supports implementation. <strong>I own the decisions, validation and outcomes.</strong></p>
         </section>
       </section>
+
+      <section class="reports" id="reports" aria-labelledby="reports-title">
+        <h2 class="section-heading" id="reports-title">Interactive reports</h2>
+        <p class="section-description">Explore the five reports behind the cases, or browse three additional examples.</p>
+        <div class="report-toolbar" id="report-toolbar" hidden>
+          <div class="filters" role="group" aria-label="Filter reports by topic">
+            <button class="pill filter" type="button" data-filter="all" aria-pressed="true" aria-controls="report-grid">All reports</button>
+            <button class="pill filter" type="button" data-filter="expansion" aria-pressed="false" aria-controls="report-grid">Retail expansion</button>
+            <button class="pill filter" type="button" data-filter="finance" aria-pressed="false" aria-controls="report-grid">Finance</button>
+            <button class="pill filter" type="button" data-filter="operations" aria-pressed="false" aria-controls="report-grid">Operations</button>
+          </div>
+          <p class="filter-status" id="filter-status" role="status"></p>
+        </div>
+        <div id="report-grid">
+        <div class="report-grid featured-grid">
+          <article class="report-card" id="metrofresh-expansion" data-category="expansion operations" aria-labelledby="metrofresh-expansion-title">
+            <a class="report-link report-open" href="https://app.powerbi.com/view?r=eyJrIjoiZTAxZGZhNzgtMzU4MS00NTJlLWI5NWQtYmQzMTNjZDYyNzE0IiwidCI6Ijk4ZWY0ZDJhLTNkMjItNDkxMy05MjJlLWY3NTQwYTc5YjNkYSJ9" target="_blank" rel="noopener noreferrer" aria-label="Open report: MetroFresh Expansion">
+              <span class="report-mount">
+                <img class="report-image" src="previews/metrofresh-expansion-1440.webp" srcset="previews/metrofresh-expansion-760.webp 760w, previews/metrofresh-expansion-1440.webp 1440w" sizes="(max-width: 42rem) 90vw, (max-width: 88rem) 47vw, 680px" width="3840" height="2160" loading="lazy" decoding="async" alt="">
+              </span>
+              <div class="report-body">
+                <h3 class="report-title" id="metrofresh-expansion-title">MetroFresh Expansion</h3>
+                <p class="report-description">Compare openings with plan, find delayed sites and check how third-month sales compare with investment forecasts.</p>
+                <ul class="tags"><li>Retail expansion</li><li>Site pipeline</li></ul>
+                <span class="pill report-cta">Open report <span class="arrow" aria-hidden="true">↗</span></span>
+              </div>
+            </a>
+            <a class="related-case" href="case-studies/field-expansion-analytics/index.html">Read the MetroFresh case study</a>
+          </article>
+
+          <article class="report-card" id="metrofresh-workforce" data-category="expansion finance operations" aria-labelledby="metrofresh-workforce-title">
+            <a class="report-link report-open" href="https://app.powerbi.com/view?r=eyJrIjoiZmQ2OGU5ZGMtMmZmNS00ZmNhLTg4MmMtYTk1Mzg4NTM3NDk2IiwidCI6Ijk4ZWY0ZDJhLTNkMjItNDkxMy05MjJlLWY3NTQwYTc5YjNkYSJ9" target="_blank" rel="noopener noreferrer" aria-label="Open report: MetroFresh Workforce">
+              <span class="report-mount">
+                <img class="report-image" src="previews/metrofresh-workforce-1440.webp" srcset="previews/metrofresh-workforce-760.webp 760w, previews/metrofresh-workforce-1440.webp 1440w" sizes="(max-width: 42rem) 90vw, (max-width: 88rem) 47vw, 680px" width="3840" height="2160" loading="lazy" decoding="async" alt="">
+              </span>
+              <div class="report-body">
+                <h3 class="report-title" id="metrofresh-workforce-title">MetroFresh Workforce</h3>
+                <p class="report-description">Explore field teams, compare payroll per opening and see how a representative performs against peers in similar markets.</p>
+                <ul class="tags"><li>Retail expansion</li><li>People analytics</li></ul>
+                <span class="pill report-cta">Open report <span class="arrow" aria-hidden="true">↗</span></span>
+              </div>
+            </a>
+            <a class="related-case" href="case-studies/field-expansion-analytics/index.html">Read the MetroFresh case study</a>
+          </article>
+
+          <article class="report-card" id="retail-rent-benchmark" data-category="expansion" aria-labelledby="retail-rent-benchmark-title">
+            <a class="report-link report-open" href="https://app.powerbi.com/view?r=eyJrIjoiMjUxMWU1YTQtZTQ5My00NDZhLTliMzAtMWY2N2UwMDc5MjBhIiwidCI6Ijk4ZWY0ZDJhLTNkMjItNDkxMy05MjJlLWY3NTQwYTc5YjNkYSJ9" target="_blank" rel="noopener noreferrer" aria-label="Open report: Retail Rent Benchmark">
+              <span class="report-mount">
+                <img class="report-image" src="previews/retail-rent-benchmark-1440.webp" srcset="previews/retail-rent-benchmark-760.webp 760w, previews/retail-rent-benchmark-1440.webp 1440w" sizes="(max-width: 42rem) 90vw, (max-width: 88rem) 47vw, 680px" width="3840" height="2160" loading="lazy" decoding="async" alt="">
+              </span>
+              <div class="report-body">
+                <h3 class="report-title" id="retail-rent-benchmark-title">Retail Rent Benchmark</h3>
+                <p class="report-description">Compare rates and monthly rents, adjust the radius and drill through to individual stores. Switch between English and Polish.</p>
+                <ul class="tags"><li>Retail expansion</li><li>Lease negotiation</li></ul>
+                <span class="pill report-cta">Open report <span class="arrow" aria-hidden="true">↗</span></span>
+              </div>
+            </a>
+            <a class="related-case" href="case-studies/retail-rent-benchmark/index.html">Read the rent case study</a>
+          </article>
+
+          <article class="report-card" id="ibcs-financial-controlling" data-category="finance" aria-labelledby="ibcs-financial-controlling-title">
+            <a class="report-link report-open" href="https://app.powerbi.com/view?r=eyJrIjoiNjdjNTlhMGItYmUwOS00MTg2LWI5ODQtZmFlODVhZmY0MDZiIiwidCI6Ijk4ZWY0ZDJhLTNkMjItNDkxMy05MjJlLWY3NTQwYTc5YjNkYSJ9" target="_blank" rel="noopener noreferrer" aria-label="Explore report: IBCS Financial Controlling">
+              <span class="report-mount">
+                <img class="report-image" src="previews/ibcs-financial-controlling-1440.webp" srcset="previews/ibcs-financial-controlling-760.webp 760w, previews/ibcs-financial-controlling-1440.webp 1440w" sizes="(max-width: 42rem) 90vw, (max-width: 88rem) 47vw, 680px" width="1440" height="810" loading="lazy" decoding="async" alt="">
+              </span>
+              <div class="report-body">
+                <h3 class="report-title" id="ibcs-financial-controlling-title">IBCS Financial Controlling</h3>
+                <p class="report-description">Compare costs with plan, forecast or last year, then drill through from a department to the accounts behind the variance.</p>
+                <ul class="tags"><li>IBCS</li><li>Financial Controlling</li></ul>
+                <span class="pill report-cta">Explore report <span class="arrow" aria-hidden="true">↗</span></span>
+              </div>
+            </a>
+            <a class="related-case" href="case-studies/financial-controlling/index.html">Read the controlling case study</a>
+          </article>
+
+          <article class="report-card" id="modern-executive-controlling" data-category="finance" aria-labelledby="modern-executive-controlling-title">
+            <a class="report-link report-open" href="https://app.powerbi.com/view?r=eyJrIjoiNjBjZTU0ZTEtNWY1Ni00ZDk2LWE1ODItZGY1Y2U5NzgyNWI0IiwidCI6Ijk4ZWY0ZDJhLTNkMjItNDkxMy05MjJlLWY3NTQwYTc5YjNkYSJ9" target="_blank" rel="noopener noreferrer" aria-label="Explore report: Modern Executive Controlling">
+              <span class="report-mount">
+                <img class="report-image" src="previews/modern-executive-controlling-1440.webp" srcset="previews/modern-executive-controlling-760.webp 760w, previews/modern-executive-controlling-1440.webp 1440w" sizes="(max-width: 42rem) 90vw, (max-width: 88rem) 47vw, 680px" width="1440" height="810" loading="lazy" decoding="async" alt="">
+              </span>
+              <div class="report-body">
+                <h3 class="report-title" id="modern-executive-controlling-title">Modern Executive Controlling</h3>
+                <p class="report-description">Follow revenue to net profit in P&amp;L Flow. Trace a cost overrun to financial records or check sales against invoice lines.</p>
+                <ul class="tags"><li>Executive Reporting</li><li>Controlling</li></ul>
+                <span class="pill report-cta">Explore report <span class="arrow" aria-hidden="true">↗</span></span>
+              </div>
+            </a>
+            <a class="related-case" href="case-studies/financial-controlling/index.html">Read the controlling case study</a>
+          </article>
+
+        </div>
+        <div class="extras">
+          <h3 class="extra-title">Additional projects</h3>
+          <div class="report-grid extra-grid">
+          <article class="report-card" id="profit-and-loss" data-category="finance" aria-labelledby="profit-and-loss-title">
+            <a class="report-link report-open" href="https://app.powerbi.com/view?r=eyJrIjoiNjdmNmEwZTktMGI2Mi00YzVmLTk2ZWMtODMyNTQ0YjRlOTRlIiwidCI6ImU4MWFmMjllLTg0ZWMtNDYwYi1iZjJmLTc5ZGE1ODFjYWZmZSJ9" target="_blank" rel="noopener noreferrer" aria-label="Explore report: Profit &amp; Loss Power BI Matrix">
+              <span class="report-mount">
+                <img class="report-image" src="previews/profit-and-loss-760.webp" width="1440" height="810" loading="lazy" decoding="async" alt="">
+              </span>
+              <div class="report-body">
+                <h3 class="report-title" id="profit-and-loss-title">Profit &amp; Loss Power BI Matrix</h3>
+                <p class="report-description">Drill into cost centers, track budget deviations, and analyze profitability margins in an interactive P&amp;L matrix built with financial DAX patterns.</p>
+                <ul class="tags"><li>Financial Controlling</li><li>P&amp;L</li><li>Management Reporting</li></ul>
+                <span class="pill report-cta">Explore report <span class="arrow" aria-hidden="true">↗</span></span>
+              </div>
+            </a>
+          </article>
+
+          <article class="report-card" id="accounts-receivable" data-category="finance" aria-labelledby="accounts-receivable-title">
+            <a class="report-link report-open" href="https://app.powerbi.com/view?r=eyJrIjoiMzAyMDU4OTMtYzg2Zi00YmIwLWFhN2UtMjFiY2NiNzk2ODQ4IiwidCI6ImU4MWFmMjllLTg0ZWMtNDYwYi1iZjJmLTc5ZGE1ODFjYWZmZSJ9" target="_blank" rel="noopener noreferrer" aria-label="Explore report: Accounts Receivable Analysis">
+              <span class="report-mount">
+                <img class="report-image" src="previews/accounts-receivable-760.webp" width="1440" height="810" loading="lazy" decoding="async" alt="">
+              </span>
+              <div class="report-body">
+                <h3 class="report-title" id="accounts-receivable-title">Accounts Receivable Analysis</h3>
+                <p class="report-description">Track outstanding invoices and Days Sales Outstanding (DSO), then explore overdue balances, payment trends, and customer payment behavior.</p>
+                <ul class="tags"><li>Finance</li><li>DSO Tracking</li><li>Cash Flow</li></ul>
+                <span class="pill report-cta">Explore report <span class="arrow" aria-hidden="true">↗</span></span>
+              </div>
+            </a>
+          </article>
+
+          <article class="report-card" id="it-service-desk-scorecard" data-category="operations" aria-labelledby="it-service-desk-scorecard-title">
+            <a class="report-link report-open" href="https://app.powerbi.com/view?r=eyJrIjoiMzVkZmYzZDctYjdkZC00M2M4LWFiNWMtYWE4ZmZiYzUzODI5IiwidCI6ImU4MWFmMjllLTg0ZWMtNDYwYi1iZjJmLTc5ZGE1ODFjYWZmZSJ9" target="_blank" rel="noopener noreferrer" aria-label="Explore report: IT Service Desk Scorecard">
+              <span class="report-mount">
+                <img class="report-image" src="previews/it-service-desk-scorecard-760.webp" width="1440" height="810" loading="lazy" decoding="async" alt="">
+              </span>
+              <div class="report-body">
+                <h3 class="report-title" id="it-service-desk-scorecard-title">IT Service Desk Scorecard</h3>
+                <p class="report-description">Monitor helpdesk SLA compliance and customer satisfaction, with an executive view of service performance and resource allocation.</p>
+                <ul class="tags"><li>Scorecard</li><li>Operations</li><li>Performance Management</li></ul>
+                <span class="pill report-cta">Explore report <span class="arrow" aria-hidden="true">↗</span></span>
+              </div>
+            </a>
+          </article>
+
+          </div>
+        </div>
+        </div>
+      </section>
     </main>
 
     <footer class="site-footer">
       <span>Damian Kasperski</span>
+      <div class="contact"><a href="https://www.linkedin.com/in/damian-kasperski-2b4ba0177/" target="_blank" rel="noopener noreferrer">Connect on LinkedIn ↗</a><a href="https://github.com/dammkas-pbi/dammkas-repo" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div>
       <a class="pill pill-outlined footer-link" href="#top">Back to top <span class="arrow" aria-hidden="true">↑</span></a>
     </footer>
   </div>
 
+  <template id="mobile-template"><div class="mobile-content"><p></p><img alt=""><a class="pill hero-cta" href="#business-cases">▶ Watch the walkthrough</a><small>Use “Open in Power BI” for the interactive report. A larger screen works best.</small></div></template>
   <dialog class="report-dialog" id="report-dialog" aria-labelledby="dialog-title">
     <div class="dialog-header">
       <h2 class="dialog-title" id="dialog-title">Power BI report</h2>
@@ -1000,6 +1011,8 @@
       for (const filter of filters) {
         filter.setAttribute('aria-pressed', String(filter.dataset.filter === category));
       }
+      document.querySelector('.extras').hidden = !document.querySelector('.extra-grid .report-card:not([hidden])');
+      for (const grid of document.querySelectorAll('.report-grid')) grid.dataset.count = grid.querySelectorAll('.report-card:not([hidden])').length;
       filterStatus.textContent = `${count} ${count === 1 ? 'report' : 'reports'}`;
     }
 
@@ -1017,7 +1030,34 @@
     let loadNotice;
     let opener;
 
+    const mobileFilms = {
+      'metrofresh-expansion': ['field-expansion-analytics/#expansion-film','Poland beat its target by five stores. Śląsk missed its target by nine.'],
+      'metrofresh-workforce': ['field-expansion-analytics/#workforce-film','In Śląsk, base pay and earned bonuses came to PLN 17,839 per opening.'],
+      'retail-rent-benchmark': ['retail-rent-benchmark/#film','Monthly rent is 18.4% higher. Rent per square metre of selling space is 10.3% lower.'],
+      'ibcs-financial-controlling': ['financial-controlling/#film','Sales department costs were $2.49m under plan but $0.56m above forecast.'],
+      'modern-executive-controlling': ['financial-controlling/#film','German commissions exceeded plan by $1.09m. Sales growth alone explains more than that.']
+    };
     function openReport(link) {
+      if (matchMedia('(max-width: 42rem)').matches) {
+        const card = cards.find(c => c.querySelector('.report-link').href === link.href);
+        const film = card && mobileFilms[card.id];
+        if (film) {
+          opener = link;
+          dialogTitle.textContent = card.querySelector('.report-title').textContent;
+          externalLink.href = link.href;
+          frameStatus.hidden = true;
+          const guide = document.querySelector('#mobile-template').content.cloneNode(true);
+          const preview = guide.querySelector('img');
+          preview.src = 'previews/' + card.id + '-760.webp';
+          preview.alt = dialogTitle.textContent + ' report preview';
+          guide.querySelector('a').href = 'case-studies/' + film[0];
+          guide.querySelector('p').textContent = film[1];
+          frameMount.replaceChildren(guide);
+          dialog.classList.add('mobile-guide');
+          dialog.showModal();
+          return;
+        }
+      }
       const title = link.dataset.reportTitle || link.closest('.report-card').querySelector('.report-title').textContent;
       const frame = document.createElement('iframe');
       opener = link;
@@ -1041,7 +1081,9 @@
     }
 
     function setupPreviews() {
-      const reports = cards.map(card => ({
+      const reports = cards.filter(card => card.closest('.featured-grid')).map(card => ({
+        id: card.id,
+        study: card.querySelector('.related-case').href,
         title: card.querySelector('.report-title').textContent.trim(),
         image: card.querySelector('.report-image').getAttribute('src'),
         url: card.querySelector('.report-link').href
@@ -1081,7 +1123,7 @@
         image.draggable = false;
         image.decoding = 'async';
         image.loading = 'lazy';
-        image.src = report.image;
+        image.src = 'previews/' + report.id + '-240.webp';
         thumb.append(image);
         track.append(thumb);
         return thumb;
@@ -1096,11 +1138,15 @@
         if (index === selected) return;
         selected = index;
         const report = reports[index];
-        preview.src = report.image;
+        preview.src = matchMedia('(max-width: 42rem)').matches && devicePixelRatio < 2.5
+          ? 'previews/' + report.id + '-760.webp' : report.image;
         // A pending request can leave the preceding bitmap on screen.
         showLoadedImage();
         title.textContent = report.title;
         link.href = report.url;
+        const study = reel.querySelector('.preview-case');
+        study.href = report.study;
+        study.setAttribute('aria-label', 'Read the case study for ' + report.title);
         link.dataset.reportTitle = report.title;
         link.setAttribute('aria-label', 'Open report: ' + report.title);
         count.textContent = 'Report ' + (index + 1) + ' of ' + total;
@@ -1261,6 +1307,7 @@
       dialog.addEventListener('close', () => {
         window.clearTimeout(loadNotice);
         frameMount.replaceChildren();
+        dialog.classList.remove('mobile-guide');
         frameStatus.hidden = true;
         opener?.focus({ preventScroll: true });
       });
@@ -1279,55 +1326,55 @@
   <script>
   (()=>{
   const steps=[
-    [
-      "Which decision will this change?",
-      "I ask who will use the analysis, what choices they have and what evidence would change their mind. We agree on the comparison, the time frame and what would justify action.",
-      "Retail Rent Benchmark",
-      "Would a lower rate per square metre justify a bigger store? I separate the price of space from the total rent the team would need to budget. For one Warsaw site, those comparisons point in opposite directions.",
-      "retail-rent-benchmark/",
-      "Explore the lease decision"
-    ],
-    [
-      "Where should the definition of a KPI live?",
-      "I map each metric back to its source, define what one row represents and check how tables relate. I keep shared calculations in the semantic model so that a change reaches every report that uses them.",
-      "Financial Controlling",
-      "An executive follows profit in a flow diagram. A controller checks the same result in an IBCS statement. Both reports use one semantic model, so they share the definition of operating profit.",
-      "financial-controlling/",
-      "Compare the two reports"
-    ],
-    [
-      "What do I delegate to AI?",
-      "I specify the business rule, the available fields and the expected result. I use Codex to implement the change, then review the logic and test cases where a plausible answer could be misleading.",
-      "Financial Controlling",
-      "Sales department spending of $313.30M is $2.49M below plan but $0.56M above forecast. I check that switching the benchmark changes the variance and its color while actual spending stays fixed.",
-      "financial-controlling/",
-      "See the variance analysis"
-    ],
-    [
-      "Could two errors cancel each other out?",
-      "I check totals first, then compare smaller groups against source records. If two reports disagree on store openings, I compare regional totals, query the data in Snowflake and check individual locations in the source system.",
-      "Financial Controlling",
-      "I reconciled revenue and cost of sales against invoice data across 36,340 groups. Both measures matched to the cent in every group.",
-      "financial-controlling/docs/validation.md",
-      "Review the reconciliation"
-    ],
-    [
-      "Will the published report work for its users?",
-      "I use Git and Azure DevOps to track changes. After release, I verify key results and test the paths users rely on. If a refresh fails, I check credentials, source changes and duplicate keys.",
-      "Financial Controlling",
-      "All 13 control queries agreed between Power BI Desktop and the published model. I also checked that drilling into Customer Support kept the department filter on the detail page.",
-      "financial-controlling/docs/validation.md",
-      "See the release checks"
-    ],
-    [
-      "Where does the user still have to stop and ask?",
-      "I ask users to walk me through a decision and show me where they leave the report to look for more information. That tells me which comparison, filter or detail view to improve next.",
-      "MetroFresh Expansion",
-      "Poland beat its Q4 target by five openings, yet Śląsk delivered 16 of 25. A regional review leads to four sites that spent over 90 days in preparation. Those are the cases I would investigate first.",
-      "field-expansion-analytics/",
-      "Follow the regional review"
-    ]
-  ];
+  [
+    "Which decision will this change?",
+    "I ask who will use the analysis, what choices they have and what evidence would change their mind. We agree on the comparison, the time frame and what would justify action.",
+    "Retail Rent Benchmark",
+    "Would a lower rate per square metre justify a bigger store? I separate the price of space from the total rent the team would need to budget. For one Warsaw site, those comparisons point in opposite directions.",
+    "retail-rent-benchmark/",
+    "Explore the lease decision"
+  ],
+  [
+    "Where should the definition of a KPI live?",
+    "I map each metric back to its source, define what one row represents and check how tables relate. I keep shared calculations in the semantic model so that a change reaches every report that uses them.",
+    "Financial Controlling",
+    "An executive follows profit in a flow diagram. A controller checks the same result in an IBCS statement. Both reports use one semantic model, so they share the definition of operating profit.",
+    "financial-controlling/docs/engineering.md",
+    "Review the shared model"
+  ],
+  [
+    "What do I delegate to AI?",
+    "I specify the business rule, the available fields and the expected result. I use Codex to implement the change, then review the logic and test cases where a plausible answer could be misleading.",
+    "Financial Controlling",
+    "Sales department spending of $313.30M is $2.49M below plan but $0.56M above forecast. I check that switching the benchmark changes the variance and its color while actual spending stays fixed.",
+    "financial-controlling/#compare",
+    "See the variance analysis"
+  ],
+  [
+    "What could make a correct total misleading?",
+    "I compare totals, regions and individual records with the source. When I check store openings, I also look for joins that could count a site or its cost more than once.",
+    "MetroFresh Workforce",
+    "Site L00083 opened once and generated three bonus payments. Joining those rows directly would triple its fit-out cost. I test that the result still contains one opening, one fit-out cost and all three payments.",
+    "field-expansion-analytics/docs/opening-grain.sql",
+    "Run the SQL example"
+  ],
+  [
+    "What do I check after release?",
+    "I use Git and Azure DevOps to track changes. I compare published KPIs with tested results, check the default filters and follow the same steps users take. If a check fails, I can return to the last verified version.",
+    "Financial Controlling",
+    "All 13 control queries agreed between Power BI Desktop and the published model. I also checked that drilling into Customer Support kept the department filter on the detail page.",
+    "financial-controlling/docs/validation.md",
+    "See the release checks"
+  ],
+  [
+    "How much of the extra space can the store use to sell?",
+    "My first rent analysis compared the rate per square metre and the monthly bill. Drawing on my work in retail expansion, I added a question about how much of the premises customers can actually shop in.",
+    "Retail Rent Benchmark",
+    "The Warsaw site costs 18.4% more per month. Of its extra 25.15 m², 24.92 m² is selling space. I added a selling area comparison and checked the results again. Rent per selling m² is 10.3% below the local mean. I’d now ask for a sales forecast before making a lease decision.",
+    "retail-rent-benchmark/#space",
+    "Explore the selling area comparison"
+  ]
+];
   const byId=id=>document.getElementById('step-'+id);
   const buttons=Array.from(document.querySelectorAll('.workflow-steps button')),view=byId('view');
   let index=0,source;
@@ -1341,7 +1388,7 @@
    byId('description').textContent=d;
    byId('case').textContent=name;
    byId('proof').textContent=example;
-   byId('link').href=(path.endsWith('.md')?'https://github.com/dammkas-pbi/dammkas-repo/blob/main/':'https://dammkas-pbi.github.io/dammkas-repo/case-studies/')+path;
+   byId('link').href=(/\.(md|sql)$/.test(path)?'https://github.com/dammkas-pbi/dammkas-repo/blob/main/':'https://dammkas-pbi.github.io/dammkas-repo/case-studies/')+path;
    byId('link').textContent=caption+' ↗';
    byId('prev').hidden=i===0;byId('next').textContent=i===steps.length-1?'Done':'Next step →';
    if(!view.open)view.showModal();

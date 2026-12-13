@@ -352,7 +352,11 @@ tbody td:last-child { font-weight: 730; }
 #comparison td:nth-child(8)::before{content:"Selling m²"}#comparison td:nth-child(9)::before{content:"PLN / selling m²"}#comparison td:nth-child(10)::before{content:"vs mean"}}
 </style>
 <link rel="stylesheet" href="../film.css"><script defer src="../film.js"></script>
-</head>
+<style>
+  .choices-filter:not([hidden]){display:flex;gap:.45rem;flex-wrap:wrap}
+  .choices-filter .pill[aria-pressed=true]{background:var(--lime,#e6fa6b);color:#181b14;border-color:#bac94d}
+  .portfolio .toolbar{display:flex;gap:.5rem;flex-wrap:wrap;justify-content:space-between}
+  </style><style>.site-footer{display:flex;flex-wrap:wrap;gap:.8rem 1.3rem;align-items:center}</style></head>
 <body>
   <a class="skip-link" href="#main">Skip to case study</a>
   <div class="site">
@@ -417,13 +421,13 @@ tbody td:last-child { font-weight: 730; }
 <div class="table-wrap"><table><caption>Site rate of PLN 138.61/m² vs each group</caption><thead><tr><th>Reference group</th><th class="num">N</th><th class="num">Mean<small>PLN/m²</small></th><th class="num">Site vs mean</th></tr></thead><tbody><tr><th scope="row">Nearby stores</th><td class="num">32</td><td class="num">146.65</td><td class="num good">-5.5%</td></tr><tr><th scope="row">Similar stores in Poland</th><td class="num">25</td><td class="num">125.85</td><td class="num bad">+10.1%</td></tr><tr><th scope="row">Market listings</th><td class="num">30</td><td class="num">155.27</td><td class="num good">-10.7%</td></tr><tr><th scope="row">Approved projects</th><td class="num">24</td><td class="num">148.86</td><td class="num good">-6.9%</td></tr></tbody></table></div></section>
 <section class="section method" id="method"><h2>Trace the average to individual stores</h2>
 <div class="method-grid"><figure class="report-figure method-figure"><a class="image-link" href="../../retail-rent-benchmark/docs/screenshots/03_benchmark_open_stores.png"><img width="3840" height="2160" alt="Histogram, map and comparison of nearby stores" src="../../retail-rent-benchmark/docs/screenshots/03_benchmark_open_stores.png" loading="lazy"></a><figcaption>Nearby stores · Rate per m² <a href="../../retail-rent-benchmark/docs/screenshots/03_benchmark_open_stores.png">Full size ↗</a></figcaption></figure>
-<dl class="choices"><dt>01 · Select LOC-10002</dt><dd>Choose <strong>Compare rents</strong> and keep indexed contracts within 10 km. Switch between Rent per m² and Monthly rent. The three top cards keep the area constant. The table changes units.</dd>
+<dl class="choices"><dt>01 · Select LOC-10002</dt><dd>Click <strong>Show case · LOC-10002</strong>, select the Oak Street 31 row and choose <strong>Compare rents</strong> and keep indexed contracts within 10 km. Switch between Rent per m² and Monthly rent. The three top cards keep the area constant. The table changes units.</dd>
 <dt>02 · Inspect the first bar</dt><dd>Switch back to Rent per m² and choose <strong>Open stores</strong>. The first bar contains nine stores. Choose View selected to inspect their lease terms.</dd>
 <dt>03 · Check the denominator</dt><dd>The site is 5.5% below the local mean. Viewed from the site, the local mean is 5.8% higher. The base changes from PLN 146.65 to PLN 138.61.</dd></dl></div></section>
 <section class="section method portfolio" id="sites"><h2>When do the two measures disagree?</h2>
 <p>At 20 of the 60 sites, the rate and monthly rent fall on opposite sides of their local averages. Six have a lower rate and a higher bill. Fourteen show the reverse. The last three columns show selling area, monthly rent per selling m² and its gap to the local mean. Each row uses indexed contracts within 10 km and actual floor areas.</p>
 <p>In Bydgoszcz (LOC-10054), rent per total m² is 0.5% below the mean of 16 stores, yet the cost per selling m² is 2.6% higher. Just 4.01 of the extra 7.83 square metres are on the sales floor.</p>
-<div class="toolbar"><button class="pill" hidden id="switch" aria-controls="comparison"></button><output aria-live="polite"></output></div>
+<p>For three sites, the comparison changes direction when rent is measured per selling square metre instead of per total square metre. Select the second filter to see them.</p><div class="toolbar"><div class="choices-filter" role="group" aria-label="Compare gaps" hidden><button type="button" class="pill" data-mode="bill" aria-controls="comparison" aria-pressed="false">Rate vs bill · 20</button><button type="button" class="pill" data-mode="area" aria-controls="comparison" aria-pressed="false">Total vs selling m² · 3</button><button type="button" class="pill" data-mode="all" aria-controls="comparison" aria-pressed="false">All sites · 60</button></div><output aria-live="polite"></output></div>
 <div class="table-scroll" role="region" aria-label="Site comparisons" tabindex="0"><table id="comparison"><thead><tr><th scope="col">Site</th><th scope="col">City</th><th scope="col">Total m²</th><th scope="col">Stores</th><th scope="col">Rate vs mean</th><th scope="col">Rent vs mean</th><th scope="col">Monthly gap (PLN)</th><th scope="col">Selling m²</th><th scope="col">PLN / selling m²</th><th scope="col">vs local mean</th></tr></thead><tbody>
 <tr  data-flip="0"><th scope="row">LOC-10001</th><td>Warsaw</td><td>92.19</td><td>30</td><td class="bad">+17.8%</td><td>+1.9%</td><td>+306.89</td><td>74.11</td><td>217.11</td><td class="bad">+13.8%</td></tr>
 <tr class="focus" data-flip="1"><th scope="row">LOC-10002</th><td>Warsaw</td><td>132.85</td><td>32</td><td class="good">-5.5%</td><td>+18.4%</td><td>+2,857.15</td><td>108.67</td><td>169.45</td><td class="good">-10.3%</td></tr>
@@ -489,15 +493,24 @@ tbody td:last-child { font-weight: 730; }
 <section class="resources" id="resources"><h2>How I verified the result</h2>
 <p>I checked nine metrics across 1,920 filter combinations against the synthetic inputs. All 17,280 comparisons passed. I also verified 36,480 values across four selling area settings. I also recalculated distances and verified 1,500 similarity ranks. The demo uses a snapshot dated 1 November 2026. All rent differences are illustrative.</p>
 <div class="resource-links"><a class="pill primary" href="https://app.powerbi.com/view?r=eyJrIjoiMjUxMWU1YTQtZTQ5My00NDZhLTliMzAtMWY2N2UwMDc5MjBhIiwidCI6Ijk4ZWY0ZDJhLTNkMjItNDkxMy05MjJlLWY3NTQwYTc5YjNkYSJ9" target="_blank" rel="noopener">Open live report ↗</a><a class="pill outlined" href="https://github.com/dammkas-pbi/dammkas-repo/tree/main/retail-rent-benchmark">English documentation ↗</a><a class="pill outlined" lang="pl" href="https://github.com/dammkas-pbi/dammkas-repo/blob/main/retail-rent-benchmark/README.pl.md">Dokumentacja po polsku ↗</a></div></section>
-</main><footer class="site-footer"><a href="../../index.html#business-cases">← Back to business cases</a><a href="../../index.html#reports">Browse interactive reports</a></footer></div>
+</main><footer class="site-footer"><a href="https://www.linkedin.com/in/damian-kasperski-2b4ba0177/" target="_blank" rel="noopener noreferrer">Discuss a similar project on LinkedIn ↗</a><a href="https://github.com/dammkas-pbi/dammkas-repo/blob/main/retail-rent-benchmark/docs/validation.md" target="_blank" rel="noopener noreferrer">Review the checks ↗</a><a href="../../index.html#business-cases">← Back to business cases</a><a href="../../index.html#reports">Browse interactive reports</a></footer></div>
 <script>
-const toggle=document.querySelector('#switch'), list=[...document.querySelectorAll('#comparison tbody tr')], scrollBox=document.querySelector('.table-scroll');
-function show(all){
- list.forEach(row=>row.hidden=!all && row.dataset.flip==='0');
- toggle.textContent=all?'Show only the 20 reversals':'Show all 60 sites';
- document.querySelector('output').textContent=list.filter(r=>!r.hidden).length+' / '+list.length;
- scrollBox.scrollTop=0;
+const controls=document.querySelector('.choices-filter');
+const entries=[...document.querySelectorAll('#comparison tbody tr')];
+const percent=cell=>Number.parseFloat(cell.textContent.replace('−','-').replace(',','.'));
+function show(mode){
+ let count=0;
+ for(const row of entries){
+  const area=percent(row.cells[4])*percent(row.cells[9])<0;
+  row.hidden=mode==='bill'?row.dataset.flip!=='1':mode==='area'?!area:false;
+  if(!row.hidden)count++;
+ }
+ controls.querySelectorAll('button').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.mode===mode)));
+ document.querySelector('.toolbar output').textContent=count+' / '+entries.length;
+ document.querySelector('.table-scroll').scrollTop=0;
 }
-toggle.hidden=false;let all=false;toggle.onclick=()=>show(all=!all);show(false);
+controls.hidden=false;
+controls.querySelectorAll('button').forEach(button=>button.onclick=()=>show(button.dataset.mode));
+show('bill');
 </script>
 </body></html>

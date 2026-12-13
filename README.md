@@ -1,24 +1,29 @@
-# Damian Kasperski · BI & Analytics
+# Damian Kasperski | Business Intelligence & Analytics
 
-[Portfolio](https://dammkas-pbi.github.io/dammkas-repo/) · [All interactive reports](https://dammkas-pbi.github.io/dammkas-repo/#reports)
+[Portfolio](https://dammkas-pbi.github.io/dammkas-repo/) · [How I work](https://dammkas-pbi.github.io/dammkas-repo/#how-i-work) · [Interactive reports](https://dammkas-pbi.github.io/dammkas-repo/#reports) · [LinkedIn](https://www.linkedin.com/in/damian-kasperski-2b4ba0177/)
 
-I build Power BI tools for retail expansion and financial controlling. Each case starts with a decision and shows how to verify the numbers behind it.
+I build Power BI solutions for retail expansion and financial controlling. These three cases use synthetic data. Each starts with a business decision and includes a way to check the numbers.
 
-## MetroFresh | Expansion & Workforce Analytics
+| Business question | What I found | Check the result |
+| --- | --- | --- |
+| [Why review Śląsk if Poland beat its openings target?](https://dammkas-pbi.github.io/dammkas-repo/case-studies/field-expansion-analytics/) | Poland finished five above plan. Śląsk missed by nine. Four sites had spent more than 90 days in preparation. | [Opening and payroll checks](field-expansion-analytics/docs/layout-review.en.md) · [SQL example](field-expansion-analytics/docs/opening-grain.sql) |
+| [Is the Warsaw lease worth a closer look?](https://dammkas-pbi.github.io/dammkas-repo/case-studies/retail-rent-benchmark/) | Monthly rent is 18.4% higher, but cost per selling m² is 10.3% lower. I’d request a full appraisal. | [Rent validation](retail-rent-benchmark/docs/validation.md) · [Compare 60 sites](https://dammkas-pbi.github.io/dammkas-repo/case-studies/retail-rent-benchmark/#sites) |
+| [Should we cut sales commissions in Germany?](https://dammkas-pbi.github.io/dammkas-repo/case-studies/financial-controlling/) | Commissions ran $1.09m over plan. Higher sales at the planned rate explain $1.62m. I’d review the mix before changing rates. | [Reconciliation](financial-controlling/docs/validation.md) · [Trace 525 records](https://dammkas-pbi.github.io/dammkas-repo/case-studies/financial-controlling/#trace) |
 
-Poland beat its quarterly target by five stores. One team missed by nine. Follow the review from the national result to four delayed sites, then check team workload and payroll per opening. The two reports share one model with synthetic data.
+## Interactive demos and documentation
 
-**[Read the case study](https://dammkas-pbi.github.io/dammkas-repo/case-studies/field-expansion-analytics/)** · [Open Expansion](https://app.powerbi.com/view?r=eyJrIjoiZTAxZGZhNzgtMzU4MS00NTJlLWI5NWQtYmQzMTNjZDYyNzE0IiwidCI6Ijk4ZWY0ZDJhLTNkMjItNDkxMy05MjJlLWY3NTQwYTc5YjNkYSJ9) · [Open Workforce](https://app.powerbi.com/view?r=eyJrIjoiZmQ2OGU5ZGMtMmZmNS00ZmNhLTg4MmMtYTk1Mzg4NTM3NDk2IiwidCI6Ijk4ZWY0ZDJhLTNkMjItNDkxMy05MjJlLWY3NTQwYTc5YjNkYSJ9) · [Technical documentation and tests](field-expansion-analytics/) · [Polski](field-expansion-analytics/README.pl.md)
+| Project | Power BI | Films with EN/PL subtitles | Technical notes |
+| --- | --- | --- | --- |
+| MetroFresh Expansion & Workforce | [Expansion](https://app.powerbi.com/view?r=eyJrIjoiZTAxZGZhNzgtMzU4MS00NTJlLWI5NWQtYmQzMTNjZDYyNzE0IiwidCI6Ijk4ZWY0ZDJhLTNkMjItNDkxMy05MjJlLWY3NTQwYTc5YjNkYSJ9) · [Workforce](https://app.powerbi.com/view?r=eyJrIjoiZmQ2OGU5ZGMtMmZmNS00ZmNhLTg4MmMtYTk1Mzg4NTM3NDk2IiwidCI6Ijk4ZWY0ZDJhLTNkMjItNDkxMy05MjJlLWY3NTQwYTc5YjNkYSJ9) | [Expansion](https://dammkas-pbi.github.io/dammkas-repo/case-studies/field-expansion-analytics/#expansion-film) · [Workforce](https://dammkas-pbi.github.io/dammkas-repo/case-studies/field-expansion-analytics/#workforce-film) | [English](field-expansion-analytics/README.md) · [Polski](field-expansion-analytics/README.pl.md) |
+| Retail Rent Benchmark | [Compare rents](https://app.powerbi.com/view?r=eyJrIjoiMjUxMWU1YTQtZTQ5My00NDZhLTliMzAtMWY2N2UwMDc5MjBhIiwidCI6Ijk4ZWY0ZDJhLTNkMjItNDkxMy05MjJlLWY3NTQwYTc5YjNkYSJ9) | [Watch](https://dammkas-pbi.github.io/dammkas-repo/case-studies/retail-rent-benchmark/#film) · [Analiza PL](https://dammkas-pbi.github.io/dammkas-repo/case-studies/retail-rent-benchmark/pl.html) | [English](retail-rent-benchmark/README.md) · [Polski](retail-rent-benchmark/README.pl.md) |
+| Financial Controlling | [Modern](https://app.powerbi.com/view?r=eyJrIjoiNjBjZTU0ZTEtNWY1Ni00ZDk2LWE1ODItZGY1Y2U5NzgyNWI0IiwidCI6Ijk4ZWY0ZDJhLTNkMjItNDkxMy05MjJlLWY3NTQwYTc5YjNkYSJ9) · [IBCS](https://app.powerbi.com/view?r=eyJrIjoiNjdjNTlhMGItYmUwOS00MTg2LWI5ODQtZmFlODVhZmY0MDZiIiwidCI6Ijk4ZWY0ZDJhLTNkMjItNDkxMy05MjJlLWY3NTQwYTc5YjNkYSJ9) | [Watch](https://dammkas-pbi.github.io/dammkas-repo/case-studies/financial-controlling/#film) | [English](financial-controlling/README.md) · [Polski](financial-controlling/README.pl.md) |
 
-[Watch Expansion](https://dammkas-pbi.github.io/dammkas-repo/case-studies/field-expansion-analytics/#expansion-film) · [Watch Workforce](https://dammkas-pbi.github.io/dammkas-repo/case-studies/field-expansion-analytics/#workforce-film) · 56 seconds each · Optional EN and PL subtitles
+## How I check the work
 
-### MetroFresh po polsku
+- **Data modeling.** [One site, three payments](field-expansion-analytics/docs/engineering.md) shows why joining payment rows directly to locations can inflate opening costs. Run the [self-contained SQL example](field-expansion-analytics/docs/opening-grain.sql) in SQLite. It should return one opening, PLN 300,000 in fit-out costs and PLN 6,000 in bonuses. The amounts illustrate the test.
+- **Business feedback.** I extended the [lease comparison](https://dammkas-pbi.github.io/dammkas-repo/case-studies/retail-rent-benchmark/#space) to distinguish total floor area from selling space. Select **Show case · LOC-10002** in the demo to follow the same site.
+- **Shared definitions.** [Modern and IBCS](financial-controlling/docs/engineering.md) use the same semantic model. The [access design](financial-controlling/docs/security.md) documents the proposed role logic separately. The public demos use synthetic data without RLS.
 
-Sieć przekroczyła kwartalny plan o pięć otwarć, ale na Śląsku zabrakło dziewięciu. W obu raportach możesz wybrać PL i przejść od wyniku sieci do opóźnionych lokali oraz kosztów zespołu.
+## Po polsku
 
-[Opis projektu](field-expansion-analytics/README.pl.md) · [Architektura i przykłady kodu](field-expansion-analytics/docs/engineering.pl.md) · [Definicje miar](field-expansion-analytics/docs/metric-contract.md)
-
-## More business cases
-
-* [MetroFresh | Retail Rent Benchmark](https://dammkas-pbi.github.io/dammkas-repo/case-studies/retail-rent-benchmark/) - How does the lease compare once we account for selling space? [Watch the 56-second film](https://dammkas-pbi.github.io/dammkas-repo/case-studies/retail-rent-benchmark/#film) · [Technical documentation](retail-rent-benchmark/) · [Analiza po polsku](https://dammkas-pbi.github.io/dammkas-repo/case-studies/retail-rent-benchmark/pl.html) · [Dokumentacja PL](retail-rent-benchmark/README.pl.md)
-* [Financial Controlling](https://dammkas-pbi.github.io/dammkas-repo/case-studies/financial-controlling/) — German sales commissions ran $1.09m over budget. Would you cut rates? [Watch the 58-second film](https://dammkas-pbi.github.io/dammkas-repo/case-studies/financial-controlling/#film) · [Follow the analysis](financial-controlling/) · [Dokumentacja po polsku](financial-controlling/README.pl.md) · [Modern](https://app.powerbi.com/view?r=eyJrIjoiNjBjZTU0ZTEtNWY1Ni00ZDk2LWE1ODItZGY1Y2U5NzgyNWI0IiwidCI6Ijk4ZWY0ZDJhLTNkMjItNDkxMy05MjJlLWY3NTQwYTc5YjNkYSJ9) · [IBCS](https://app.powerbi.com/view?r=eyJrIjoiNjdjNTlhMGItYmUwOS00MTg2LWI5ODQtZmFlODVhZmY0MDZiIiwidCI6Ijk4ZWY0ZDJhLTNkMjItNDkxMy05MjJlLWY3NTQwYTc5YjNkYSJ9)
+Wybierz [otwarcia i koszty zespołów](field-expansion-analytics/README.pl.md), [porównanie czynszów](retail-rent-benchmark/README.pl.md) lub [controlling finansowy](financial-controlling/README.pl.md). Raporty MetroFresh mają interfejs PL/EN. Raporty finansowe są po angielsku. Wszystkie cztery filmy mają opcjonalne napisy PL/EN.
