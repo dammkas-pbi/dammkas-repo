@@ -428,6 +428,66 @@
     .experience-list strong, .experience-list small { display: block; }
     .experience-list small, .education { color: var(--muted); font-size: .88rem; }
     .education { border-block-start: 1px solid var(--stroke); padding-block-start: .68rem; }
+    .workflow {
+      margin-block-start: clamp(2.2rem, 4vw, 4rem);
+      padding-block-start: clamp(2rem, 3.5vw, 3.2rem);
+      border-block-start: 1px solid var(--stroke);
+      color: var(--muted);
+      font-size: clamp(1rem, 1.3vw, 1.1rem);
+      line-height: 1.57;
+    }
+    .workflow-intro { display: grid; grid-template-columns: 2fr 3fr; gap: clamp(1.25rem, 5vw, 5rem); }
+    .workflow h3 { font: 760 clamp(2.05rem, 3.6vw, 3.15rem)/1.08 system-ui, sans-serif; letter-spacing: -.06em; color: var(--ink); }
+    .workflow-lead { margin-top: 1.25rem; font-size: clamp(1.35rem, 2.15vw, 2rem); color: var(--ink); line-height: 1.21; font-weight: 640; letter-spacing: -.035em; text-wrap: balance; }
+    .workflow-intro p + p { margin-top: .85rem; }
+    .workflow-steps {
+      --node: 3.5rem;
+      display: grid;
+      grid-template-columns: repeat(6,minmax(0,1fr));
+      padding: 0;
+      margin: clamp(2rem, 3.5vw, 3rem) 0;
+      list-style: none;
+    }
+    .workflow-steps li { position: relative; padding-inline-end: .85rem; }
+    .workflow-steps li:not(:last-child)::before, .workflow-steps li:not(:last-child)::after {
+      content: ""; position: absolute; top: calc(var(--node) / 2); color: #888e7e;
+    }
+    .workflow-steps li:not(:last-child)::before { left: calc(var(--node) + .55rem); right: .75rem; border-top: 1px solid; }
+    .workflow-steps li:not(:last-child)::after {
+      right: .75rem; width: .43rem; height: .43rem; border: solid; border-width: 1px 1px 0 0; transform: translateY(-45%) rotate(45deg);
+    }
+    .workflow-node { display: grid; place-items: center; width: var(--node); height: var(--node); border-radius: 50%; color: var(--ink); background: var(--sage); }
+    .workflow-node svg { width: 49%; height: auto; }
+    .workflow-ai .workflow-node { background: var(--lime); }
+    .workflow-steps strong { display: block; color: var(--ink); font-size: 1.1rem; letter-spacing: -.025em; line-height: 1.14; text-wrap: balance; }
+    .workflow-steps strong span { display: block; font-size: .79rem; letter-spacing: .06em; margin: .95rem 0 .4rem; color: var(--muted); }
+    @media (min-width: 42.01rem) {
+      .workflow-steps strong { display: flow-root; max-width: 8.8rem; min-height: 4.95rem; }
+    }
+    .workflow-steps p { font-size: .94rem; line-height: 1.4; margin-top: .55rem; text-wrap: pretty; }
+    .workflow-note { color: var(--ink); background: var(--card); padding: 1.15rem 1.4rem; border-radius: .95rem; text-align: center; text-wrap: balance; }
+    .workflow-note strong { box-shadow: inset 0 -.32em var(--lime); }
+    @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+      .workflow-node { transition: transform .22s ease; }
+      .workflow-steps li:hover .workflow-node { transform: translateY(-.22rem); }
+    }
+    @media (max-width: 71rem) {
+      .workflow-steps { grid-template-columns: repeat(3,minmax(0,1fr)); row-gap: 2rem; }
+      .workflow-steps li:nth-child(3)::before, .workflow-steps li:nth-child(3)::after { display: none; }
+    }
+    @media (max-width: 53rem) {
+      .workflow-intro { grid-template-columns: 1fr; gap: .85rem; }
+    }
+    @media (max-width: 42rem) {
+      .workflow-steps { --node: 2.85rem; grid-template-columns: 1fr; gap: 0; }
+      .workflow-steps li { padding: .2rem 0 1.65rem calc(var(--node) + .95rem); }
+      .workflow-steps li:last-child { padding-bottom: 0; }
+      .workflow-node { position: absolute; top: 0; left: 0; }
+      .workflow-steps li:not(:last-child)::before { display: block; top: calc(var(--node) + .35rem); bottom: .55rem; left: calc(var(--node) / 2); border-top: none; border-left: 1px solid; }
+      .workflow-steps li:not(:last-child)::after { display: block; top: auto; bottom: .55rem; left: calc(var(--node) / 2); transform: translateX(-45%) rotate(135deg); }
+      .workflow-steps strong span { display: inline; margin-right: .55rem; }
+      .workflow-steps p { margin-top: .3rem; }
+    }
     .site-footer {
       min-block-size: 4.4rem;
       padding-block: .6rem;
@@ -792,8 +852,8 @@
               <img class="portrait" src="portrait.jpg" width="144" height="144" loading="lazy" decoding="async" alt="Damian Kasperski">
               <h2 class="section-heading" id="about-title">About me</h2>
             </div>
-            <p>I’m an Expansion Data Analyst at Żabka Polska. I build analytics for retail expansion, including rent and location benchmarking, new-store performance, and expansion KPIs. My background in financial controlling helps me connect each metric to the business decision it supports.</p>
-            <p>My work spans data integration in Microsoft Fabric and Snowflake, semantic modeling and DAX, and Power BI delivery. I use Azure DevOps and Git to manage changes and make report releases repeatable.</p>
+            <p>I’m an Expansion Data Analyst at Żabka Polska. I build analytics for retail expansion, including rent and location benchmarking, new-store performance, and expansion KPIs.</p>
+            <p>I integrate data from Microsoft Fabric and Snowflake. I use Azure DevOps and Git to manage changes and make report releases repeatable.</p>
             <div class="about-actions">
               <a class="pill pill-outlined" href="https://www.linkedin.com/in/damian-kasperski-2b4ba0177/" target="_blank" rel="noopener noreferrer">Connect on LinkedIn <span class="arrow" aria-hidden="true">↗</span></a>
               <a class="pill" href="#business-cases">Business cases</a>
@@ -810,6 +870,53 @@
             <p class="education">Master’s degree in Corporate Finance and Accounting<br>Uniwersytet Ekonomiczny w Poznaniu</p>
           </div>
         </div>
+        <section class="workflow" id="how-i-work" aria-labelledby="workflow-title">
+          <div class="workflow-intro">
+            <div>
+              <h3 id="workflow-title">How I work</h3>
+              <p class="workflow-lead">I start with the business decision an analytics solution needs to support.</p>
+              <p>I combine business understanding, data engineering and AI-assisted development to build end-to-end analytics solutions.</p>
+            </div>
+            <div>
+              <p>I work with AI coding agents, primarily OpenAI Codex in VS Code, across the entire development lifecycle. This includes designing lakehouse and warehouse architectures in Microsoft Fabric, building data pipelines and SQL views, developing semantic models and DAX measures, and creating Power BI reports with custom HTML and SVG visualizations.</p>
+              <p>I define business requirements, design the solution architecture, review the implementation and validate results against source systems. I remain responsible for the quality and reliability of the final product.</p>
+              <p>This approach allows me to iterate faster and dedicate more time to understanding business problems, refining analytical logic and improving the user experience.</p>
+            </div>
+          </div>
+          <ol class="workflow-steps" aria-label="My development workflow" role="list">
+            <li>
+              <span class="workflow-node" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="6.8"/><path d="m15 15 6 6M7 11l2-2 2 1 2-3"/></svg></span>
+              <strong><span aria-hidden="true">01</span>Business discovery</strong>
+              <p>Business questions, stakeholders and KPIs</p>
+            </li>
+            <li>
+              <span class="workflow-node" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 10 5-10 5L2 7zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg></span>
+              <strong><span aria-hidden="true">02</span>Solution architecture</strong>
+              <p>Data sources, integration and modeling</p>
+            </li>
+            <li class="workflow-ai">
+              <span class="workflow-node" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m7 6-5 6 5 6m10-12 5 6-5 6M14 3l-4 18"/></svg></span>
+              <strong><span aria-hidden="true">03</span>AI-assisted development</strong>
+              <p>Pipelines, SQL, DAX and visualizations</p>
+            </li>
+            <li>
+              <span class="workflow-node" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 8 3v6q0 7-8 11-8-4-8-11V5zM8 11l3 3 5-6"/></svg></span>
+              <strong><span aria-hidden="true">04</span>Testing &amp; reconciliation</strong>
+              <p>Source checks, business rules and performance</p>
+            </li>
+            <li>
+              <span class="workflow-node" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M5 11h3l2-4 3 7 2-4h4M9 21h6m-3 0v-4"/></svg></span>
+              <strong><span aria-hidden="true">05</span>Deployment &amp; monitoring</strong>
+              <p>Releases, refresh and reliability</p>
+            </li>
+            <li>
+              <span class="workflow-node" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11a9 9 0 0 1 15-6l2 2M20 2v5h-5m6 6a9 9 0 0 1-15 6l-2-2m0 5v-5h5"/><path d="M9 12h.01M12 12h.01M15 12h.01" stroke-width="2.4"/></svg></span>
+              <strong><span aria-hidden="true">06</span>Feedback &amp; improvement</strong>
+              <p>User feedback and continuous refinement</p>
+            </li>
+          </ol>
+          <p class="workflow-note">AI supports implementation. <strong>I own the decisions, validation and outcomes.</strong></p>
+        </section>
       </section>
     </main>
 
