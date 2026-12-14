@@ -1,0 +1,16 @@
+{
+  "rows": 1473,
+  "stores": 134,
+  "receipts": 16016039,
+  "sales": 470475088.87,
+  "network": 47057869.94,
+  "operator": 10501812.67,
+  "fields": 14,
+  "language": "PL",
+  "format": "Transit",
+  "from": "2027-12",
+  "to": "2028-11",
+  "sha256": "1b887c99e35c5cadf5a68ebca9c755784f2e55cf39dc308d3f932da30a8787f1",
+  "status": "PASS",
+  "comparedWithServiceDAX": true
+}

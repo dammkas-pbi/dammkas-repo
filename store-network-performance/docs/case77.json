@@ -1,0 +1,157 @@
+{
+  "scenario": "SIM-314",
+  "checks": "PASS",
+  "unit": "PLN net",
+  "start": "2027-12-01",
+  "finish": "2028-11-01",
+  "bands": "Mature months only, per-store mean <180000, 180000 through 200000 inclusive, >200000",
+  "risk_window": [
+    "2028-09-01",
+    "2028-10-01",
+    "2028-11-01"
+  ],
+  "full_months_all_ages": {
+    "stores": 440,
+    "eligible_months": 4808,
+    "monthly_sales": 306118.08,
+    "monthly_network": 29784.65,
+    "lfl_pairs": 3847,
+    "lfl_pct": 9.26,
+    "lfl_target_pct": 4.84,
+    "eligible_nov": 420,
+    "flags": 30,
+    "flag_pct": 7.14,
+    "excluded": {
+      "OPERATOR_CHANGE": 3,
+      "PARTIAL": 6,
+      "SHORT_HISTORY": 7,
+      "closed_store": 4
+    }
+  },
+  "descriptive": {
+    "low": {
+      "stores": 14,
+      "eligible_months": 133,
+      "monthly_sales": 161120.12,
+      "monthly_network": 6641.4,
+      "lfl_pairs": 127,
+      "lfl_pct": 5.43,
+      "lfl_target_pct": 4.84,
+      "eligible_nov": 14,
+      "flags": 3,
+      "flag_pct": 21.43,
+      "excluded": {}
+    },
+    "middle": {
+      "stores": 12,
+      "eligible_months": 141,
+      "monthly_sales": 191285.9,
+      "monthly_network": 14199.45,
+      "lfl_pairs": 141,
+      "lfl_pct": 10.37,
+      "lfl_target_pct": 4.85,
+      "eligible_nov": 11,
+      "flags": 4,
+      "flag_pct": 36.36,
+      "excluded": {
+        "closed_store": 1
+      }
+    },
+    "high": {
+      "stores": 340,
+      "eligible_months": 3653,
+      "monthly_sales": 318421.92,
+      "monthly_network": 31413.13,
+      "lfl_pairs": 3579,
+      "lfl_pct": 9.31,
+      "lfl_target_pct": 4.84,
+      "eligible_nov": 337,
+      "flags": 21,
+      "flag_pct": 6.23,
+      "excluded": {
+        "closed_store": 3
+      }
+    }
+  },
+  "earlier_cut": "2028-08-01",
+  "non_overlapping": {
+    "low": {
+      "stores": 11,
+      "eligible_months": 93,
+      "monthly_sales": 160647.92,
+      "monthly_network": 6491.64,
+      "lfl_pairs": 90,
+      "lfl_pct": 5.01,
+      "lfl_target_pct": 4.9,
+      "eligible_nov": 11,
+      "flags": 2,
+      "flag_pct": 18.18,
+      "excluded": {}
+    },
+    "middle": {
+      "stores": 13,
+      "eligible_months": 117,
+      "monthly_sales": 190376.96,
+      "monthly_network": 13798.43,
+      "lfl_pairs": 117,
+      "lfl_pct": 10.2,
+      "lfl_target_pct": 4.91,
+      "eligible_nov": 12,
+      "flags": 5,
+      "flag_pct": 41.67,
+      "excluded": {
+        "closed_store": 1
+      }
+    },
+    "high": {
+      "stores": 323,
+      "eligible_months": 2650,
+      "monthly_sales": 315527.66,
+      "monthly_network": 30849.1,
+      "lfl_pairs": 2592,
+      "lfl_pct": 9.19,
+      "lfl_target_pct": 4.9,
+      "eligible_nov": 320,
+      "flags": 19,
+      "flag_pct": 5.94,
+      "excluded": {
+        "closed_store": 3
+      }
+    }
+  },
+  "example": {
+    "stores": 1,
+    "eligible_months": 12,
+    "monthly_sales": 225614.2,
+    "monthly_network": 21599.06,
+    "lfl_pairs": 12,
+    "lfl_pct": 11.92,
+    "lfl_target_pct": 4.84,
+    "eligible_nov": 1,
+    "flags": 1,
+    "flag_pct": 100.0,
+    "excluded": {},
+    "store": "SIM-231",
+    "format": "Transit",
+    "window": {
+      "2028-09-01": {
+        "network": 23274.92,
+        "operator": -1919.68
+      },
+      "2028-10-01": {
+        "network": 23582.74,
+        "operator": -1802.76
+      },
+      "2028-11-01": {
+        "network": 23734.69,
+        "operator": -1839.95
+      }
+    },
+    "total_3m": {
+      "operator_fee": 47513.88,
+      "operator_cost": 53076.27,
+      "network": 70592.35,
+      "operator": -5562.39
+    }
+  }
+}

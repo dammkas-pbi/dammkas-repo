@@ -7,7 +7,9 @@ const root = new URL('./', import.meta.url);
 const read = url => readFileSync(url, 'utf8').replace(/\r\n/g, '\n').trimEnd();
 const css = read(new URL('film.css', root));
 const js = read(new URL('film.js', root));
-const files = ['field-expansion-analytics/index.html', 'financial-controlling/index.html',
+const networkOnly = process.argv.includes('--network');
+const network = ['store-network-performance/index.html','store-network-performance/pl.html'];
+const files = networkOnly ? network : [...network,'field-expansion-analytics/index.html', 'financial-controlling/index.html',
                'retail-rent-benchmark/index.html','retail-rent-benchmark/pl.html'];
 function encode(url, kind) {
   const subtitle = kind === 'track';
@@ -45,15 +47,17 @@ for (const name of files) {
 
 // Small, self-contained last resort if both responsive sizes and the original fail.
 const home = new URL('../index.html', root);
-const backup = {};
-const slugs = ['metrofresh-expansion','metrofresh-workforce','retail-rent-benchmark',
+const previous = read(home).match(/const lastResort = (\{[^\n]*\});/);
+const backup = networkOnly ? JSON.parse(previous[1]) : {};
+const slugs = ['store-network-performance','metrofresh-expansion','metrofresh-workforce','retail-rent-benchmark',
   'modern-executive-controlling','ibcs-financial-controlling','profit-and-loss',
   'accounts-receivable','it-service-desk-scorecard'];
 for (const slug of slugs) {
+  if (networkOnly && slug !== 'store-network-performance') continue;
   backup[slug] = encode(new URL('previews/' + slug + '-760.webp', home), 'backup');
 }
 const landing = read(home)
   .replace(/const lastResort = \{[^\n]*\};/, () => 'const lastResort = ' + JSON.stringify(backup) + ';')
   .replace(/data-file="portrait.jpg" src="[^"]+"/, () => 'data-file="portrait.jpg" src="' +
-    encode(new URL('portrait.jpg',home),'portrait') + '"');
+    (networkOnly ? read(home).match(/data-file="portrait.jpg" src="([^"]+)"/)[1] : encode(new URL('portrait.jpg',home),'portrait')) + '"');
 writeFileSync(home, landing + '\n');

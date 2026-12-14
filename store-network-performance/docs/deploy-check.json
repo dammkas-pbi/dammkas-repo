@@ -1,0 +1,21 @@
+{
+  "checked_definition_parts": 440,
+  "verified_binding": true,
+  "errors_then_warnings_by_variant": {
+    "desktop": [
+      0,
+      3
+    ],
+    "web": [
+      0,
+      3
+    ]
+  },
+  "metric_fields_checked": 1208,
+  "query_refs": 402,
+  "schema_warnings": [
+    "PBIR_SCHEMA_UNREACHABLE"
+  ],
+  "version": "7A.7",
+  "synthetic": "SIM-314"
+}
