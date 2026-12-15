@@ -378,7 +378,24 @@ tbody td:last-child { font-weight: 730; }
 html:has(.report-zoom[open]) { overflow:hidden; }
 </style>
 
-<style>.site-footer{display:flex;flex-wrap:wrap;gap:.8rem 1.3rem;align-items:center}</style></head>
+<style>.site-footer{display:flex;flex-wrap:wrap;gap:.8rem 1.3rem;align-items:center}</style>  <link rel="alternate" hreflang="en" href="https://dammkas-pbi.github.io/dammkas-repo/case-studies/field-expansion-analytics/">
+  <link rel="alternate" hreflang="pl" href="https://dammkas-pbi.github.io/dammkas-repo/case-studies/field-expansion-analytics/pl.html">
+  <style data-language>
+    .site-header nav .pill.lang { background:#181c14; color:#e7fa62; font-weight:700; min-width:2.9rem; justify-content:center; border-color:#181c14 }
+    .site-header nav .pill.lang:is(:hover,:focus-visible) { background:#e7fa62; color:#181c14 }
+    @media(max-width:50rem){
+      .site-header { position:relative; flex-wrap:wrap }
+      .site-header .brand { margin-right:3.3rem }
+      .site-header nav .pill.lang { position:absolute; inset:.6rem 0 auto auto; min-height:2.35rem; padding:.45rem .68rem }
+      .site-header nav { width:100%; flex-wrap:wrap }
+    }
+    @media(max-width:32rem){
+      .site-header nav { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.38rem; margin-top:.5rem }
+      .site-header nav .pill:not(.lang) { justify-content:center; text-align:center; font-size:.84rem; padding-inline:.2rem; min-height:2.6rem }
+    }
+    @media print { .site-header nav .lang { display:none } }
+  </style>
+</head>
 <body>
   <a class="skip-link" href="#main">Skip to case study</a>
   <div class="site">
@@ -389,6 +406,7 @@ html:has(.report-zoom[open]) { overflow:hidden; }
         <a class="pill" href="../../index.html#reports">Reports</a>
         <a class="pill" href="../../index.html#about">About me</a>
         <a class="pill outlined" href="https://www.linkedin.com/in/damian-kasperski-2b4ba0177/">LinkedIn <span aria-hidden="true">↗</span></a>
+        <a class="pill lang" aria-label="Polski" hreflang="pl" href="pl.html" lang="pl">PL</a>
       </nav>
     </header>
 
@@ -706,5 +724,6 @@ html:has(.report-zoom[open]) { overflow:hidden; }
   }
 })();
 </script>
+<script src="../../language.js"></script>
 </body>
 </html>

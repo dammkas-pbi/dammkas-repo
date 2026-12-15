@@ -424,16 +424,31 @@ html:has(.report-zoom[open]) { overflow:hidden; }
   .choices-filter:not([hidden]){display:flex;gap:.45rem;flex-wrap:wrap}
   .choices-filter .pill[aria-pressed=true]{background:var(--lime,#e6fa6b);color:#181b14;border-color:#bac94d}
   .portfolio .toolbar{display:flex;gap:.5rem;flex-wrap:wrap;justify-content:space-between}
-  </style><style>.site-footer{display:flex;flex-wrap:wrap;gap:.8rem 1.3rem;align-items:center}</style></head>
+  </style><style>.site-footer{display:flex;flex-wrap:wrap;gap:.8rem 1.3rem;align-items:center}</style>  <style data-language>
+    .site-header nav .pill.lang { background:#181c14; color:#e7fa62; font-weight:700; min-width:2.9rem; justify-content:center; border-color:#181c14 }
+    .site-header nav .pill.lang:is(:hover,:focus-visible) { background:#e7fa62; color:#181c14 }
+    @media(max-width:50rem){
+      .site-header { position:relative; flex-wrap:wrap }
+      .site-header .brand { margin-right:3.3rem }
+      .site-header nav .pill.lang { position:absolute; inset:.6rem 0 auto auto; min-height:2.35rem; padding:.45rem .68rem }
+      .site-header nav { width:100%; flex-wrap:wrap }
+    }
+    @media(max-width:32rem){
+      .site-header nav { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.38rem; margin-top:.5rem }
+      .site-header nav .pill:not(.lang) { justify-content:center; text-align:center; font-size:.84rem; padding-inline:.2rem; min-height:2.6rem }
+    }
+    @media print { .site-header nav .lang { display:none } }
+  </style>
+</head>
 <body>
   <a class="skip-link" href="#main">Przejdź do analizy</a>
   <div class="site">
     <header class="site-header">
-      <a class="brand" href="../../index.html"><span class="brand-mark" aria-hidden="true">DK</span> Damian Kasperski</a>
+      <a class="brand" href="../../pl.html"><span class="brand-mark" aria-hidden="true">DK</span> Damian Kasperski</a>
       <nav class="navigation" aria-label="Nawigacja główna">
-        <a class="pill" href="../../index.html#business-cases">Analizy</a>
-        <a class="pill" href="../../index.html#reports">Raporty</a>
-        <a class="pill" href="../../index.html#about">O mnie</a>
+        <a class="pill" href="../../pl.html#business-cases">Analizy</a>
+        <a class="pill" href="../../pl.html#reports">Raporty</a>
+        <a class="pill" href="../../pl.html#about">O mnie</a>
         <a class="pill outlined" href="https://www.linkedin.com/in/damian-kasperski-2b4ba0177/">LinkedIn <span aria-hidden="true">↗</span></a>
       <a class="pill lang" aria-label="English" hreflang="en" href="index.html" lang="en">EN</a></nav>
     </header>
@@ -561,7 +576,7 @@ html:has(.report-zoom[open]) { overflow:hidden; }
 <section class="resources" id="resources"><h2>Jak zweryfikowałem wyniki</h2>
 <p>Sprawdziłem dziewięć miar dla 1 920 kombinacji filtrów na podstawie syntetycznych danych wejściowych. Wszystkie 17 280 porównań przeszło test. Zweryfikowałem też 36 480 wartości dla czterech wariantów doboru sklepów według PSS. Przeliczyłem też odległości i zweryfikowałem 1 500 pozycji rankingu podobieństwa. Dane syntetyczne przedstawiają stan na 1 listopada 2026 r. To porównanie scenariuszy. Faktyczne oszczędności zależałyby od uzgodnionych warunków umowy.</p>
 <div class="resource-links"><a class="pill primary" href="https://app.powerbi.com/view?r=eyJrIjoiMjUxMWU1YTQtZTQ5My00NDZhLTliMzAtMWY2N2UwMDc5MjBhIiwidCI6Ijk4ZWY0ZDJhLTNkMjItNDkxMy05MjJlLWY3NTQwYTc5YjNkYSJ9" target="_blank" rel="noopener">Otwórz raport ↗</a><a class="pill outlined" href="https://github.com/dammkas-pbi/dammkas-repo/tree/main/retail-rent-benchmark">English documentation ↗</a><a class="pill outlined" lang="pl" href="https://github.com/dammkas-pbi/dammkas-repo/blob/main/retail-rent-benchmark/README.pl.md">Dokumentacja po polsku ↗</a></div></section>
-</main><footer class="site-footer"><a href="https://www.linkedin.com/in/damian-kasperski-2b4ba0177/" target="_blank" rel="noopener noreferrer">Porozmawiajmy na LinkedIn ↗</a><a href="https://github.com/dammkas-pbi/dammkas-repo/blob/main/retail-rent-benchmark/docs/validation.pl.md" target="_blank" rel="noopener noreferrer">Sprawdź wyniki ↗</a><a href="../../index.html#business-cases">← Wróć do analiz</a><a href="../../index.html#reports">Zobacz raporty</a></footer></div>
+</main><footer class="site-footer"><a href="https://www.linkedin.com/in/damian-kasperski-2b4ba0177/" target="_blank" rel="noopener noreferrer">Porozmawiajmy na LinkedIn ↗</a><a href="https://github.com/dammkas-pbi/dammkas-repo/blob/main/retail-rent-benchmark/docs/validation.pl.md" target="_blank" rel="noopener noreferrer">Sprawdź wyniki ↗</a><a href="../../pl.html#business-cases">← Wróć do analiz</a><a href="../../pl.html#reports">Zobacz raporty</a></footer></div>
 <script>
 const controls=document.querySelector('.choices-filter');
 const entries=[...document.querySelectorAll('#comparison tbody tr')];
@@ -694,4 +709,5 @@ show('bill');
   }
 })();
 </script>
+<script src="../../language.js"></script>
 </body></html>
