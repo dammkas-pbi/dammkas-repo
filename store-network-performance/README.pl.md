@@ -14,6 +14,8 @@ Na stronie **Ryzyko operatora** wybierz listopad 2028 i ID sklepu **SIM-325**. T
 
 W Pythonie wygenerowałem dane syntetyczne. W Microsoft Fabric zbudowałem potok danych i transformacje Spark. Zaprojektowałem model semantyczny, miary i raport w Power BI. [Diagram architektury i szczegółowość tabel](docs/architecture.md#polski).
 
+[Skąd 30 z 420 sklepów? SQL, DAX i Python (EN)](docs/operator-risk.md)
+
 | Warstwa | Przykłady z projektu |
 | --- | --- |
 | [Bronze](src/bronze.py) | Kontrola sum plików, terminów dostaw i liczby wierszy. |

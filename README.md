@@ -4,6 +4,8 @@
 
 I build Microsoft Fabric and Power BI solutions for retail expansion and financial controlling. These four cases use synthetic data. Each starts with a business decision and includes a way to check the numbers.
 
+[Technical walkthrough · How I checked the operator risk denominator in SQL, DAX and Python](store-network-performance/docs/operator-risk.md)
+
 | Business question | What I found | Check the result |
 | --- | --- | --- |
 | [Which franchisees need help as sales grow?](https://dammkas-pbi.github.io/dammkas-repo/case-studies/store-network-performance/) | A low-sales screen would catch only 3 of 28 mature stores with recurring operator losses. | [Fabric design](store-network-performance/docs/architecture.md) · [Spark SQL](store-network-performance/src/gold.sql) · [Python checks](store-network-performance/src/case77.py) |

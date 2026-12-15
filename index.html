@@ -731,10 +731,11 @@
 
       <section class="cases" id="business-cases" aria-labelledby="cases-title">
         <h2 class="section-heading" id="cases-title">Business cases</h2>
+        <p style="margin:.55rem 0 1.4rem">All four case studies use synthetic data.</p>
         <article class="case-feature" aria-labelledby="network-question">
           <div class="case-copy">
             <h3 class="case-title" id="network-question">Which franchisees need help as sales grow?</h3>
-            <p>Like-for-like sales rose 9.26%. Yet operators at 30 stores lost money for three months in a row. I built a Microsoft Fabric pipeline and a Power BI report to trace the losses to individual stores using synthetic data.</p>
+            <p>Like-for-like sales rose 9.26%. Yet operators at 30 stores lost money for three months in a row. I built a Microsoft Fabric pipeline and a Power BI report to trace the losses to individual stores.</p>
             <div class="case-actions">
               <a class="pill case-main" href="case-studies/store-network-performance/index.html">Read the case study</a>
               <a class="pill hero-secondary" href="case-studies/store-network-performance/#film"><span aria-hidden="true">▶</span> Watch film · 56s</a>
@@ -749,13 +750,14 @@
         <article class="case-feature" aria-labelledby="metrofresh-question">
           <div class="case-copy">
             <h3 class="case-title" id="metrofresh-question">Why review Śląsk if Poland beat its openings target?</h3>
-            <p>MetroFresh opened 307 stores against a Q4 target of 302. One team missed its target by nine. I built two Power BI reports to trace the delays to individual sites and compare payroll cost per opening across teams. All data is synthetic.</p>
+            <p>MetroFresh opened 307 stores in Q4 2025 against a target of 302. One team missed its target by nine. I built two Power BI reports to trace the delays to individual sites and compare payroll cost per opening across teams.</p>
             <div class="case-actions metro-actions">
               <a class="pill case-main" href="case-studies/field-expansion-analytics/index.html">Read the case study</a>
               <a class="pill hero-secondary" href="case-studies/field-expansion-analytics/#film"><span aria-hidden="true">▶</span> Watch films</a>
               <a class="pill case-report report-open" href="https://app.powerbi.com/view?r=eyJrIjoiZTAxZGZhNzgtMzU4MS00NTJlLWI5NWQtYmQzMTNjZDYyNzE0IiwidCI6Ijk4ZWY0ZDJhLTNkMjItNDkxMy05MjJlLWY3NTQwYTc5YjNkYSJ9" target="_blank" rel="noopener noreferrer" data-report-title="MetroFresh Expansion">Open Expansion</a>
               <a class="pill case-report report-open" href="https://app.powerbi.com/view?r=eyJrIjoiZmQ2OGU5ZGMtMmZmNS00ZmNhLTg4MmMtYTk1Mzg4NTM3NDk2IiwidCI6Ijk4ZWY0ZDJhLTNkMjItNDkxMy05MjJlLWY3NTQwYTc5YjNkYSJ9" target="_blank" rel="noopener noreferrer" data-report-title="MetroFresh Workforce">Open Workforce</a>
             </div>
+            <p style="font-size:.92rem;margin-top:.7rem">Expansion opens on the full year. For the case, select Filters → Oct-Dec 2025.</p>
           </div>
           <div class="case-art case-pair">
             <figure>
@@ -1403,12 +1405,12 @@
     "Explore the lease decision"
   ],
   [
-    "Where should the definition of a KPI live?",
-    "I map each metric back to its source, define what one row represents and check how tables relate. I keep shared calculations in the semantic model so that a change reaches every report that uses them.",
-    "Financial Controlling",
-    "An executive follows profit in a flow diagram. A controller checks the same result in an IBCS statement. Both reports use one semantic model, so they share the definition of operating profit.",
-    "financial-controlling/docs/engineering.md",
-    "Review the shared model"
+    "Why keep daily sales and monthly settlements separate?",
+    "I define what one row represents before joining two sources. Repeating a monthly settlement for every trading day would inflate the result.",
+    "MetroFresh Store Network Performance",
+    "Sales arrive daily, but operators settle monthly. I keep those records in separate tables. To check for recurring losses, I build one row per store and month and flag changes of operator before comparing results.",
+    "store-network-performance/docs/operator-risk.md",
+    "See the SQL, DAX and Python checks"
   ],
   [
     "What do I delegate to AI?",
@@ -1424,7 +1426,7 @@
     "MetroFresh Workforce",
     "Site L00083 opened once and generated three bonus payments. Joining those rows directly would triple its fit-out cost. I test that the result still contains one opening, one fit-out cost and all three payments.",
     "field-expansion-analytics/docs/opening-grain.sql",
-    "Run the SQL example"
+    "View the SQL check"
   ],
   [
     "What do I check after release?",

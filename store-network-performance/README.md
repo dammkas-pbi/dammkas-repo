@@ -14,6 +14,8 @@ Open **Operator risk** and filter Store ID to **SIM-325** in November 2028. The 
 
 I generated synthetic retail records in Python, built a Microsoft Fabric pipeline and Spark transformations, then designed the Power BI semantic model, measures and report. [Architecture diagram and table grain](docs/architecture.md#english).
 
+[Why 30 of 420 stores? Follow the SQL, DAX and Python checks.](docs/operator-risk.md)
+
 | Layer | Source examples from the project |
 | --- | --- |
 | [Bronze](src/bronze.py) | Check file hashes, delivery windows and row counts. |
